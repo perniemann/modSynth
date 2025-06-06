@@ -1,35 +1,41 @@
-# modSynth - Vintage Analog Synthesizer for DecentSampler
+# modSynth v1.0 - Vintage Analog Synthesizer for DecentSampler
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Python 3.8+](https://img.shields.io/badge/python-3.8+-blue.svg)](https://www.python.org/downloads/)
 [![DecentSampler](https://img.shields.io/badge/DecentSampler-Compatible-green.svg)](https://www.decentsamples.com/)
+[![Version](https://img.shields.io/badge/Version-1.0-blue.svg)](../../releases)
 
-A warm, vintage-inspired modular synthesizer plugin for DecentSampler, recreating the classic sound and workflow of 1970s analog synthesizers.
+A warm, vintage-inspired modular synthesizer plugin for DecentSampler, recreating the classic sound and workflow of 1970s analog synthesizers with 10 factory presets.
 
 ![modSynth Interface](modSynth_v1.jpg)
 
-## 🎵 Features
+## Features
 
-### **Sound Sources**
+### Sound Sources
 - **3 Oscillators (VCOs)** with saw, square, and triangle waves
 - **Frequency Modulation (FM)** and **Hard Sync** capabilities
 - **LFO** with multiple waveforms including sample & hold
 - **Noise Generator** (white and pink noise)
 
-### **Sound Shaping**
+### Sound Shaping
 - **Vintage-style Filter** with cutoff and resonance
 - **907 Filter Bank** for classic Moog character
 - **Dual Envelopes** (Filter and Amplitude)
 - **Real-time Modulation** with LFO
 
-### **Effects**
+### Effects
 - Analog-style **Drive** for warmth
 - **Reverb** and **Delay** for space
 - **Chorus** for width and thickness
 - **Compressor** for punch
 - **Ring Modulation** for metallic tones
 
-## 🚀 Quick Start
+### Factory Presets
+- **10 Factory Presets** showcasing different sonic capabilities
+- **Various sound types** from classic leads to experimental textures
+- **Preset settings** demonstrating different synthesis techniques
+
+## Quick Start
 
 ### For Users (Just Want to Play)
 
@@ -61,12 +67,13 @@ A warm, vintage-inspired modular synthesizer plugin for DecentSampler, recreatin
 
 4. **Test in DecentSampler**: Load the generated library from `modSynth/`
 
-## 📁 Project Structure
+## Project Structure
 
 ```
 modSynth/
 ├── modSynth/                        # Complete DecentSampler library
 │   ├── modSynth.dspreset            # Main instrument definition
+│   ├── presets/                     # 10 professional presets
 │   ├── Samples/                     # Generated audio samples
 │   ├── Resources/                   # Generated UI graphics
 │   └── DSLibraryInfo.xml            # Library metadata
@@ -77,24 +84,24 @@ modSynth/
 └── README.md                        # This file
 ```
 
-## 🛠 Development
+## Development
 
 ### Audio Sample Generation
 
-The `generate_samples.py` script creates high-quality, band-limited waveforms:
+The `generate_samples.py` script creates band-limited waveforms:
 
 - **Band-limited synthesis** prevents aliasing
 - **Multiple waveform types**: saw, square, triangle, sine, noise
 - **Modulation variants**: FM synthesis and hard sync
-- **Professional quality**: 44.1kHz, 16-bit WAV files
+- **Audio format**: 44.1kHz, 16-bit WAV files
 
 ### UI Graphics Generation
 
-The `generate_panel.py` script creates authentic 1970s-style metal panels:
+The `generate_panel.py` script creates 1970s-style metal panels:
 
-- **Realistic materials**: Brushed aluminum, anodized finishes, satin steel
-- **Authentic textures**: Grain patterns, aging effects, subtle beveling
-- **Professional LEDs**: Realistic bezels and phosphor colors
+- **Materials**: Brushed aluminum, anodized finishes, satin steel
+- **Textures**: Grain patterns, aging effects, subtle beveling
+- **LEDs**: Bezels and phosphor colors
 - **CRT displays**: Vintage oscilloscope-style envelope visualization
 
 ### Customization
@@ -106,7 +113,71 @@ Want to modify the synthesizer? Here's how:
 3. **Add parameters**: Edit `modSynth.dspreset` to add new controls
 4. **Regenerate**: Run the generation scripts to update the library
 
-## 🎛 Usage Guide
+## Factory Presets
+
+modSynth v1.0 includes 10 presets that showcase different synthesizer capabilities:
+
+### 1. Classic Lead
+*Analog lead sound*
+- Thick saw waves with subtle detuning
+- Moog-style filter sweep
+- Suitable for solos and melodic lines
+
+### 2. Deep Bass
+*Electronic bass*
+- Sub-fundamental with upper harmonics
+- Tight filter envelope
+- Good for electronic music and hip-hop
+
+### 3. Lush Pad
+*Evolving textures*
+- Three-oscillator unison with FM
+- Slow LFO modulation
+- Reverb and chorus effects
+
+### 4. Acid Squelch
+*Acid house sound*
+- Single saw wave through resonant filter
+- Envelope modulation
+- TB-303 style squelch
+
+### 5. FM Bell
+*Frequency modulation tones*
+- FM synthesis
+- Metallic harmonic content
+- Good for leads and arpeggios
+
+### 6. Sync Lead
+*Hard sync tones*
+- VCO hard sync for harmonic content
+- Filter with resonance
+- Aggressive lead sounds
+
+### 7. Ring Mod Pluck
+*Percussive metallic tones*
+- Ring modulation for metallic character
+- Quick envelope decay
+- Textural sounds
+
+### 8. Sweeping Arp
+*Moving filter sequences*
+- LFO modulation
+- 907 filter bank
+- Good for arpeggiated sequences
+
+### 9. Noise Texture
+*Experimental soundscapes*
+- Noise generator as primary source
+- Effects processing
+- Ambient and experimental sounds
+
+### 10. Fat Unison
+*Unison sound*
+- All three VCOs in unison
+- Subtle detuning for width
+- Analog supersaw sound
+
+## Usage Guide
 
 ### Basic Sound Design
 
@@ -140,16 +211,18 @@ modSynth works with most MIDI controllers out of the box. The 8 most important c
 7. Reverb Amount
 8. Filter Envelope Amount
 
-## 🎼 Technical Specifications
+## Technical Specifications
 
+- **Version**: 1.0.0 (June 2025)
 - **Sample Rate**: 44.1 kHz
 - **Bit Depth**: 16-bit
 - **Format**: DecentSampler (.dspreset)
-- **Requirements**: DecentSampler (free plugin)
+- **Presets**: 10 factory presets
+- **Requirements**: DecentSampler 1.6.0+ (free plugin)
 - **Platform**: Windows, macOS, Linux
 - **Host**: VST, AU, AAX, Standalone
 
-## 🤝 Contributing
+## Contributing
 
 1. Fork the repository
 2. Create a feature branch (`git checkout -b feature/amazing-feature`)
@@ -159,16 +232,16 @@ modSynth works with most MIDI controllers out of the box. The 8 most important c
 6. Push to the branch (`git push origin feature/amazing-feature`)
 7. Open a Pull Request
 
-## 📄 License
+## License
 
 This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
 
-## 🙏 Acknowledgments
+## Acknowledgments
 
 - Inspired by classic Moog modular synthesizers
 - Built for the [DecentSampler](https://www.decentsamples.com/) community
 
-## 📞 Support
+## Support
 
 - **Issues**: Use the [GitHub Issues](../../issues) page
 - **Discussions**: Join the [Discussions](../../discussions) section

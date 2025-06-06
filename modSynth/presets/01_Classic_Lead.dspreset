@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<DecentSampler minVersion="1.6.0" presetName="Classic Lead">
+    <!-- VCO 1: Primary saw wave -->
+    <control parameterName="VCO1_FREQ" value="1.0"/>
+    <control parameterName="VCO1_MIX" value="0.8"/>
+    <control parameterName="VCO1_FM" value="0.1"/>
+
+    <!-- VCO 2: Detuned saw for thickness -->
+    <control parameterName="VCO2_FREQ" value="1.002"/>
+    <control parameterName="VCO2_MIX" value="0.7"/>
+    <control parameterName="VCO2_SYNC" value="0.0"/>
+
+    <!-- VCO 3: Sub oscillator -->
+    <control parameterName="VCO3_FREQ" value="0.5"/>
+    <control parameterName="VCO3_MIX" value="0.3"/>
+    <control parameterName="VCO3_DETUNE" value="0"/>
+
+    <!-- Filter: Classic Moog ladder sound -->
+    <control parameterName="FILTER_CUTOFF" value="0.65"/>
+    <control parameterName="FILTER_RES" value="0.6"/>
+    <control parameterName="FILTER_ENV_AMT" value="0.8"/>
+    <control parameterName="FILTER_LFO_AMT" value="0.1"/>
+
+    <!-- LFO: Subtle vibrato -->
+    <control parameterName="LFO_RATE" value="0.25"/>
+    <control parameterName="LFO_WAVE" value="1"/> <!-- Sine -->
+
+    <!-- Noise: Minimal -->
+    <control parameterName="NOISE_LEVEL" value="0.05"/>
+    <control parameterName="NOISE_TYPE" value="1"/> <!-- White -->
+
+    <!-- 907 Filter: Add character -->
+    <control parameterName="FILTER_907_LEVEL" value="0.2"/>
+    <control parameterName="FILTER_907_RES" value="0.3"/>
+
+    <!-- Effects: Warm analog character -->
+    <control parameterName="ANALOG_DRIVE" value="0.25"/>
+    <control parameterName="REVERB_AMOUNT" value="0.25"/>
+    <control parameterName="DELAY_AMOUNT" value="0.15"/>
+    <control parameterName="CHORUS_AMOUNT" value="0.2"/>
+    <control parameterName="RING_MOD_AMOUNT" value="0.0"/>
+    <control parameterName="COMPRESSOR_AMOUNT" value="0.3"/>
+</DecentSampler> 
