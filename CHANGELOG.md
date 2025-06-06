@@ -29,7 +29,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Python-based sample and UI generation system
 - Band-limited audio samples (44.1kHz, 16-bit)
 - Documentation and user guide
-- 2 factory presets showcasing different synthesis techniques
+- 2 presets showcasing different synthesis techniques
 
 ### Technical Features
 - Band-limited synthesis prevents aliasing
