@@ -1,0 +1,388 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<DecentSampler minVersion="1.6.0">
+  <ui width="1000" height="970" layoutMode="absolute" bgMode="top_left" bgColor="FF0A0A0A">
+    <keyboard bgColor="FF0A0A0A">
+      <color loNote="36" hiNote="47" color="FFCCCCCC"/>
+      <color loNote="48" hiNote="60" color="FFE5E5E5"/>
+      <color loNote="61" hiNote="66" color="FFAAAAAA"/>
+      <color loNote="67" hiNote="72" color="FF777777"/>
+      <color loNote="73" hiNote="84" color="FF555555"/>
+    </keyboard>
+    <tab name="main">
+      <image x="0" y="0" width="1000" height="970" path="Resources/dark_bg.png"/>
+      <image x="0" y="0" width="330" height="150" path="Resources/module_330x150.png"/>
+      <label x="10" y="15" width="310" height="30" text="VCO 1" textSize="24" textColor="FFCCCCCC" alignment="center"/>
+      <labeled-knob x="40" y="55" width="75" height="75" textColor="FFCCCCCC" trackForegroundColor="FFCCCCCC" trackBackgroundColor="FF1A1A1A" label="FREQUENCY" textSize="18" type="float" minValue="0" maxValue="2" value="1.5" defaultValue="1" parameterName="VCO1_FREQ">
+        <binding type="amp" level="group" groupIndex="0" parameter="GROUP_TUNING" translation="linear" translationOutputMin="-12" translationOutputMax="12"/>
+      </labeled-knob>
+      <labeled-knob x="130" y="55" width="75" height="75" textColor="FFCCCCCC" trackForegroundColor="FFCCCCCC" trackBackgroundColor="FF1A1A1A" label="WAVE MIX" textSize="18" type="float" minValue="0" maxValue="1" value="0.9699999783188105" defaultValue="0.3" parameterName="VCO1_MIX">
+        <binding type="amp" level="group" groupIndex="0" parameter="AMP_VOLUME" translation="linear" translationOutputMin="0" translationOutputMax="1"/>
+      </labeled-knob>
+      <labeled-knob x="230" y="55" width="75" height="75" textColor="FFCCCCCC" trackForegroundColor="FFCCCCCC" trackBackgroundColor="FF1A1A1A" label="FM AMT" textSize="18" type="float" minValue="0" maxValue="1" value="1.0" defaultValue="0.3" parameterName="VCO1_FM">
+        <binding type="amp" level="group" groupIndex="1" parameter="AMP_VOLUME" translation="linear" translationOutputMin="0" translationOutputMax="1"/>
+      </labeled-knob>
+      <image x="330" y="0" width="330" height="150" path="Resources/module_330x150_vco2.png"/>
+      <label x="340" y="15" width="310" height="30" text="VCO 2" textSize="24" textColor="FFE5E5E5" alignment="center"/>
+      <labeled-knob x="350" y="55" width="75" height="75" textColor="FFE5E5E5" trackForegroundColor="FFE5E5E5" trackBackgroundColor="FF1A1A1A" label="FREQUENCY" textSize="18" type="float" minValue="0" maxValue="2" value="1.199999928474426" defaultValue="1.2" parameterName="VCO2_FREQ">
+        <binding type="amp" level="group" groupIndex="2" parameter="GROUP_TUNING" translation="linear" translationOutputMin="-12" translationOutputMax="12"/>
+      </labeled-knob>
+      <labeled-knob x="450" y="55" width="75" height="75" textColor="FFE5E5E5" trackForegroundColor="FFE5E5E5" trackBackgroundColor="FF1A1A1A" label="WAVE MIX" textSize="18" type="float" minValue="0" maxValue="1" value="0.0" defaultValue="0.5" parameterName="VCO2_MIX">
+        <binding type="amp" level="group" groupIndex="2" parameter="AMP_VOLUME" translation="linear" translationOutputMin="0" translationOutputMax="1"/>
+      </labeled-knob>
+      <labeled-knob x="550" y="55" width="75" height="75" textColor="FFE5E5E5" trackForegroundColor="FFE5E5E5" trackBackgroundColor="FF1A1A1A" label="HARD SYNC" textSize="18" type="float" minValue="0" maxValue="1" value="0" parameterName="VCO2_SYNC">
+        <binding type="amp" level="group" groupIndex="3" parameter="AMP_VOLUME" translation="linear" translationOutputMin="0" translationOutputMax="1"/>
+      </labeled-knob>
+      <image x="660" y="0" width="340" height="150" path="Resources/module_340x150_vco3.png"/>
+      <label x="670" y="15" width="320" height="30" text="VCO 3" textSize="24" textColor="FFAAAAAA" alignment="center"/>
+      <labeled-knob x="690" y="55" width="75" height="75" textColor="FFAAAAAA" trackForegroundColor="FFAAAAAA" trackBackgroundColor="FF1A1A1A" label="FREQUENCY" textSize="18" type="float" minValue="0" maxValue="2" value="0.7699999809265137" defaultValue="0.7" parameterName="VCO3_FREQ">
+        <binding type="amp" level="group" groupIndex="4" parameter="GROUP_TUNING" translation="linear" translationOutputMin="-12" translationOutputMax="12"/>
+      </labeled-knob>
+      <labeled-knob x="790" y="55" width="75" height="75" textColor="FFAAAAAA" trackForegroundColor="FFAAAAAA" trackBackgroundColor="FF1A1A1A" label="WAVE MIX" textSize="18" type="float" minValue="0" maxValue="1" value="0.0" defaultValue="0.5" parameterName="VCO3_MIX">
+        <binding type="amp" level="group" groupIndex="4" parameter="AMP_VOLUME" translation="linear" translationOutputMin="0" translationOutputMax="1"/>
+      </labeled-knob>
+      <labeled-knob x="890" y="55" width="75" height="75" textColor="FFAAAAAA" trackForegroundColor="FFAAAAAA" trackBackgroundColor="FF1A1A1A" label="DETUNE" textSize="18" type="float" minValue="-50" maxValue="50" value="-50.0" parameterName="VCO3_DETUNE">
+        <binding type="amp" level="group" groupIndex="4" parameter="GROUP_TUNING" translation="linear" translationOutputMin="-50" translationOutputMax="50"/>
+      </labeled-knob>
+      <image x="0" y="150" width="400" height="150" path="Resources/module_400x150.png"/>
+      <label x="10" y="165" width="380" height="30" text="FILTER" textSize="24" textColor="FFE5E5E5" alignment="center"/>
+      <labeled-knob x="30" y="205" width="75" height="75" textColor="FFE5E5E5" trackForegroundColor="FFE5E5E5" trackBackgroundColor="FF1A1A1A" label="CUTOFF" textSize="18" type="float" minValue="0" maxValue="1" value="0.1599999964237213" defaultValue="0.7" parameterName="FILTER_CUTOFF">
+        <binding type="effect" level="instrument" effectIndex="0" parameter="FX_FILTER_FREQUENCY" translation="linear" translationOutputMin="100" translationOutputMax="8000"/>
+      </labeled-knob>
+      <labeled-knob x="120" y="205" width="75" height="75" textColor="FFE5E5E5" trackForegroundColor="FFE5E5E5" trackBackgroundColor="FF1A1A1A" label="RESONANCE" textSize="18" type="float" minValue="0" maxValue="1" value="0.9448818897637795" defaultValue="0.4" parameterName="FILTER_RES">
+        <binding type="effect" level="instrument" effectIndex="0" parameter="FX_FILTER_RESONANCE" translation="linear" translationOutputMin="0.1" translationOutputMax="4.0"/>
+      </labeled-knob>
+      <labeled-knob x="210" y="205" width="75" height="75" textColor="FFE5E5E5" trackForegroundColor="FFE5E5E5" trackBackgroundColor="FF1A1A1A" label="ENV AMT" textSize="18" type="float" minValue="0" maxValue="1" value="0.119999997317791" parameterName="FILTER_ENV_AMT">
+        <binding type="modulator" level="instrument" modulatorIndex="1" parameter="MOD_AMOUNT" translation="linear" translationOutputMin="0" translationOutputMax="3"/>
+      </labeled-knob>
+      <labeled-knob x="300" y="205" width="75" height="75" textColor="FFE5E5E5" trackForegroundColor="FFE5E5E5" trackBackgroundColor="FF1A1A1A" label="LFO AMT" textSize="18" type="float" minValue="0" maxValue="1" value="0.1599999964237213" parameterName="FILTER_LFO_AMT">
+        <binding type="modulator" level="instrument" modulatorIndex="2" parameter="MOD_AMOUNT" translation="linear" translationOutputMin="0" translationOutputMax="2"/>
+      </labeled-knob>
+      <image x="400" y="150" width="300" height="150" path="Resources/module_300x150.png"/>
+      <label x="410" y="165" width="280" height="30" text="LFO + NOISE" textSize="24" textColor="FF999999" alignment="center"/>
+      <labeled-knob x="430" y="205" width="75" height="75" textColor="FF999999" trackForegroundColor="FF999999" trackBackgroundColor="FF1A1A1A" label="LFO RATE" textSize="18" type="float" minValue="0" maxValue="1" value="0.9199999794363976" defaultValue="0.3" parameterName="LFO_RATE">
+        <binding type="modulator" level="instrument" modulatorIndex="2" parameter="FREQUENCY" translation="linear" translationOutputMin="0.05" translationOutputMax="50"/>
+      </labeled-knob>
+      <label x="520" y="190" width="80" height="15" text="LFO Wave" textSize="14" textColor="FF999999" alignment="center"/>
+      <menu x="520" y="210" width="80" height="25" textColor="FF999999" textSize="12" parameterName="LFO_WAVE" value="1">
+        <option name="Sine">
+          <binding type="modulator" level="instrument" modulatorIndex="2" parameter="SHAPE" translation="fixed_value" translationValue="sine"/>
+        </option>
+        <option name="Triangle">
+          <binding type="modulator" level="instrument" modulatorIndex="2" parameter="SHAPE" translation="fixed_value" translationValue="triangle"/>
+        </option>
+        <option name="Square">
+          <binding type="modulator" level="instrument" modulatorIndex="2" parameter="SHAPE" translation="fixed_value" translationValue="square"/>
+        </option>
+        <option name="Saw">
+          <binding type="modulator" level="instrument" modulatorIndex="2" parameter="SHAPE" translation="fixed_value" translationValue="saw"/>
+        </option>
+      </menu>
+      <labeled-knob x="620" y="205" width="75" height="75" textColor="FF999999" trackForegroundColor="FF999999" trackBackgroundColor="FF1A1A1A" label="NOISE LVL" textSize="18" type="float" minValue="0" maxValue="1" value="0.5399999879300594" defaultValue="0.3" parameterName="NOISE_LEVEL">
+        <binding type="amp" level="group" groupIndex="5" parameter="AMP_VOLUME" translation="linear" translationOutputMin="0" translationOutputMax="1"/>
+      </labeled-knob>
+      <label x="520" y="240" width="80" height="15" text="Noise Type" textSize="14" textColor="FF999999" alignment="center"/>
+      <menu x="520" y="260" width="80" height="25" textColor="FF999999" textSize="12" parameterName="NOISE_TYPE" value="2">
+        <option name="White">
+          <binding type="amp" level="group" groupIndex="5" parameter="GROUP_TUNING" translation="fixed_value" translationValue="0"/>
+        </option>
+        <option name="Pink">
+          <binding type="amp" level="group" groupIndex="5" parameter="GROUP_TUNING" translation="fixed_value" translationValue="12"/>
+        </option>
+      </menu>
+      <image x="700" y="150" width="300" height="150" path="Resources/module_300x150.png"/>
+      <label x="710" y="165" width="280" height="30" text="907 Filter Bank" textSize="24" textColor="FFBBBBBB" alignment="center"/>
+      <labeled-knob x="765" y="205" width="75" height="75" textColor="FFBBBBBB" trackForegroundColor="FFBBBBBB" trackBackgroundColor="FF1A1A1A" label="LEVEL" textSize="18" type="float" minValue="0" maxValue="1" value="0.05999999865889549" defaultValue="0.1" parameterName="FILTER_907_LEVEL">
+        <binding type="effect" level="instrument" effectIndex="7" parameter="FX_FILTER_FREQUENCY" translation="linear" translationOutputMin="500" translationOutputMax="4000"/>
+      </labeled-knob>
+      <labeled-knob x="865" y="205" width="75" height="75" textColor="FFBBBBBB" trackForegroundColor="FFBBBBBB" trackBackgroundColor="FF1A1A1A" label="RESONANCE" textSize="18" type="float" minValue="0" maxValue="1" value="0.2199999950826168" defaultValue="0.5" parameterName="FILTER_907_RES">
+        <binding type="effect" level="instrument" effectIndex="7" parameter="FX_FILTER_RESONANCE" translation="linear" translationOutputMin="0.1" translationOutputMax="4.0"/>
+      </labeled-knob>
+      <image x="0" y="300" width="700" height="150" path="Resources/module_700x150.png"/>
+      <label x="10" y="315" width="680" height="30" text="EFFECTS" textSize="24" textColor="FFE5E5E5" alignment="center"/>
+      <labeled-knob x="80" y="355" width="75" height="75" textColor="FFE5E5E5" trackForegroundColor="FFE5E5E5" trackBackgroundColor="FF1A1A1A" label="DRIVE" textSize="18" type="float" minValue="0" maxValue="1" value="0.7499999832361937" defaultValue="0.15" parameterName="ANALOG_DRIVE">
+        <binding type="effect" level="instrument" effectIndex="6" parameter="FX_DRIVE" translation="linear" translationOutputMin="1" translationOutputMax="5"/>
+      </labeled-knob>
+      <labeled-knob x="170" y="355" width="75" height="75" textColor="FFE5E5E5" trackForegroundColor="FFE5E5E5" trackBackgroundColor="FF1A1A1A" label="REVERB" textSize="18" type="float" minValue="0" maxValue="1" value="0.2799999937415123" defaultValue="0.4" parameterName="REVERB_AMOUNT">
+        <binding type="effect" level="instrument" effectIndex="1" parameter="FX_REVERB_WET_LEVEL" translation="linear" translationOutputMin="0" translationOutputMax="1"/>
+      </labeled-knob>
+      <labeled-knob x="260" y="355" width="75" height="75" textColor="FFE5E5E5" trackForegroundColor="FFE5E5E5" trackBackgroundColor="FF1A1A1A" label="DELAY" textSize="18" type="float" minValue="0" maxValue="1" value="0.7399999834597111" defaultValue="0.3" parameterName="DELAY_AMOUNT">
+        <binding type="effect" level="instrument" effectIndex="2" parameter="FX_WET_LEVEL" translation="linear" translationOutputMin="0" translationOutputMax="1"/>
+      </labeled-knob>
+      <labeled-knob x="350" y="355" width="75" height="75" textColor="FFE5E5E5" trackForegroundColor="FFE5E5E5" trackBackgroundColor="FF1A1A1A" label="CHORUS" textSize="18" type="float" minValue="0" maxValue="1" value="0.6899999845772982" defaultValue="0.25" parameterName="CHORUS_AMOUNT">
+        <binding type="effect" level="instrument" effectIndex="3" parameter="FX_MIX" translation="linear" translationOutputMin="0" translationOutputMax="1"/>
+      </labeled-knob>
+      <labeled-knob x="440" y="355" width="75" height="75" textColor="FFE5E5E5" trackForegroundColor="FFE5E5E5" trackBackgroundColor="FF1A1A1A" label="RING MOD" textSize="18" type="float" minValue="0" maxValue="1" value="0.5599999874830246" defaultValue="0" parameterName="RING_MOD_AMOUNT">
+        <binding type="effect" level="instrument" effectIndex="5" parameter="FX_DRIVE" translation="linear" translationOutputMin="0" translationOutputMax="10"/>
+      </labeled-knob>
+      <labeled-knob x="530" y="355" width="75" height="75" textColor="FFE5E5E5" trackForegroundColor="FFE5E5E5" trackBackgroundColor="FF1A1A1A" label="COMP" textSize="18" type="float" minValue="0" maxValue="1" value="0.4799999892711639" defaultValue="0.2" parameterName="COMPRESSOR_AMOUNT">
+        <binding type="effect" level="instrument" effectIndex="4" parameter="FX_THRESHOLD" translation="linear" translationOutputMin="-24" translationOutputMax="0"/>
+      </labeled-knob>
+      <image x="700" y="300" width="300" height="150" path="Resources/module_300x150.png"/>
+      <label x="710" y="315" width="280" height="30" text="modSynth" textSize="28" textColor="FFCCCCCC" alignment="center"/>
+      <label x="710" y="345" width="280" height="20" text="Moog Model 10 Emulation - v1.0" textSize="12" textColor="FF999999" alignment="center"/>
+      <label x="710" y="365" width="280" height="20" text="optimized for AKAI MPK mini" textSize="10" textColor="FF666666" alignment="center"/>
+      <label x="780" y="390" width="80" height="15" text="STATUS" textSize="12" textColor="FF999999" alignment="center"/>
+      <image x="790" y="405" width="25" height="25" path="Resources/led_green.png"/>
+      <image x="825" y="405" width="25" height="25" path="Resources/led_red.png"/>
+      <label x="890" y="390" width="60" height="15" text="ACTIVITY" textSize="12" textColor="FF999999" alignment="center"/>
+      <image x="905" y="405" width="25" height="25" path="Resources/led_white.png"/>
+      <image x="0" y="450" width="1000" height="180" path="Resources/module_1000x180_filter.png"/>
+      <label x="10" y="465" width="980" height="30" text="FILTER ENVELOPE" textSize="24" textColor="FFE5E5E5" alignment="center"/>
+      <image x="40" y="505" width="380" height="100" path="Resources/filter_env_static.png"/>
+      <labeled-knob x="490" y="505" width="75" height="75" textColor="FFE5E5E5" trackForegroundColor="FFE5E5E5" trackBackgroundColor="FF1A1A1A" label="ATTACK" textSize="18" type="float" minValue="0" maxValue="2" value="0.4399999976158142" parameterName="FILTER_ENV_ATTACK">
+        <binding type="modulator" level="instrument" modulatorIndex="1" parameter="ENV_ATTACK" translation="linear" translationOutputMin="0" translationOutputMax="2"/>
+      </labeled-knob>
+      <labeled-knob x="605" y="505" width="75" height="75" textColor="FFE5E5E5" trackForegroundColor="FFE5E5E5" trackBackgroundColor="FF1A1A1A" label="DECAY" textSize="18" type="float" minValue="0" maxValue="2" value="0.6599999666213989" parameterName="FILTER_ENV_DECAY">
+        <binding type="modulator" level="instrument" modulatorIndex="1" parameter="ENV_DECAY" translation="linear" translationOutputMin="0" translationOutputMax="2"/>
+      </labeled-knob>
+      <labeled-knob x="720" y="505" width="75" height="75" textColor="FFE5E5E5" trackForegroundColor="FFE5E5E5" trackBackgroundColor="FF1A1A1A" label="SUSTAIN" textSize="18" type="float" minValue="0" maxValue="1" value="0.7799999825656414" parameterName="FILTER_ENV_SUSTAIN">
+        <binding type="modulator" level="instrument" modulatorIndex="1" parameter="ENV_SUSTAIN" translation="linear" translationOutputMin="0" translationOutputMax="1"/>
+      </labeled-knob>
+      <labeled-knob x="835" y="505" width="75" height="75" textColor="FFE5E5E5" trackForegroundColor="FFE5E5E5" trackBackgroundColor="FF1A1A1A" label="RELEASE" textSize="18" type="float" minValue="0" maxValue="4" value="3.220000028610229" parameterName="FILTER_ENV_RELEASE">
+        <binding type="modulator" level="instrument" modulatorIndex="1" parameter="ENV_RELEASE" translation="linear" translationOutputMin="0" translationOutputMax="4"/>
+      </labeled-knob>
+      <image x="0" y="630" width="1000" height="180" path="Resources/module_1000x180_amp.png"/>
+      <label x="10" y="645" width="980" height="30" text="AMPLITUDE ENVELOPE" textSize="24" textColor="FFE5E5E5" alignment="center"/>
+      <image x="40" y="685" width="380" height="100" path="Resources/amp_env_static.png"/>
+      <labeled-knob x="490" y="685" width="75" height="75" textColor="FFE5E5E5" trackForegroundColor="FFE5E5E5" trackBackgroundColor="FF1A1A1A" label="ATTACK" textSize="18" type="float" minValue="0" maxValue="2" value="1.319999933242798" parameterName="ENV_ATTACK">
+        <binding type="modulator" level="instrument" modulatorIndex="0" parameter="ENV_ATTACK" translation="linear" translationOutputMin="0" translationOutputMax="2"/>
+      </labeled-knob>
+      <labeled-knob x="605" y="685" width="75" height="75" textColor="FFE5E5E5" trackForegroundColor="FFE5E5E5" trackBackgroundColor="FF1A1A1A" label="DECAY" textSize="18" type="float" minValue="0" maxValue="2" value="0.8399999737739563" parameterName="ENV_DECAY">
+        <binding type="modulator" level="instrument" modulatorIndex="0" parameter="ENV_DECAY" translation="linear" translationOutputMin="0" translationOutputMax="2"/>
+      </labeled-knob>
+      <labeled-knob x="720" y="685" width="75" height="75" textColor="FFE5E5E5" trackForegroundColor="FFE5E5E5" trackBackgroundColor="FF1A1A1A" label="SUSTAIN" textSize="18" type="float" minValue="0" maxValue="1" value="0.7999999821186066" parameterName="ENV_SUSTAIN">
+        <binding type="modulator" level="instrument" modulatorIndex="0" parameter="ENV_SUSTAIN" translation="linear" translationOutputMin="0" translationOutputMax="1"/>
+      </labeled-knob>
+      <labeled-knob x="835" y="685" width="75" height="75" textColor="FFE5E5E5" trackForegroundColor="FFE5E5E5" trackBackgroundColor="FF1A1A1A" label="RELEASE" textSize="18" type="float" minValue="0" maxValue="4" value="2.39999994635582" parameterName="ENV_RELEASE">
+        <binding type="modulator" level="instrument" modulatorIndex="0" parameter="ENV_RELEASE" translation="linear" translationOutputMin="0" translationOutputMax="4"/>
+      </labeled-knob>
+    </tab>
+  </ui>
+  <midi>
+    <cc number="70">
+      <binding type="amp" level="group" groupIndex="0" parameter="GROUP_TUNING" translation="linear" translationOutputMin="-12" translationOutputMax="12"/>
+      <binding type="control" level="ui" position="3" parameter="VALUE" translation="linear" translationOutputMin="0" translationOutputMax="2"/>
+    </cc>
+    <cc number="71">
+      <binding type="amp" level="group" groupIndex="0" parameter="AMP_VOLUME" translation="linear" translationOutputMin="0" translationOutputMax="1"/>
+      <binding type="control" level="ui" position="4" parameter="VALUE" translation="linear" translationOutputMin="0" translationOutputMax="1"/>
+    </cc>
+    <cc number="72">
+      <binding type="amp" level="group" groupIndex="2" parameter="GROUP_TUNING" translation="linear" translationOutputMin="-12" translationOutputMax="12"/>
+      <binding type="control" level="ui" position="8" parameter="VALUE" translation="linear" translationOutputMin="0" translationOutputMax="2"/>
+    </cc>
+    <cc number="73">
+      <binding type="effect" level="instrument" effectIndex="0" parameter="FX_FILTER_FREQUENCY" translation="linear" translationOutputMin="100" translationOutputMax="8000"/>
+      <binding type="control" level="ui" position="18" parameter="VALUE" translation="linear" translationOutputMin="0" translationOutputMax="1"/>
+    </cc>
+    <cc number="74">
+      <binding type="effect" level="instrument" effectIndex="0" parameter="FX_FILTER_RESONANCE" translation="linear" translationOutputMin="0.1" translationOutputMax="4.0"/>
+      <binding type="control" level="ui" position="19" parameter="VALUE" translation="linear" translationOutputMin="0" translationOutputMax="1"/>
+    </cc>
+    <cc number="75">
+      <binding type="modulator" level="instrument" modulatorIndex="2" parameter="FREQUENCY" translation="linear" translationOutputMin="0.05" translationOutputMax="50"/>
+      <binding type="control" level="ui" position="24" parameter="VALUE" translation="linear" translationOutputMin="0" translationOutputMax="1"/>
+    </cc>
+    <cc number="76">
+      <binding type="effect" level="instrument" effectIndex="1" parameter="FX_REVERB_WET_LEVEL" translation="linear" translationOutputMin="0" translationOutputMax="1"/>
+      <binding type="control" level="ui" position="33" parameter="VALUE" translation="linear" translationOutputMin="0" translationOutputMax="1"/>
+    </cc>
+    <cc number="77">
+      <binding type="modulator" level="instrument" modulatorIndex="1" parameter="MOD_AMOUNT" translation="linear" translationOutputMin="0" translationOutputMax="3"/>
+      <binding type="control" level="ui" position="20" parameter="VALUE" translation="linear" translationOutputMin="0" translationOutputMax="1"/>
+    </cc>
+    <cc number="78">
+      <binding type="amp" level="group" groupIndex="1" parameter="AMP_VOLUME" translation="linear" translationOutputMin="0" translationOutputMax="1"/>
+    </cc>
+    <cc number="79">
+      <binding type="amp" level="group" groupIndex="4" parameter="GROUP_TUNING" translation="linear" translationOutputMin="-12" translationOutputMax="12"/>
+    </cc>
+    <cc number="80">
+      <binding type="amp" level="group" groupIndex="4" parameter="AMP_VOLUME" translation="linear" translationOutputMin="0" translationOutputMax="1"/>
+    </cc>
+    <cc number="81">
+      <binding type="amp" level="group" groupIndex="3" parameter="AMP_VOLUME" translation="linear" translationOutputMin="0" translationOutputMax="1"/>
+    </cc>
+    <cc number="82">
+      <binding type="effect" level="instrument" effectIndex="7" parameter="FX_FILTER_FREQUENCY" translation="linear" translationOutputMin="500" translationOutputMax="4000"/>
+    </cc>
+    <cc number="83">
+      <binding type="effect" level="instrument" effectIndex="7" parameter="FX_FILTER_RESONANCE" translation="linear" translationOutputMin="0.1" translationOutputMax="4.0"/>
+    </cc>
+    <cc number="84">
+      <binding type="amp" level="group" groupIndex="4" parameter="GROUP_TUNING" translation="linear" translationOutputMin="-50" translationOutputMax="50"/>
+    </cc>
+    <cc number="85">
+      <binding type="effect" level="instrument" effectIndex="5" parameter="FX_DRIVE" translation="linear" translationOutputMin="0" translationOutputMax="10"/>
+    </cc>
+    <cc number="86">
+      <binding type="effect" level="instrument" effectIndex="4" parameter="FX_THRESHOLD" translation="linear" translationOutputMin="-24" translationOutputMax="0"/>
+    </cc>
+    <cc number="16">
+      <binding type="amp" level="group" groupIndex="0" parameter="GROUP_TUNING" translation="linear" translationOutputMin="-12" translationOutputMax="12"/>
+    </cc>
+    <cc number="17">
+      <binding type="amp" level="group" groupIndex="0" parameter="AMP_VOLUME" translation="linear" translationOutputMin="0" translationOutputMax="1"/>
+    </cc>
+    <cc number="18">
+      <binding type="amp" level="group" groupIndex="2" parameter="GROUP_TUNING" translation="linear" translationOutputMin="-12" translationOutputMax="12"/>
+    </cc>
+    <cc number="19">
+      <binding type="amp" level="group" groupIndex="2" parameter="AMP_VOLUME" translation="linear" translationOutputMin="0" translationOutputMax="1"/>
+    </cc>
+    <cc number="20">
+      <binding type="effect" level="instrument" effectIndex="0" parameter="FX_FILTER_FREQUENCY" translation="linear" translationOutputMin="100" translationOutputMax="8000"/>
+    </cc>
+    <cc number="21">
+      <binding type="effect" level="instrument" effectIndex="0" parameter="FX_FILTER_RESONANCE" translation="linear" translationOutputMin="0.1" translationOutputMax="4.0"/>
+    </cc>
+    <cc number="22">
+      <binding type="modulator" level="instrument" modulatorIndex="2" parameter="FREQUENCY" translation="linear" translationOutputMin="0.05" translationOutputMax="50"/>
+    </cc>
+    <cc number="23">
+      <binding type="amp" level="group" groupIndex="5" parameter="AMP_VOLUME" translation="linear" translationOutputMin="0" translationOutputMax="1"/>
+    </cc>
+    <cc number="1">
+      <binding type="amp" level="group" groupIndex="0" parameter="GROUP_TUNING" translation="linear" translationOutputMin="-12" translationOutputMax="12"/>
+    </cc>
+    <cc number="2">
+      <binding type="amp" level="group" groupIndex="0" parameter="AMP_VOLUME" translation="linear" translationOutputMin="0" translationOutputMax="1"/>
+    </cc>
+    <cc number="3">
+      <binding type="amp" level="group" groupIndex="2" parameter="GROUP_TUNING" translation="linear" translationOutputMin="-12" translationOutputMax="12"/>
+    </cc>
+    <cc number="4">
+      <binding type="amp" level="group" groupIndex="2" parameter="AMP_VOLUME" translation="linear" translationOutputMin="0" translationOutputMax="1"/>
+    </cc>
+    <cc number="5">
+      <binding type="effect" level="instrument" effectIndex="0" parameter="FX_FILTER_FREQUENCY" translation="linear" translationOutputMin="100" translationOutputMax="8000"/>
+    </cc>
+    <cc number="6">
+      <binding type="effect" level="instrument" effectIndex="0" parameter="FX_FILTER_RESONANCE" translation="linear" translationOutputMin="0.1" translationOutputMax="4.0"/>
+    </cc>
+    <cc number="7">
+      <binding type="modulator" level="instrument" modulatorIndex="2" parameter="FREQUENCY" translation="linear" translationOutputMin="0.05" translationOutputMax="50"/>
+    </cc>
+    <cc number="8">
+      <binding type="amp" level="group" groupIndex="5" parameter="AMP_VOLUME" translation="linear" translationOutputMin="0" translationOutputMax="1"/>
+    </cc>
+    <cc number="90">
+      <binding type="effect" level="instrument" effectIndex="6" parameter="FX_DRIVE" translation="linear" translationOutputMin="1" translationOutputMax="5"/>
+    </cc>
+    <cc number="91">
+      <binding type="effect" level="instrument" effectIndex="1" parameter="FX_REVERB_WET_LEVEL" translation="linear" translationOutputMin="0" translationOutputMax="1"/>
+    </cc>
+    <cc number="92">
+      <binding type="effect" level="instrument" effectIndex="2" parameter="FX_WET_LEVEL" translation="linear" translationOutputMin="0" translationOutputMax="1"/>
+    </cc>
+    <cc number="93">
+      <binding type="effect" level="instrument" effectIndex="3" parameter="FX_MIX" translation="linear" translationOutputMin="0" translationOutputMax="1"/>
+    </cc>
+    <cc number="94">
+      <binding type="modulator" level="instrument" modulatorIndex="1" parameter="MOD_AMOUNT" translation="linear" translationOutputMin="0" translationOutputMax="3"/>
+    </cc>
+    <cc number="95">
+      <binding type="modulator" level="instrument" modulatorIndex="2" parameter="MOD_AMOUNT" translation="linear" translationOutputMin="0" translationOutputMax="2"/>
+    </cc>
+    <cc number="96">
+      <binding type="amp" level="instrument" parameter="AMP_VEL_TRACK" translation="linear" translationOutputMin="0" translationOutputMax="1"/>
+    </cc>
+    <cc number="100">
+      <binding type="modulator" level="instrument" modulatorIndex="0" parameter="ENV_ATTACK" translation="linear" translationOutputMin="0" translationOutputMax="2"/>
+    </cc>
+    <cc number="101">
+      <binding type="modulator" level="instrument" modulatorIndex="0" parameter="ENV_DECAY" translation="linear" translationOutputMin="0" translationOutputMax="2"/>
+    </cc>
+    <cc number="102">
+      <binding type="modulator" level="instrument" modulatorIndex="0" parameter="ENV_SUSTAIN" translation="linear" translationOutputMin="0" translationOutputMax="1"/>
+    </cc>
+    <cc number="103">
+      <binding type="modulator" level="instrument" modulatorIndex="0" parameter="ENV_RELEASE" translation="linear" translationOutputMin="0" translationOutputMax="4"/>
+    </cc>
+    <cc number="104">
+      <binding type="modulator" level="instrument" modulatorIndex="1" parameter="ENV_ATTACK" translation="linear" translationOutputMin="0" translationOutputMax="2"/>
+    </cc>
+    <cc number="105">
+      <binding type="modulator" level="instrument" modulatorIndex="1" parameter="ENV_DECAY" translation="linear" translationOutputMin="0" translationOutputMax="2"/>
+    </cc>
+    <cc number="106">
+      <binding type="modulator" level="instrument" modulatorIndex="1" parameter="ENV_SUSTAIN" translation="linear" translationOutputMin="0" translationOutputMax="1"/>
+    </cc>
+    <cc number="107">
+      <binding type="modulator" level="instrument" modulatorIndex="1" parameter="ENV_RELEASE" translation="linear" translationOutputMin="0" translationOutputMax="4"/>
+    </cc>
+    <pitchBend>
+      <binding type="amp" level="instrument" parameter="GLOBAL_TUNING" translation="linear" translationOutputMin="-2" translationOutputMax="2"/>
+    </pitchBend>
+  </midi>
+  <groups globalTuning="-36.0">
+    <group name="VCO1_BASIC" volume="0.8" ampVelTrack="0.3" groupTuning="6.0" modVolume="0.9699999783188105">
+      <sample path="Samples\vco1_saw.wav" rootNote="60" keyRangeLow="24" keyRangeHigh="96" velRangeLow="0" velRangeHigh="99" loopEnabled="true" loopStart="2000" loopEnd="94000" loopCrossfadeLength="400"/>
+      <sample path="Samples\vco1_square.wav" rootNote="60" keyRangeLow="24" keyRangeHigh="96" velRangeLow="0" velRangeHigh="99" loopEnabled="true" loopStart="2000" loopEnd="94000" loopCrossfadeLength="400"/>
+      <sample path="Samples\vco1_triangle.wav" rootNote="60" keyRangeLow="24" keyRangeHigh="96" velRangeLow="0" velRangeHigh="99" loopEnabled="true" loopStart="2000" loopEnd="94000" loopCrossfadeLength="400"/>
+      <effects/>
+    </group>
+    <group name="VCO1_FM" volume="0.0" ampVelTrack="1.0" modVolume="1.0">
+      <sample path="Samples\vco1_saw_fm.wav" rootNote="60" keyRangeLow="24" keyRangeHigh="96" velRangeLow="100" velRangeHigh="127" loopEnabled="true" loopStart="2000" loopEnd="94000" loopCrossfadeLength="400"/>
+      <sample path="Samples\vco1_square_fm.wav" rootNote="60" keyRangeLow="24" keyRangeHigh="96" velRangeLow="100" velRangeHigh="127" loopEnabled="true" loopStart="2000" loopEnd="94000" loopCrossfadeLength="400"/>
+      <sample path="Samples\vco1_triangle_fm.wav" rootNote="60" keyRangeLow="24" keyRangeHigh="96" velRangeLow="100" velRangeHigh="127" loopEnabled="true" loopStart="2000" loopEnd="94000" loopCrossfadeLength="400"/>
+      <effects/>
+    </group>
+    <group name="VCO2_BASIC" volume="0.8" tune="3" ampVelTrack="0.3" groupTuning="2.399999141693115" modVolume="0.0">
+      <sample path="Samples\vco2_saw.wav" rootNote="60" keyRangeLow="24" keyRangeHigh="96" velRangeLow="0" velRangeHigh="99" loopEnabled="true" loopStart="2000" loopEnd="94000" loopCrossfadeLength="400"/>
+      <sample path="Samples\vco2_square.wav" rootNote="60" keyRangeLow="24" keyRangeHigh="96" velRangeLow="0" velRangeHigh="99" loopEnabled="true" loopStart="2000" loopEnd="94000" loopCrossfadeLength="400"/>
+      <sample path="Samples\vco2_triangle.wav" rootNote="60" keyRangeLow="24" keyRangeHigh="96" velRangeLow="0" velRangeHigh="99" loopEnabled="true" loopStart="2000" loopEnd="94000" loopCrossfadeLength="400"/>
+      <effects/>
+    </group>
+    <group name="VCO2_SYNC" volume="0.0" tune="3" ampVelTrack="1.0" modVolume="0.0">
+      <sample path="Samples\vco2_saw_sync.wav" rootNote="60" keyRangeLow="24" keyRangeHigh="96" velRangeLow="100" velRangeHigh="127" loopEnabled="true" loopStart="2000" loopEnd="94000" loopCrossfadeLength="400"/>
+      <sample path="Samples\vco2_square_sync.wav" rootNote="60" keyRangeLow="24" keyRangeHigh="96" velRangeLow="100" velRangeHigh="127" loopEnabled="true" loopStart="2000" loopEnd="94000" loopCrossfadeLength="400"/>
+      <sample path="Samples\vco2_triangle_sync.wav" rootNote="60" keyRangeLow="24" keyRangeHigh="96" velRangeLow="100" velRangeHigh="127" loopEnabled="true" loopStart="2000" loopEnd="94000" loopCrossfadeLength="400"/>
+      <effects/>
+    </group>
+    <group name="VCO3" volume="0.6" tune="-7" ampVelTrack="0.3" groupTuning="-2.760000228881836" modVolume="0.0">
+      <sample path="Samples\vco2_saw.wav" rootNote="60" keyRangeLow="24" keyRangeHigh="96" velRangeLow="0" velRangeHigh="99" loopEnabled="true" loopStart="2000" loopEnd="94000" loopCrossfadeLength="400"/>
+      <sample path="Samples\vco2_square.wav" rootNote="60" keyRangeLow="24" keyRangeHigh="96" velRangeLow="0" velRangeHigh="99" loopEnabled="true" loopStart="2000" loopEnd="94000" loopCrossfadeLength="400"/>
+      <effects/>
+    </group>
+    <group name="NOISE" volume="0.4" ampVelTrack="0.2" modVolume="0.5399999879300594" groupTuning="12">
+      <sample path="Samples\noise_white.wav" rootNote="60" keyRangeLow="24" keyRangeHigh="96" velRangeLow="0" velRangeHigh="127" loopEnabled="true" loopStart="1000" loopEnd="47000" loopCrossfadeLength="200"/>
+      <sample path="Samples\noise_pink.wav" rootNote="60" keyRangeLow="24" keyRangeHigh="96" velRangeLow="0" velRangeHigh="127" loopEnabled="true" loopStart="1000" loopEnd="47000" loopCrossfadeLength="200"/>
+      <effects/>
+    </group>
+    <group name="LFO_SAMPLES" volume="0.0">
+      <sample path="Samples\lfo_sine.wav" rootNote="60" keyRangeLow="24" keyRangeHigh="96" velRangeLow="0" velRangeHigh="127" loopEnabled="true" loopStart="0" loopEnd="47999" loopCrossfadeLength="0"/>
+      <effects/>
+    </group>
+  </groups>
+  <effects>
+    <effect type="lowpass" frequency="1363.999971747398" resonance="3.785039370160872"/>
+    <effect type="reverb" wetLevel="0.2799999937415123"/>
+    <effect type="delay" delayTime="0.2" feedback="0.2" wetLevel="0.7399999834597111"/>
+    <effect type="chorus" mix="0.6899999845772982" modDepth="0.3" modRate="0.5"/>
+    <effect type="compressor" ratio="4" attack="0.1" release="0.1" threshold="-18"/>
+    <effect type="waveshaper" drive="1"/>
+    <effect type="wavefolder" drive="1.6" threshold="0.25"/>
+    <effect type="lowpass" frequency="709.9999953061342" resonance="0.9579999819844961" enabled="true"/>
+  </effects>
+  <modulators>
+    <envelope name="ENV1" attack="1.319999933242798" decay="0.8399999737739563" sustain="0.7999999821186066" release="2.39999994635582" scope="voice">
+      <binding type="amp" level="group" groupIndex="0" parameter="AMP_VOLUME" modBehavior="multiply"/>
+      <binding type="amp" level="group" groupIndex="1" parameter="AMP_VOLUME" modBehavior="multiply"/>
+      <binding type="amp" level="group" groupIndex="2" parameter="AMP_VOLUME" modBehavior="multiply"/>
+      <binding type="amp" level="group" groupIndex="3" parameter="AMP_VOLUME" modBehavior="multiply"/>
+      <binding type="amp" level="group" groupIndex="4" parameter="AMP_VOLUME" modBehavior="multiply"/>
+      <binding type="amp" level="group" groupIndex="5" parameter="AMP_VOLUME" modBehavior="multiply"/>
+    </envelope>
+    <envelope name="ENV2" attack="0.4399999976158142" decay="0.6599999666213989" sustain="0.7799999825656414" release="3.220000028610229" modAmount="0.359999991953373" scope="voice">
+      <binding type="effect" level="instrument" effectIndex="0" parameter="FX_FILTER_FREQUENCY" modBehavior="add" translation="linear" translationOutputMin="-1500" translationOutputMax="3000"/>
+    </envelope>
+    <lfo name="LFO1" frequency="46.00399897290766" shape="sine" sync="false" scope="global" modAmount="0.3199999928474426">
+      <binding type="effect" level="instrument" effectIndex="0" parameter="FX_FILTER_FREQUENCY" modBehavior="add" translation="linear" translationOutputMin="-800" translationOutputMax="800"/>
+    </lfo>
+  </modulators>
+  <tags/>
+  <buses/>
+  <noteSequences/>
+</DecentSampler>

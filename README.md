@@ -5,7 +5,7 @@
 [![DecentSampler](https://img.shields.io/badge/DecentSampler-Compatible-green.svg)](https://www.decentsamples.com/)
 [![Version](https://img.shields.io/badge/Version-1.0-blue.svg)](../../releases)
 
-A warm, vintage-inspired modular synthesizer plugin for DecentSampler, recreating the classic sound and workflow of 1970s analog synthesizers with 10 factory presets.
+A warm, vintage-inspired modular synthesizer plugin for DecentSampler, recreating the classic sound and workflow of 1970s analog synthesizers with 2 example presets.
 
 ![modSynth Interface](modSynth_v1.jpg)
 
@@ -31,7 +31,7 @@ A warm, vintage-inspired modular synthesizer plugin for DecentSampler, recreatin
 - **Ring Modulation** for metallic tones
 
 ### Factory Presets
-- **10 Factory Presets** showcasing different sonic capabilities
+- **2 Factory Presets** showcasing different sonic capabilities
 - **Various sound types** from classic leads to experimental textures
 - **Preset settings** demonstrating different synthesis techniques
 
@@ -73,7 +73,8 @@ A warm, vintage-inspired modular synthesizer plugin for DecentSampler, recreatin
 modSynth/
 ├── modSynth/                        # Complete DecentSampler library
 │   ├── modSynth.dspreset            # Main instrument definition
-│   ├── presets/                     # 10 professional presets
+│   ├── modSynth_p1.dspreset         # Factory preset 1
+│   ├── modSynth_p2.dspreset         # Factory preset 2
 │   ├── Samples/                     # Generated audio samples
 │   ├── Resources/                   # Generated UI graphics
 │   └── DSLibraryInfo.xml            # Library metadata
@@ -113,69 +114,6 @@ Want to modify the synthesizer? Here's how:
 3. **Add parameters**: Edit `modSynth.dspreset` to add new controls
 4. **Regenerate**: Run the generation scripts to update the library
 
-## Factory Presets
-
-modSynth v1.0 includes 10 presets that showcase different synthesizer capabilities:
-
-### 1. Classic Lead
-*Analog lead sound*
-- Thick saw waves with subtle detuning
-- Moog-style filter sweep
-- Suitable for solos and melodic lines
-
-### 2. Deep Bass
-*Electronic bass*
-- Sub-fundamental with upper harmonics
-- Tight filter envelope
-- Good for electronic music and hip-hop
-
-### 3. Lush Pad
-*Evolving textures*
-- Three-oscillator unison with FM
-- Slow LFO modulation
-- Reverb and chorus effects
-
-### 4. Acid Squelch
-*Acid house sound*
-- Single saw wave through resonant filter
-- Envelope modulation
-- TB-303 style squelch
-
-### 5. FM Bell
-*Frequency modulation tones*
-- FM synthesis
-- Metallic harmonic content
-- Good for leads and arpeggios
-
-### 6. Sync Lead
-*Hard sync tones*
-- VCO hard sync for harmonic content
-- Filter with resonance
-- Aggressive lead sounds
-
-### 7. Ring Mod Pluck
-*Percussive metallic tones*
-- Ring modulation for metallic character
-- Quick envelope decay
-- Textural sounds
-
-### 8. Sweeping Arp
-*Moving filter sequences*
-- LFO modulation
-- 907 filter bank
-- Good for arpeggiated sequences
-
-### 9. Noise Texture
-*Experimental soundscapes*
-- Noise generator as primary source
-- Effects processing
-- Ambient and experimental sounds
-
-### 10. Fat Unison
-*Unison sound*
-- All three VCOs in unison
-- Subtle detuning for width
-- Analog supersaw sound
 
 ## Usage Guide
 
@@ -217,7 +155,7 @@ modSynth works with most MIDI controllers out of the box. The 8 most important c
 - **Sample Rate**: 44.1 kHz
 - **Bit Depth**: 16-bit
 - **Format**: DecentSampler (.dspreset)
-- **Presets**: 10 factory presets
+- **Presets**: 2 factory presets
 - **Requirements**: DecentSampler 1.6.0+ (free plugin)
 - **Platform**: Windows, macOS, Linux
 - **Host**: VST, AU, AAX, Standalone
