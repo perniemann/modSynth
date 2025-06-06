@@ -1,0 +1,11 @@
+# modSynth - Python Dependencies
+# Vintage Analog Synthesizer for DecentSampler
+
+# Image processing for UI generation
+Pillow>=10.0.0
+
+# Numerical computing for audio sample generation
+numpy>=1.24.0
+
+# Scientific computing for advanced audio processing
+scipy>=1.10.0 

@@ -1,0 +1,105 @@
+name: Build modSynth Library
+
+on:
+  push:
+    branches: [ main, develop ]
+    tags: [ 'v*' ]  # Trigger on version tags
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+    
+    - name: Set up Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: '3.10'
+    
+    - name: Cache Python dependencies
+      uses: actions/cache@v4
+      with:
+        path: ~/.cache/pip
+        key: ${{ runner.os }}-pip-${{ hashFiles('**/requirements.txt') }}
+        restore-keys: |
+          ${{ runner.os }}-pip-
+    
+    - name: Install dependencies
+      run: |
+        python -m pip install --upgrade pip
+        pip install -r requirements.txt
+    
+    - name: Run build script
+      run: python build.py
+    
+    - name: Check library structure
+      run: |
+        echo "🔍 Checking generated files..."
+        ls -la "modSynth/"
+        ls -la "modSynth/Samples/"
+        ls -la "modSynth/Resources/"
+        
+        echo "📊 Library statistics:"
+        echo "Audio samples: $(ls -1 'modSynth/Samples/'*.wav | wc -l)"
+        echo "UI resources: $(ls -1 'modSynth/Resources/'* | wc -l)"
+        echo "Total size: $(du -sh 'modSynth/' | cut -f1)"
+    
+    - name: Package DecentSampler Library
+      run: |
+        # Get version from git tag or use current date
+        if git describe --tags --exact-match HEAD 2>/dev/null; then
+          VERSION=$(git describe --tags --exact-match HEAD)
+        else
+          VERSION="v1.0"
+        fi
+        
+        # Create properly named .dslibrary file
+        cd modSynth
+        zip -r ../modSynth_${VERSION}.dslibrary .
+        cd ..
+        echo "📦 Created: modSynth_${VERSION}.dslibrary ($(du -h modSynth_${VERSION}.dslibrary | cut -f1))"
+        
+        # Debug: Show what we created
+        ls -la modSynth_${VERSION}.dslibrary
+        file modSynth_${VERSION}.dslibrary
+        
+        # Save version for next step
+        echo "LIBRARY_VERSION=${VERSION}" >> $GITHUB_ENV
+        echo "LIBRARY_FILE=modSynth_${VERSION}.dslibrary" >> $GITHUB_ENV
+    
+    - name: Upload DecentSampler Library
+      uses: actions/upload-artifact@v4
+      if: success()
+      with:
+        name: modSynth_${{ env.LIBRARY_VERSION }}
+        path: ${{ env.LIBRARY_FILE }}
+        retention-days: 90
+    
+    - name: Create GitHub Release
+      if: startsWith(github.ref, 'refs/tags/v')
+      uses: softprops/action-gh-release@v2
+      with:
+        files: ${{ env.LIBRARY_FILE }}
+        body: |
+          # 🎹 modSynth ${{ env.LIBRARY_VERSION }}
+          
+          Vintage analog synthesizer for DecentSampler
+          
+          ## ✨ Features
+          - 3 VCOs with saw, square, triangle waves
+          - FM synthesis and hard sync capabilities
+          - Vintage-style filter with cutoff and resonance
+          - LFO with multiple waveforms
+          - Studio effects: Drive, Reverb, Delay, Chorus, Compressor
+          
+          ## 🎯 Installation
+          1. Download `modSynth_${{ env.LIBRARY_VERSION }}.dslibrary` below
+          2. Load it directly in DecentSampler
+          3. Start making music!
+        draft: false
+        prerelease: false 
