@@ -1,3 +1,21 @@
 <?xml version="1.0" encoding="UTF-8"?>
-
-<DecentSamplerLibraryInfo name="modSynth v1.0 - Moog Model 10 Emulation"/>
+<DecentSamplerLibraryInfo name="modSynth 2" version="2.0.0" coverArt="Images/cover.png">
+  <presetMenu>
+    <menu name="Bass">
+      <preset file="Cellar.dspreset" />
+      <preset file="Rubber.dspreset" />
+    </menu>
+    <menu name="Lead">
+      <preset file="Sync Lead.dspreset" />
+      <preset file="Glass Whistle.dspreset" />
+    </menu>
+    <menu name="Keys">
+      <preset file="Pulse Keys.dspreset" />
+      <preset file="Pluck.dspreset" />
+    </menu>
+    <menu name="Pad">
+      <preset file="Slow Lamp.dspreset" />
+      <preset file="Tape Room.dspreset" />
+    </menu>
+  </presetMenu>
+</DecentSamplerLibraryInfo>

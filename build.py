@@ -1,217 +1,106 @@
 #!/usr/bin/env python3
-"""
-modSynth Build Script
-====================
+"""Build modSynth 2: wavetables, panel, presets, preview, package.
 
-Generates all required files for the modSynth DecentSampler library:
-- Audio samples (via generate_samples.py)
-- UI graphics (via generate_panel.py)
-- Validates the complete library structure
-
-Run this script to rebuild the entire modSynth library from scratch.
+    python build.py            write modSynth/ and docs/panel.png, then check them
+    python build.py --check    build elsewhere and compare with what is committed
+    python build.py --package  also write dist/modSynth-<version>.dslibrary
 """
 
-import os
+import argparse
 import sys
-import subprocess
-import time
+import tempfile
+import zipfile
 from pathlib import Path
 
-# Fix Windows console encoding issues
-if sys.platform == "win32":
-    try:
-        sys.stdout.reconfigure(encoding='utf-8')
-    except:
-        pass
+ROOT = Path(__file__).resolve().parent
+sys.path.insert(0, str(ROOT / "tools"))
 
-def print_header(title):
-    """Print a formatted header"""
-    print(f"\n{'='*60}")
-    print(f"🔺 {title}")
-    print(f"{'='*60}")
+import numpy as np  # noqa: E402
+from PIL import Image  # noqa: E402
 
-def print_step(step_name):
-    """Print a formatted step"""
-    print(f"\n📋 {step_name}...")
+import instrument  # noqa: E402
+import panel  # noqa: E402
+import preview  # noqa: E402
+import validate  # noqa: E402
+import wavetables  # noqa: E402
 
-def print_success(message):
-    """Print a success message"""
-    print(f"✅ {message}")
+LIBRARY = ROOT / "modSynth"
+SHOWN = 520  # panel rows left visible above the player's keyboard at full size
 
-def print_error(message):
-    """Print an error message"""
-    print(f"❌ {message}")
 
-def run_script(script_name, description):
-    """Run a Python script and handle errors"""
-    print_step(f"Running {description}")
-    
-    try:
-        result = subprocess.run([sys.executable, script_name], 
-                              capture_output=True, text=True, check=True)
-        
-        if result.stdout:
-            print(result.stdout)
-        
-        print_success(f"{description} completed successfully")
-        return True
-        
-    except subprocess.CalledProcessError as e:
-        print_error(f"{description} failed with exit code {e.returncode}")
-        if e.stdout:
-            print("STDOUT:", e.stdout)
-        if e.stderr:
-            print("STDERR:", e.stderr)
-        return False
-    except FileNotFoundError:
-        print_error(f"Script {script_name} not found")
-        return False
+def build(library, picture):
+    library.mkdir(parents=True, exist_ok=True)
+    wavetables.build(library)
+    panel.build(library)
+    instrument.build(library)
+    drawn = preview.render(library / "modSynth 2.dspreset")
+    drawn = drawn.crop((0, 0, drawn.width, SHOWN * preview.SCALE))
+    # Cover: the filter, square, straight from the panel.
+    left = 450 * preview.SCALE
+    side = 250 * preview.SCALE
+    drawn.crop((left, 6, left + side, 6 + side)).resize((500, 500), Image.LANCZOS).save(library / "Images" / "cover.png")
+    picture.parent.mkdir(parents=True, exist_ok=True)
+    drawn.save(picture)
 
-def check_dependencies():
-    """Check if required Python packages are installed"""
-    print_step("Checking dependencies")
-    
-    required_packages = ['numpy', 'scipy', 'PIL']
-    missing_packages = []
-    
-    for package in required_packages:
-        try:
-            if package == 'PIL':
-                import PIL
-            else:
-                __import__(package)
-            print(f"   ✅ {package}")
-        except ImportError:
-            missing_packages.append(package)
-            print(f"   ❌ {package}")
-    
-    if missing_packages:
-        print_error("Missing required packages. Install with:")
-        print(f"   pip install -r requirements.txt")
-        return False
-    
-    print_success("All dependencies available")
-    return True
 
-def validate_library_structure():
-    """Validate that the library structure is correct"""
-    print_step("Validating library structure")
-    
-    base_path = Path("modSynth")
-    required_files = [
-        "modSynth.dspreset",
-        "DSLibraryInfo.xml"
-    ]
-    
-    required_dirs = [
-        "Samples",
-        "Resources"
-    ]
-    
-    # Check files in modSynth directory
-    for file_name in required_files:
-        file_path = base_path / file_name
-        if file_path.exists():
-            print(f"   ✅ {file_name}")
-        else:
-            print(f"   ❌ {file_name} (missing)")
-            return False
-    
-    # Check directories in modSynth directory
-    for dir_name in required_dirs:
-        dir_path = base_path / dir_name
-        if dir_path.exists() and dir_path.is_dir():
-            file_count = len(list(dir_path.glob("*")))
-            print(f"   ✅ {dir_name}/ ({file_count} files)")
-        else:
-            print(f"   ❌ {dir_name}/ (missing or empty)")
-            return False
-    
-    # Check files in root directory
-    root_files = ["README.md", "modSynth_v1.jpg"]
-    for file_name in root_files:
-        file_path = Path(file_name)
-        if file_path.exists():
-            print(f"   ✅ {file_name} (root)")
-        else:
-            print(f"   ❌ {file_name} (missing from root)")
-            return False
-    
-    print_success("Library structure is valid")
-    return True
+def files(folder):
+    return {p.relative_to(folder).as_posix(): p for p in sorted(folder.rglob("*")) if p.is_file()}
 
-def get_library_stats():
-    """Get statistics about the generated library"""
-    print_step("Gathering library statistics")
-    
-    base_path = Path("modSynth")
-    
-    # Count files and calculate sizes
-    sample_files = list(base_path.glob("Samples/*.wav"))
-    resource_files = list(base_path.glob("Resources/*"))
-    
-    sample_size = sum(f.stat().st_size for f in sample_files)
-    resource_size = sum(f.stat().st_size for f in resource_files)
-    
-    print(f"   📊 Audio Samples: {len(sample_files)} files ({sample_size/1024/1024:.1f} MB)")
-    print(f"   📊 UI Resources: {len(resource_files)} files ({resource_size/1024:.1f} KB)")
-    print(f"   📊 Total Library Size: {(sample_size + resource_size)/1024/1024:.1f} MB")
-    
-    return {
-        'sample_count': len(sample_files),
-        'resource_count': len(resource_files),
-        'total_size_mb': (sample_size + resource_size) / 1024 / 1024
-    }
+
+def same(a, b):
+    if a.suffix == ".png":
+        one, two = (np.asarray(Image.open(p).convert("RGBA"), int) for p in (a, b))
+        return one.shape == two.shape and np.abs(one - two).max() <= 2
+    if a.suffix == ".wav":
+        one, two = (np.frombuffer(p.read_bytes()[44:], "<i2").astype(int) for p in (a, b))
+        return one.shape == two.shape and np.abs(one - two).max() <= 1
+    return a.read_bytes() == b.read_bytes()
+
+
+def drift():
+    with tempfile.TemporaryDirectory() as folder:
+        fresh = Path(folder)
+        build(fresh / "modSynth", fresh / "docs" / "panel.png")
+        built = files(fresh)
+        kept = {f"modSynth/{name}": path for name, path in files(LIBRARY).items()}
+        kept["docs/panel.png"] = ROOT / "docs" / "panel.png"
+        found = [f"{name}: not committed" for name in built.keys() - kept.keys()]
+        found += [f"{name}: no longer built" for name in kept.keys() - built.keys()]
+        found += [f"{name}: differs from the build" for name in built.keys() & kept.keys() if not same(built[name], kept[name])]
+        return sorted(found)
+
+
+def package():
+    target = ROOT / "dist" / f"modSynth-{instrument.VERSION}.dslibrary"
+    target.parent.mkdir(exist_ok=True)
+    with zipfile.ZipFile(target, "w", zipfile.ZIP_DEFLATED) as archive:
+        for name, path in files(LIBRARY).items():
+            entry = zipfile.ZipInfo(name, (2026, 1, 1, 0, 0, 0))
+            entry.compress_type = zipfile.ZIP_DEFLATED
+            entry.external_attr = 0o644 << 16
+            archive.writestr(entry, path.read_bytes())
+        archive.writestr(zipfile.ZipInfo("LICENSE", (2026, 1, 1, 0, 0, 0)), (ROOT / "LICENSE").read_bytes())
+    return target
+
 
 def main():
-    """Main build process"""
-    start_time = time.time()
-    
-    print_header("modSynth Library Builder")
-    print("🎵 Building complete DecentSampler library from source")
-    
-    # Check dependencies first
-    if not check_dependencies():
-        print_error("Build failed: Missing dependencies")
+    options = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    options.add_argument("--check", action="store_true")
+    options.add_argument("--package", action="store_true")
+    chosen = options.parse_args()
+
+    if not chosen.check:
+        build(LIBRARY, ROOT / "docs" / "panel.png")
+    problems = (drift() if chosen.check else []) + validate.check_library(LIBRARY)
+    for problem in problems:
+        print(problem, file=sys.stderr)
+    if problems:
         return 1
-    
-    # Step 1: Generate audio samples
-    if not run_script("generate_samples.py", "Audio Sample Generation"):
-        print_error("Build failed: Could not generate audio samples")
-        return 1
-    
-    # Step 2: Generate UI graphics
-    if not run_script("generate_panel.py", "UI Graphics Generation"):
-        print_error("Build failed: Could not generate UI graphics")
-        return 1
-    
-    # Step 3: Validate library structure
-    if not validate_library_structure():
-        print_error("Build failed: Invalid library structure")
-        return 1
-    
-    # Step 4: Get statistics
-    stats = get_library_stats()
-    
-    # Build completion
-    build_time = time.time() - start_time
-    
-    print_header("Build Complete!")
-    print(f"✅ modSynth library built successfully in {build_time:.1f} seconds")
-    print(f"📁 Output: modSynth/")
-    print(f"🎹 Ready to load in DecentSampler")
-    
-    print(f"\n📈 Final Statistics:")
-    print(f"   • {stats['sample_count']} audio samples generated")
-    print(f"   • {stats['resource_count']} UI graphics created")
-    print(f"   • {stats['total_size_mb']:.1f} MB total library size")
-    
-    print(f"\n🚀 Next Steps:")
-    print(f"   1. Load 'modSynth/' in DecentSampler")
-    print(f"   2. Test the synthesizer")
-    print(f"   3. Share your music!")
-    
+    print(f"{len(files(LIBRARY))} files checked against the Decent Sampler {validate.GUIDE} guide")
+    if chosen.package:
+        print(package().relative_to(ROOT))
     return 0
 
+
 if __name__ == "__main__":
-    sys.exit(main()) 
+    sys.exit(main())

@@ -1,0 +1,442 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<DecentSampler minVersion="1.43.0">
+  <ui width="1040" height="680" bgColor="FF2B3A38">
+    <controlStyles>
+      <knobStyle id="knob-plain">
+        <ticks count="11" r1="43" r2="48" width="1.6" color="FFF1ECDD" opacity="0.75" />
+        <circle r="35" fill="FF141210" />
+        <image path="Images/cap.png" x="12" y="12" w="76" h="76" />
+        <pointer shape="rounded" r1="12" r2="33" width="5" color="FFF1ECDD" />
+      </knobStyle>
+      <knobStyle id="knob-centre">
+        <ticks count="11" r1="43" r2="48" width="1.6" color="FFF1ECDD" opacity="0.75" />
+        <ticks count="3" r1="40.5" r2="50" width="2.4" color="FFF1ECDD" />
+        <circle r="35" fill="FF141210" />
+        <image path="Images/cap.png" x="12" y="12" w="76" h="76" />
+        <pointer shape="rounded" r1="12" r2="33" width="5" color="FFF1ECDD" />
+      </knobStyle>
+      <knobStyle id="knob-depth">
+        <ticks count="11" r1="43" r2="48" width="1.6" color="FFF1ECDD" opacity="0.75" />
+        <circle r="35" fill="FF141210" />
+        <image path="Images/cap-red.png" x="12" y="12" w="76" h="76" />
+        <pointer shape="rounded" r1="12" r2="33" width="5" color="FFF1ECDD" />
+      </knobStyle>
+      <knobStyle id="knob-main">
+        <ticks count="11" r1="43" r2="48" width="0.9" color="FFF1ECDD" opacity="0.75" />
+        <circle r="35" fill="FF141210" />
+        <image path="Images/cap-main.png" x="12" y="12" w="76" h="76" />
+        <pointer shape="rounded" r1="20" r2="34.5" width="2.6" color="FFF1ECDD" />
+      </knobStyle>
+      <sliderStyle id="fader">
+        <ticks count="6" thickness="56" width="2" color="FFF1ECDD" opacity="0.55" />
+        <track thickness="14" radius="50" fill="FF0D1211">
+          <innerShadow dx="0" dy="0" blur="3" color="CC000000" />
+        </track>
+        <thumb length="36" thickness="66" radius="16" fill="FF141210" outlineColor="FF3A3632" outlineWidth="2">
+          <shadow dx="0" dy="0" blur="5" color="AA000000" />
+        </thumb>
+        <thumb length="5" thickness="58" radius="20" fill="FFF1ECDD" />
+      </sliderStyle>
+      <buttonStyle id="button-slope">
+        <image path="Images/slope-24.png" x="0" y="0" w="100" h="100" state="0" />
+        <image path="Images/slope-12.png" x="0" y="0" w="100" h="100" state="1" />
+      </buttonStyle>
+      <buttonStyle id="button-drive-on">
+        <image path="Images/drive-off.png" x="0" y="0" w="100" h="100" state="0" />
+        <image path="Images/drive-on.png" x="0" y="0" w="100" h="100" state="1" />
+      </buttonStyle>
+    </controlStyles>
+    <tab name="main">
+      <image x="0" y="0" width="1040" height="680" path="Images/panel.png" aspectRatioMode="stretch" />
+      <oscilloscope x="800" y="287" width="200" height="160" backgroundColor="FF10201C" waveColor="FFA6F2B8" lineThickness="2" showCenterLine="false" />
+      <image x="800" y="287" width="200" height="160" path="Images/graticule.png" aspectRatioMode="stretch" />
+      <menu x="20" y="60" width="108" height="40" tags="osc1-wave" value="3" textColor="FFF1ECDD" backgroundColor="FF0D1211" highlightedTextColor="FF141210" highlightedBackgroundColor="FFF1ECDD" textSize="15" hAlign="left">
+        <option name="Saw">
+          <binding type="general" level="group" groupIndex="0" parameter="OSCILLATOR_WAVEFORM" translation="fixed_value" translationValue="saw" />
+        </option>
+        <option name="Square">
+          <binding type="general" level="group" groupIndex="0" parameter="OSCILLATOR_WAVEFORM" translation="fixed_value" translationValue="square" />
+        </option>
+        <option name="Triangle">
+          <binding type="general" level="group" groupIndex="0" parameter="OSCILLATOR_WAVEFORM" translation="fixed_value" translationValue="triangle" />
+        </option>
+        <option name="Sine">
+          <binding type="general" level="group" groupIndex="0" parameter="OSCILLATOR_WAVEFORM" translation="fixed_value" translationValue="sine" />
+        </option>
+      </menu>
+      <control x="144" y="54" width="52" height="52" tags="osc1-tune" tooltip="Osc 1 tune - semitones, from the next note on" parameterName="Osc 1 tune" style="rotary_vertical_drag" controlStyle="knob-centre" valueType="integer" minValue="-24" maxValue="24" value="0" defaultValue="0" textColor="FFF1ECDD" trackForegroundColor="FFF1ECDD" trackBackgroundColor="FF141210">
+        <binding type="amp" level="group" groupIndex="0" parameter="GROUP_TRANSPOSE" translation="linear" translationOutputMin="-24" translationOutputMax="24" />
+      </control>
+      <menu x="20" y="132" width="108" height="40" tags="osc2-wave" value="2" textColor="FFF1ECDD" backgroundColor="FF0D1211" highlightedTextColor="FF141210" highlightedBackgroundColor="FFF1ECDD" textSize="15" hAlign="left">
+        <option name="Saw">
+          <binding type="general" level="group" groupIndex="1" parameter="OSCILLATOR_WAVEFORM" translation="fixed_value" translationValue="saw" />
+        </option>
+        <option name="Square">
+          <binding type="general" level="group" groupIndex="1" parameter="OSCILLATOR_WAVEFORM" translation="fixed_value" translationValue="square" />
+        </option>
+        <option name="Triangle">
+          <binding type="general" level="group" groupIndex="1" parameter="OSCILLATOR_WAVEFORM" translation="fixed_value" translationValue="triangle" />
+        </option>
+        <option name="Sine">
+          <binding type="general" level="group" groupIndex="1" parameter="OSCILLATOR_WAVEFORM" translation="fixed_value" translationValue="sine" />
+        </option>
+      </menu>
+      <control x="144" y="126" width="52" height="52" tags="osc2-tune" tooltip="Osc 2 tune - semitones, from the next note on" parameterName="Osc 2 tune" style="rotary_vertical_drag" controlStyle="knob-centre" valueType="integer" minValue="-24" maxValue="24" value="-12" defaultValue="0" textColor="FFF1ECDD" trackForegroundColor="FFF1ECDD" trackBackgroundColor="FF141210">
+        <binding type="amp" level="group" groupIndex="1" parameter="GROUP_TRANSPOSE" translation="linear" translationOutputMin="-24" translationOutputMax="24" />
+      </control>
+      <control x="212" y="126" width="52" height="52" tags="osc2-fine" tooltip="Osc 2 fine - up to 50 cents either way" parameterName="Osc 2 fine" style="rotary_vertical_drag" controlStyle="knob-centre" valueType="float" minValue="-50" maxValue="50" value="9" defaultValue="6" textColor="FFF1ECDD" trackForegroundColor="FFF1ECDD" trackBackgroundColor="FF141210">
+        <binding type="amp" level="group" groupIndex="1" parameter="GROUP_TUNING" translation="linear" translationOutputMin="-0.5" translationOutputMax="0.5" />
+      </control>
+      <menu x="20" y="204" width="108" height="40" tags="osc3-table" value="2" textColor="FFF1ECDD" backgroundColor="FF0D1211" highlightedTextColor="FF141210" highlightedBackgroundColor="FFF1ECDD" textSize="15" hAlign="left">
+        <option name="Pulse">
+          <binding type="amp" level="group" groupIndex="2" parameter="ENABLED" translation="fixed_value" translationValue="true" />
+          <binding type="amp" level="group" groupIndex="3" parameter="ENABLED" translation="fixed_value" translationValue="false" />
+        </option>
+        <option name="Sync">
+          <binding type="amp" level="group" groupIndex="2" parameter="ENABLED" translation="fixed_value" translationValue="false" />
+          <binding type="amp" level="group" groupIndex="3" parameter="ENABLED" translation="fixed_value" translationValue="true" />
+        </option>
+      </menu>
+      <control x="144" y="198" width="52" height="52" tags="osc3-tune" tooltip="Osc 3 tune - semitones, from the next note on" parameterName="Osc 3 tune" style="rotary_vertical_drag" controlStyle="knob-centre" valueType="integer" minValue="-24" maxValue="24" value="12" defaultValue="0" textColor="FFF1ECDD" trackForegroundColor="FFF1ECDD" trackBackgroundColor="FF141210">
+        <binding type="amp" level="group" groupIndex="2" parameter="GROUP_TRANSPOSE" translation="linear" translationOutputMin="-24" translationOutputMax="24" />
+        <binding type="amp" level="group" groupIndex="3" parameter="GROUP_TRANSPOSE" translation="linear" translationOutputMin="-24" translationOutputMax="24" />
+      </control>
+      <control x="212" y="198" width="52" height="52" tags="osc3-fine" tooltip="Osc 3 fine - up to 50 cents either way" parameterName="Osc 3 fine" style="rotary_vertical_drag" controlStyle="knob-centre" valueType="float" minValue="-50" maxValue="50" value="-4" defaultValue="0" textColor="FFF1ECDD" trackForegroundColor="FFF1ECDD" trackBackgroundColor="FF141210">
+        <binding type="amp" level="group" groupIndex="2" parameter="GROUP_TUNING" translation="linear" translationOutputMin="-0.5" translationOutputMax="0.5" />
+        <binding type="amp" level="group" groupIndex="3" parameter="GROUP_TUNING" translation="linear" translationOutputMin="-0.5" translationOutputMax="0.5" />
+      </control>
+      <control x="300" y="198" width="52" height="52" tags="osc3-shape" tooltip="Osc 3 shape - narrows the pulse, or raises the sync ratio" parameterName="Osc 3 shape" style="rotary_vertical_drag" controlStyle="knob-plain" valueType="float" minValue="0" maxValue="1" value="0.2" defaultValue="0.2" textColor="FFF1ECDD" trackForegroundColor="FFF1ECDD" trackBackgroundColor="FF141210">
+        <binding type="general" level="group" groupIndex="2" parameter="OSCILLATOR_WAVETABLE_POSITION" translation="linear" translationOutputMin="0" translationOutputMax="1" />
+        <binding type="general" level="group" groupIndex="3" parameter="OSCILLATOR_WAVETABLE_POSITION" translation="linear" translationOutputMin="0" translationOutputMax="1" />
+      </control>
+      <control x="372" y="198" width="52" height="52" tags="env-shape" tooltip="Envelope to shape - the filter envelope moves osc 3's shape" parameterName="Envelope to shape" style="rotary_vertical_drag" controlStyle="knob-depth" valueType="float" minValue="0" maxValue="1" value="0" defaultValue="0" textColor="FFF1ECDD" trackForegroundColor="FFB5452F" trackBackgroundColor="FF141210">
+        <binding type="modulator" level="instrument" modulatorIndex="1" parameter="MOD_AMOUNT" translation="linear" translationOutputMin="0" translationOutputMax="1" />
+      </control>
+      <control x="300" y="54" width="52" height="52" tags="osc1-level" parameterName="Osc 1 level" style="rotary_vertical_drag" controlStyle="knob-plain" valueType="float" minValue="0" maxValue="1" value="0.6" defaultValue="0.6" textColor="FFF1ECDD" trackForegroundColor="FFF1ECDD" trackBackgroundColor="FF141210">
+        <binding type="amp" level="group" groupIndex="0" parameter="AMP_VOLUME" translation="linear" translationOutputMin="0" translationOutputMax="1" />
+      </control>
+      <control x="372" y="54" width="52" height="52" tags="osc2-level" parameterName="Osc 2 level" style="rotary_vertical_drag" controlStyle="knob-plain" valueType="float" minValue="0" maxValue="1" value="0.25" defaultValue="0.45" textColor="FFF1ECDD" trackForegroundColor="FFF1ECDD" trackBackgroundColor="FF141210">
+        <binding type="amp" level="group" groupIndex="1" parameter="AMP_VOLUME" translation="linear" translationOutputMin="0" translationOutputMax="1" />
+      </control>
+      <control x="300" y="126" width="52" height="52" tags="osc3-level" parameterName="Osc 3 level" style="rotary_vertical_drag" controlStyle="knob-plain" valueType="float" minValue="0" maxValue="1" value="0.12" defaultValue="0" textColor="FFF1ECDD" trackForegroundColor="FFF1ECDD" trackBackgroundColor="FF141210">
+        <binding type="amp" level="group" groupIndex="2" parameter="AMP_VOLUME" translation="linear" translationOutputMin="0" translationOutputMax="1.8" />
+        <binding type="amp" level="group" groupIndex="3" parameter="AMP_VOLUME" translation="linear" translationOutputMin="0" translationOutputMax="1.8" />
+      </control>
+      <control x="372" y="126" width="52" height="52" tags="noise-level" parameterName="Noise level" style="rotary_vertical_drag" controlStyle="knob-plain" valueType="float" minValue="0" maxValue="1" value="0.06" defaultValue="0" textColor="FFF1ECDD" trackForegroundColor="FFF1ECDD" trackBackgroundColor="FF141210">
+        <binding type="amp" level="group" groupIndex="4" parameter="AMP_VOLUME" translation="linear" translationOutputMin="0" translationOutputMax="0.5" />
+      </control>
+      <control x="472" y="86" width="120" height="120" tags="cutoff" tooltip="Filter cutoff - 30 Hz to 18 kHz" parameterName="Filter cutoff" style="rotary_vertical_drag" controlStyle="knob-main" valueType="float" minValue="0" maxValue="1" value="0.563" defaultValue="0.62" textColor="FFF1ECDD" trackForegroundColor="FFF1ECDD" trackBackgroundColor="FF141210">
+        <binding type="effect" level="group" groupIndex="0" effectIndex="0" parameter="FX_FILTER_FREQUENCY" translation="table" translationTable="0,30;0.0416667,39.2;0.0833333,51.1;0.125,66.7;0.166667,87.1;0.208333,113.7;0.25,148.5;0.291667,193.8;0.333333,253;0.375,330.3;0.416667,431.2;0.458333,562.9;0.5,734.8;0.541667,959.3;0.583333,1252.3;0.625,1634.8;0.666667,2134.1;0.708333,2786;0.75,3636.9;0.791667,4747.8;0.833333,6197.9;0.875,8091;0.916667,10562.3;0.958333,13788.5;1,18000" />
+        <binding type="effect" level="group" groupIndex="0" effectIndex="1" parameter="FX_FILTER_FREQUENCY" translation="table" translationTable="0,30;0.0416667,39.2;0.0833333,51.1;0.125,66.7;0.166667,87.1;0.208333,113.7;0.25,148.5;0.291667,193.8;0.333333,253;0.375,330.3;0.416667,431.2;0.458333,562.9;0.5,734.8;0.541667,959.3;0.583333,1252.3;0.625,1634.8;0.666667,2134.1;0.708333,2786;0.75,3636.9;0.791667,4747.8;0.833333,6197.9;0.875,8091;0.916667,10562.3;0.958333,13788.5;1,18000" />
+        <binding type="effect" level="group" groupIndex="1" effectIndex="0" parameter="FX_FILTER_FREQUENCY" translation="table" translationTable="0,30;0.0416667,39.2;0.0833333,51.1;0.125,66.7;0.166667,87.1;0.208333,113.7;0.25,148.5;0.291667,193.8;0.333333,253;0.375,330.3;0.416667,431.2;0.458333,562.9;0.5,734.8;0.541667,959.3;0.583333,1252.3;0.625,1634.8;0.666667,2134.1;0.708333,2786;0.75,3636.9;0.791667,4747.8;0.833333,6197.9;0.875,8091;0.916667,10562.3;0.958333,13788.5;1,18000" />
+        <binding type="effect" level="group" groupIndex="1" effectIndex="1" parameter="FX_FILTER_FREQUENCY" translation="table" translationTable="0,30;0.0416667,39.2;0.0833333,51.1;0.125,66.7;0.166667,87.1;0.208333,113.7;0.25,148.5;0.291667,193.8;0.333333,253;0.375,330.3;0.416667,431.2;0.458333,562.9;0.5,734.8;0.541667,959.3;0.583333,1252.3;0.625,1634.8;0.666667,2134.1;0.708333,2786;0.75,3636.9;0.791667,4747.8;0.833333,6197.9;0.875,8091;0.916667,10562.3;0.958333,13788.5;1,18000" />
+        <binding type="effect" level="group" groupIndex="2" effectIndex="0" parameter="FX_FILTER_FREQUENCY" translation="table" translationTable="0,30;0.0416667,39.2;0.0833333,51.1;0.125,66.7;0.166667,87.1;0.208333,113.7;0.25,148.5;0.291667,193.8;0.333333,253;0.375,330.3;0.416667,431.2;0.458333,562.9;0.5,734.8;0.541667,959.3;0.583333,1252.3;0.625,1634.8;0.666667,2134.1;0.708333,2786;0.75,3636.9;0.791667,4747.8;0.833333,6197.9;0.875,8091;0.916667,10562.3;0.958333,13788.5;1,18000" />
+        <binding type="effect" level="group" groupIndex="2" effectIndex="1" parameter="FX_FILTER_FREQUENCY" translation="table" translationTable="0,30;0.0416667,39.2;0.0833333,51.1;0.125,66.7;0.166667,87.1;0.208333,113.7;0.25,148.5;0.291667,193.8;0.333333,253;0.375,330.3;0.416667,431.2;0.458333,562.9;0.5,734.8;0.541667,959.3;0.583333,1252.3;0.625,1634.8;0.666667,2134.1;0.708333,2786;0.75,3636.9;0.791667,4747.8;0.833333,6197.9;0.875,8091;0.916667,10562.3;0.958333,13788.5;1,18000" />
+        <binding type="effect" level="group" groupIndex="3" effectIndex="0" parameter="FX_FILTER_FREQUENCY" translation="table" translationTable="0,30;0.0416667,39.2;0.0833333,51.1;0.125,66.7;0.166667,87.1;0.208333,113.7;0.25,148.5;0.291667,193.8;0.333333,253;0.375,330.3;0.416667,431.2;0.458333,562.9;0.5,734.8;0.541667,959.3;0.583333,1252.3;0.625,1634.8;0.666667,2134.1;0.708333,2786;0.75,3636.9;0.791667,4747.8;0.833333,6197.9;0.875,8091;0.916667,10562.3;0.958333,13788.5;1,18000" />
+        <binding type="effect" level="group" groupIndex="3" effectIndex="1" parameter="FX_FILTER_FREQUENCY" translation="table" translationTable="0,30;0.0416667,39.2;0.0833333,51.1;0.125,66.7;0.166667,87.1;0.208333,113.7;0.25,148.5;0.291667,193.8;0.333333,253;0.375,330.3;0.416667,431.2;0.458333,562.9;0.5,734.8;0.541667,959.3;0.583333,1252.3;0.625,1634.8;0.666667,2134.1;0.708333,2786;0.75,3636.9;0.791667,4747.8;0.833333,6197.9;0.875,8091;0.916667,10562.3;0.958333,13788.5;1,18000" />
+        <binding type="effect" level="group" groupIndex="4" effectIndex="0" parameter="FX_FILTER_FREQUENCY" translation="table" translationTable="0,30;0.0416667,39.2;0.0833333,51.1;0.125,66.7;0.166667,87.1;0.208333,113.7;0.25,148.5;0.291667,193.8;0.333333,253;0.375,330.3;0.416667,431.2;0.458333,562.9;0.5,734.8;0.541667,959.3;0.583333,1252.3;0.625,1634.8;0.666667,2134.1;0.708333,2786;0.75,3636.9;0.791667,4747.8;0.833333,6197.9;0.875,8091;0.916667,10562.3;0.958333,13788.5;1,18000" />
+        <binding type="effect" level="group" groupIndex="4" effectIndex="1" parameter="FX_FILTER_FREQUENCY" translation="table" translationTable="0,30;0.0416667,39.2;0.0833333,51.1;0.125,66.7;0.166667,87.1;0.208333,113.7;0.25,148.5;0.291667,193.8;0.333333,253;0.375,330.3;0.416667,431.2;0.458333,562.9;0.5,734.8;0.541667,959.3;0.583333,1252.3;0.625,1634.8;0.666667,2134.1;0.708333,2786;0.75,3636.9;0.791667,4747.8;0.833333,6197.9;0.875,8091;0.916667,10562.3;0.958333,13788.5;1,18000" />
+      </control>
+      <control x="624" y="54" width="52" height="52" tags="resonance" parameterName="Filter resonance" style="rotary_vertical_drag" controlStyle="knob-plain" valueType="float" minValue="0" maxValue="1" value="0.06" defaultValue="0.12" textColor="FFF1ECDD" trackForegroundColor="FFF1ECDD" trackBackgroundColor="FF141210">
+        <binding type="effect" level="group" groupIndex="0" effectIndex="0" parameter="FX_FILTER_RESONANCE" translation="linear" translationOutputMin="0.6" translationOutputMax="4.5" />
+        <binding type="effect" level="group" groupIndex="1" effectIndex="0" parameter="FX_FILTER_RESONANCE" translation="linear" translationOutputMin="0.6" translationOutputMax="4.5" />
+        <binding type="effect" level="group" groupIndex="2" effectIndex="0" parameter="FX_FILTER_RESONANCE" translation="linear" translationOutputMin="0.6" translationOutputMax="4.5" />
+        <binding type="effect" level="group" groupIndex="3" effectIndex="0" parameter="FX_FILTER_RESONANCE" translation="linear" translationOutputMin="0.6" translationOutputMax="4.5" />
+        <binding type="effect" level="group" groupIndex="4" effectIndex="0" parameter="FX_FILTER_RESONANCE" translation="linear" translationOutputMin="0.6" translationOutputMax="4.5" />
+      </control>
+      <control x="624" y="126" width="52" height="52" tags="env-cutoff" tooltip="Envelope to cutoff - how far the filter envelope opens the filter" parameterName="Envelope to cutoff" style="rotary_vertical_drag" controlStyle="knob-depth" valueType="float" minValue="0" maxValue="1" value="0.45" defaultValue="0.55" textColor="FFF1ECDD" trackForegroundColor="FFB5452F" trackBackgroundColor="FF141210">
+        <binding type="modulator" level="instrument" modulatorIndex="0" parameter="MOD_AMOUNT" translation="table" translationTable="0,0;0.125,0.002;0.25,0.0156;0.375,0.0527;0.5,0.125;0.625,0.2441;0.75,0.4219;0.875,0.6699;1,1" />
+      </control>
+      <button x="614" y="204" width="72" height="40" tags="slope" tooltip="Filter slope - 24 dB cuts harder above the cutoff" style="text" value="1" controlStyle="button-slope">
+        <state name="24 dB">
+          <binding type="effect" level="group" groupIndex="0" effectIndex="1" parameter="ENABLED" translation="fixed_value" translationValue="true" />
+          <binding type="effect" level="group" groupIndex="1" effectIndex="1" parameter="ENABLED" translation="fixed_value" translationValue="true" />
+          <binding type="effect" level="group" groupIndex="2" effectIndex="1" parameter="ENABLED" translation="fixed_value" translationValue="true" />
+          <binding type="effect" level="group" groupIndex="3" effectIndex="1" parameter="ENABLED" translation="fixed_value" translationValue="true" />
+          <binding type="effect" level="group" groupIndex="4" effectIndex="1" parameter="ENABLED" translation="fixed_value" translationValue="true" />
+        </state>
+        <state name="12 dB">
+          <binding type="effect" level="group" groupIndex="0" effectIndex="1" parameter="ENABLED" translation="fixed_value" translationValue="false" />
+          <binding type="effect" level="group" groupIndex="1" effectIndex="1" parameter="ENABLED" translation="fixed_value" translationValue="false" />
+          <binding type="effect" level="group" groupIndex="2" effectIndex="1" parameter="ENABLED" translation="fixed_value" translationValue="false" />
+          <binding type="effect" level="group" groupIndex="3" effectIndex="1" parameter="ENABLED" translation="fixed_value" translationValue="false" />
+          <binding type="effect" level="group" groupIndex="4" effectIndex="1" parameter="ENABLED" translation="fixed_value" translationValue="false" />
+        </state>
+      </button>
+      <control x="734" y="54" width="52" height="52" tags="drive" parameterName="Drive" style="rotary_vertical_drag" controlStyle="knob-plain" valueType="float" minValue="0" maxValue="1" value="0.3" defaultValue="0.3" textColor="FFF1ECDD" trackForegroundColor="FFF1ECDD" trackBackgroundColor="FF141210">
+        <binding type="effect" level="instrument" effectIndex="0" parameter="FX_DRIVE" translation="table" translationTable="0,1;0.5,4;1,16" />
+        <binding type="effect" level="instrument" effectIndex="0" parameter="FX_OUTPUT_LEVEL" translation="table" translationTable="0,1;0.5,0.3;1,0.15" />
+      </control>
+      <button x="828" y="60" width="72" height="40" tags="drive-on" style="text" value="0" controlStyle="button-drive-on">
+        <state name="Drive off">
+          <binding type="effect" level="instrument" effectIndex="0" parameter="ENABLED" translation="fixed_value" translationValue="false" />
+        </state>
+        <state name="Drive on">
+          <binding type="effect" level="instrument" effectIndex="0" parameter="ENABLED" translation="fixed_value" translationValue="true" />
+        </state>
+      </button>
+      <control x="942" y="54" width="52" height="52" tags="chorus" parameterName="Chorus mix" style="rotary_vertical_drag" controlStyle="knob-plain" valueType="float" minValue="0" maxValue="1" value="0.5" defaultValue="0" textColor="FFF1ECDD" trackForegroundColor="FFF1ECDD" trackBackgroundColor="FF141210">
+        <binding type="effect" level="instrument" effectIndex="1" parameter="FX_MIX" translation="linear" translationOutputMin="0" translationOutputMax="0.6" />
+      </control>
+      <control x="734" y="126" width="52" height="52" tags="delay-time" tooltip="Delay time - 0.05 to 1 second" parameterName="Delay time" style="rotary_vertical_drag" controlStyle="knob-plain" valueType="float" minValue="0" maxValue="1" value="0.668" defaultValue="0.45" textColor="FFF1ECDD" trackForegroundColor="FFF1ECDD" trackBackgroundColor="FF141210">
+        <binding type="effect" level="instrument" effectIndex="2" parameter="FX_DELAY_TIME" translation="table" translationTable="0,0.05;0.125,0.0841;0.25,0.1534;0.375,0.2478;0.5,0.3634;0.625,0.4978;0.75,0.6495;0.875,0.8172;1,1" />
+      </control>
+      <control x="838" y="126" width="52" height="52" tags="delay-feedback" parameterName="Delay feedback" style="rotary_vertical_drag" controlStyle="knob-plain" valueType="float" minValue="0" maxValue="1" value="0.55" defaultValue="0.4" textColor="FFF1ECDD" trackForegroundColor="FFF1ECDD" trackBackgroundColor="FF141210">
+        <binding type="effect" level="instrument" effectIndex="2" parameter="FX_FEEDBACK" translation="linear" translationOutputMin="0" translationOutputMax="0.85" />
+      </control>
+      <control x="942" y="126" width="52" height="52" tags="delay-mix" parameterName="Delay mix" style="rotary_vertical_drag" controlStyle="knob-plain" valueType="float" minValue="0" maxValue="1" value="0.3" defaultValue="0" textColor="FFF1ECDD" trackForegroundColor="FFF1ECDD" trackBackgroundColor="FF141210">
+        <binding type="effect" level="instrument" effectIndex="2" parameter="FX_WET_LEVEL" translation="linear" translationOutputMin="0" translationOutputMax="0.7" />
+      </control>
+      <control x="734" y="198" width="52" height="52" tags="reverb-size" parameterName="Reverb size" style="rotary_vertical_drag" controlStyle="knob-plain" valueType="float" minValue="0" maxValue="1" value="0.7" defaultValue="0.6" textColor="FFF1ECDD" trackForegroundColor="FFF1ECDD" trackBackgroundColor="FF141210">
+        <binding type="effect" level="instrument" effectIndex="3" parameter="FX_REVERB_ROOM_SIZE" translation="linear" translationOutputMin="0" translationOutputMax="1" />
+      </control>
+      <control x="838" y="198" width="52" height="52" tags="reverb-damping" tooltip="Reverb damping - darkens the tail" parameterName="Reverb damping" style="rotary_vertical_drag" controlStyle="knob-plain" valueType="float" minValue="0" maxValue="1" value="0.45" defaultValue="0.45" textColor="FFF1ECDD" trackForegroundColor="FFF1ECDD" trackBackgroundColor="FF141210">
+        <binding type="effect" level="instrument" effectIndex="3" parameter="FX_REVERB_DAMPING" translation="linear" translationOutputMin="0" translationOutputMax="1" />
+      </control>
+      <control x="942" y="198" width="52" height="52" tags="reverb-mix" parameterName="Reverb mix" style="rotary_vertical_drag" controlStyle="knob-plain" valueType="float" minValue="0" maxValue="1" value="0.35" defaultValue="0" textColor="FFF1ECDD" trackForegroundColor="FFF1ECDD" trackBackgroundColor="FF141210">
+        <binding type="effect" level="instrument" effectIndex="3" parameter="FX_REVERB_WET_LEVEL" translation="linear" translationOutputMin="0" translationOutputMax="0.7" />
+      </control>
+      <menu x="20" y="322" width="108" height="40" tags="mode" tooltip="Voice mode - Mono restarts the envelopes on every note, Legato does not" value="1" textColor="FFF1ECDD" backgroundColor="FF0D1211" highlightedTextColor="FF141210" highlightedBackgroundColor="FFF1ECDD" textSize="15" hAlign="left">
+        <option name="Poly">
+          <binding type="general" level="group" groupIndex="0" parameter="OSCILLATOR_POLYPHONY" translation="fixed_value" translationValue="8" />
+          <binding type="general" level="group" groupIndex="1" parameter="OSCILLATOR_POLYPHONY" translation="fixed_value" translationValue="8" />
+          <binding type="general" level="group" groupIndex="2" parameter="OSCILLATOR_POLYPHONY" translation="fixed_value" translationValue="8" />
+          <binding type="general" level="group" groupIndex="3" parameter="OSCILLATOR_POLYPHONY" translation="fixed_value" translationValue="8" />
+          <binding type="general" level="group" groupIndex="4" parameter="OSCILLATOR_POLYPHONY" translation="fixed_value" translationValue="8" />
+          <binding type="amp" level="instrument" parameter="GLIDE_MODE" translation="fixed_value" translationValue="off" />
+          <binding type="amp" level="instrument" parameter="GLIDE_RETRIGGER" translation="fixed_value" translationValue="true" />
+        </option>
+        <option name="Mono">
+          <binding type="general" level="group" groupIndex="0" parameter="OSCILLATOR_POLYPHONY" translation="fixed_value" translationValue="1" />
+          <binding type="general" level="group" groupIndex="1" parameter="OSCILLATOR_POLYPHONY" translation="fixed_value" translationValue="1" />
+          <binding type="general" level="group" groupIndex="2" parameter="OSCILLATOR_POLYPHONY" translation="fixed_value" translationValue="1" />
+          <binding type="general" level="group" groupIndex="3" parameter="OSCILLATOR_POLYPHONY" translation="fixed_value" translationValue="1" />
+          <binding type="general" level="group" groupIndex="4" parameter="OSCILLATOR_POLYPHONY" translation="fixed_value" translationValue="1" />
+          <binding type="amp" level="instrument" parameter="GLIDE_MODE" translation="fixed_value" translationValue="always" />
+          <binding type="amp" level="instrument" parameter="GLIDE_RETRIGGER" translation="fixed_value" translationValue="true" />
+        </option>
+        <option name="Legato">
+          <binding type="general" level="group" groupIndex="0" parameter="OSCILLATOR_POLYPHONY" translation="fixed_value" translationValue="1" />
+          <binding type="general" level="group" groupIndex="1" parameter="OSCILLATOR_POLYPHONY" translation="fixed_value" translationValue="1" />
+          <binding type="general" level="group" groupIndex="2" parameter="OSCILLATOR_POLYPHONY" translation="fixed_value" translationValue="1" />
+          <binding type="general" level="group" groupIndex="3" parameter="OSCILLATOR_POLYPHONY" translation="fixed_value" translationValue="1" />
+          <binding type="general" level="group" groupIndex="4" parameter="OSCILLATOR_POLYPHONY" translation="fixed_value" translationValue="1" />
+          <binding type="amp" level="instrument" parameter="GLIDE_MODE" translation="fixed_value" translationValue="legato" />
+          <binding type="amp" level="instrument" parameter="GLIDE_RETRIGGER" translation="fixed_value" translationValue="false" />
+        </option>
+      </menu>
+      <control x="20" y="398" width="52" height="52" tags="glide" tooltip="Glide time - used by Mono and Legato" parameterName="Glide time" style="rotary_vertical_drag" controlStyle="knob-plain" valueType="float" minValue="0" maxValue="1" value="0.244" defaultValue="0.3" textColor="FFF1ECDD" trackForegroundColor="FFF1ECDD" trackBackgroundColor="FF141210">
+        <binding type="amp" level="instrument" parameter="GLIDE_TIME" translation="table" translationTable="0,0.005;0.125,0.0133;0.25,0.0517;0.375,0.1337;0.5,0.2693;0.625,0.4667;0.75,0.7333;0.875,1.0757;1,1.5" />
+      </control>
+      <control x="76" y="398" width="52" height="52" tags="velocity" tooltip="Velocity depth - playing harder is louder and brighter" parameterName="Velocity depth" style="rotary_vertical_drag" controlStyle="knob-depth" valueType="float" minValue="0" maxValue="1" value="0.25" defaultValue="0.4" textColor="FFF1ECDD" trackForegroundColor="FFB5452F" trackBackgroundColor="FF141210">
+        <binding type="amp" level="instrument" parameter="AMP_VEL_TRACK" translation="linear" translationOutputMin="0" translationOutputMax="1" />
+        <binding type="modulator" level="instrument" modulatorIndex="6" parameter="MOD_AMOUNT" translation="linear" translationOutputMin="0" translationOutputMax="1" />
+      </control>
+      <menu x="152" y="322" width="108" height="40" tags="lfo-wave" value="1" textColor="FFF1ECDD" backgroundColor="FF0D1211" highlightedTextColor="FF141210" highlightedBackgroundColor="FFF1ECDD" textSize="15" hAlign="left">
+        <option name="Sine">
+          <binding type="modulator" level="instrument" modulatorIndex="2" parameter="SHAPE" translation="fixed_value" translationValue="sine" />
+          <binding type="modulator" level="instrument" modulatorIndex="3" parameter="SHAPE" translation="fixed_value" translationValue="sine" />
+          <binding type="modulator" level="instrument" modulatorIndex="4" parameter="SHAPE" translation="fixed_value" translationValue="sine" />
+          <binding type="modulator" level="instrument" modulatorIndex="5" parameter="SHAPE" translation="fixed_value" translationValue="sine" />
+        </option>
+        <option name="Triangle">
+          <binding type="modulator" level="instrument" modulatorIndex="2" parameter="SHAPE" translation="fixed_value" translationValue="triangle" />
+          <binding type="modulator" level="instrument" modulatorIndex="3" parameter="SHAPE" translation="fixed_value" translationValue="triangle" />
+          <binding type="modulator" level="instrument" modulatorIndex="4" parameter="SHAPE" translation="fixed_value" translationValue="triangle" />
+          <binding type="modulator" level="instrument" modulatorIndex="5" parameter="SHAPE" translation="fixed_value" translationValue="triangle" />
+        </option>
+        <option name="Saw">
+          <binding type="modulator" level="instrument" modulatorIndex="2" parameter="SHAPE" translation="fixed_value" translationValue="saw" />
+          <binding type="modulator" level="instrument" modulatorIndex="3" parameter="SHAPE" translation="fixed_value" translationValue="saw" />
+          <binding type="modulator" level="instrument" modulatorIndex="4" parameter="SHAPE" translation="fixed_value" translationValue="saw" />
+          <binding type="modulator" level="instrument" modulatorIndex="5" parameter="SHAPE" translation="fixed_value" translationValue="saw" />
+        </option>
+        <option name="Square">
+          <binding type="modulator" level="instrument" modulatorIndex="2" parameter="SHAPE" translation="fixed_value" translationValue="square" />
+          <binding type="modulator" level="instrument" modulatorIndex="3" parameter="SHAPE" translation="fixed_value" translationValue="square" />
+          <binding type="modulator" level="instrument" modulatorIndex="4" parameter="SHAPE" translation="fixed_value" translationValue="square" />
+          <binding type="modulator" level="instrument" modulatorIndex="5" parameter="SHAPE" translation="fixed_value" translationValue="square" />
+        </option>
+      </menu>
+      <control x="272" y="316" width="52" height="52" tags="lfo-rate" tooltip="LFO rate - 0.05 to 20 Hz" parameterName="LFO rate" style="rotary_vertical_drag" controlStyle="knob-plain" valueType="float" minValue="0" maxValue="1" value="0.362" defaultValue="0.77" textColor="FFF1ECDD" trackForegroundColor="FFF1ECDD" trackBackgroundColor="FF141210">
+        <binding type="modulator" level="instrument" modulatorIndex="2" parameter="FREQUENCY" translation="table" translationTable="0,0.05;0.0833333,0.082;0.166667,0.136;0.25,0.224;0.333333,0.368;0.416667,0.607;0.5,1;0.583333,1.648;0.666667,2.714;0.75,4.472;0.833333,7.368;0.916667,12.139;1,20" />
+        <binding type="modulator" level="instrument" modulatorIndex="3" parameter="FREQUENCY" translation="table" translationTable="0,0.05;0.0833333,0.082;0.166667,0.136;0.25,0.224;0.333333,0.368;0.416667,0.607;0.5,1;0.583333,1.648;0.666667,2.714;0.75,4.472;0.833333,7.368;0.916667,12.139;1,20" />
+        <binding type="modulator" level="instrument" modulatorIndex="4" parameter="FREQUENCY" translation="table" translationTable="0,0.05;0.0833333,0.082;0.166667,0.136;0.25,0.224;0.333333,0.368;0.416667,0.607;0.5,1;0.583333,1.648;0.666667,2.714;0.75,4.472;0.833333,7.368;0.916667,12.139;1,20" />
+        <binding type="modulator" level="instrument" modulatorIndex="5" parameter="FREQUENCY" translation="table" translationTable="0,0.05;0.0833333,0.082;0.166667,0.136;0.25,0.224;0.333333,0.368;0.416667,0.607;0.5,1;0.583333,1.648;0.666667,2.714;0.75,4.472;0.833333,7.368;0.916667,12.139;1,20" />
+      </control>
+      <control x="152" y="398" width="52" height="52" tags="lfo-pitch" tooltip="LFO to pitch - vibrato. The mod wheel adds its own on top" parameterName="LFO to pitch" style="rotary_vertical_drag" controlStyle="knob-depth" valueType="float" minValue="0" maxValue="1" value="0.4" defaultValue="0" textColor="FFF1ECDD" trackForegroundColor="FFB5452F" trackBackgroundColor="FF141210">
+        <binding type="modulator" level="instrument" modulatorIndex="2" parameter="MOD_AMOUNT" translation="table" translationTable="0,0;0.125,0.002;0.25,0.0156;0.375,0.0527;0.5,0.125;0.625,0.2441;0.75,0.4219;0.875,0.6699;1,1" />
+      </control>
+      <control x="212" y="398" width="52" height="52" tags="lfo-cutoff" parameterName="LFO to cutoff" style="rotary_vertical_drag" controlStyle="knob-depth" valueType="float" minValue="0" maxValue="1" value="0.5" defaultValue="0" textColor="FFF1ECDD" trackForegroundColor="FFB5452F" trackBackgroundColor="FF141210">
+        <binding type="modulator" level="instrument" modulatorIndex="3" parameter="MOD_AMOUNT" translation="table" translationTable="0,0;0.125,0.002;0.25,0.0156;0.375,0.0527;0.5,0.125;0.625,0.2441;0.75,0.4219;0.875,0.6699;1,1" />
+      </control>
+      <control x="272" y="398" width="52" height="52" tags="lfo-shape" tooltip="LFO to shape - moves osc 3's shape" parameterName="LFO to shape" style="rotary_vertical_drag" controlStyle="knob-depth" valueType="float" minValue="0" maxValue="1" value="0" defaultValue="0" textColor="FFF1ECDD" trackForegroundColor="FFB5452F" trackBackgroundColor="FF141210">
+        <binding type="modulator" level="instrument" modulatorIndex="4" parameter="MOD_AMOUNT" translation="linear" translationOutputMin="0" translationOutputMax="1" />
+      </control>
+      <control x="342" y="318" width="48" height="140" tags="filter-attack" parameterName="Filter attack" style="linear_vertical" controlStyle="fader" valueType="float" minValue="0" maxValue="1" value="0.595" defaultValue="0.1" textColor="FFF1ECDD" trackForegroundColor="FFF1ECDD" trackBackgroundColor="FF141210">
+        <binding type="modulator" level="instrument" modulatorIndex="0" parameter="ENV_ATTACK" translation="table" translationTable="0,0.001;0.1,0.0018;0.2,0.0123;0.3,0.0558;0.4,0.1693;0.5,0.4029;0.6,0.8194;0.7,1.4939;0.8,2.5141;0.9,3.9793;1,6.001" />
+        <binding type="modulator" level="instrument" modulatorIndex="1" parameter="ENV_ATTACK" translation="table" translationTable="0,0.001;0.1,0.0018;0.2,0.0123;0.3,0.0558;0.4,0.1693;0.5,0.4029;0.6,0.8194;0.7,1.4939;0.8,2.5141;0.9,3.9793;1,6.001" />
+      </control>
+      <control x="394" y="318" width="48" height="140" tags="filter-decay" parameterName="Filter decay" style="linear_vertical" controlStyle="fader" valueType="float" minValue="0" maxValue="1" value="0.75" defaultValue="0.55" textColor="FFF1ECDD" trackForegroundColor="FFF1ECDD" trackBackgroundColor="FF141210">
+        <binding type="modulator" level="instrument" modulatorIndex="0" parameter="ENV_DECAY" translation="table" translationTable="0,0.001;0.1,0.0018;0.2,0.0123;0.3,0.0558;0.4,0.1693;0.5,0.4029;0.6,0.8194;0.7,1.4939;0.8,2.5141;0.9,3.9793;1,6.001" />
+        <binding type="modulator" level="instrument" modulatorIndex="1" parameter="ENV_DECAY" translation="table" translationTable="0,0.001;0.1,0.0018;0.2,0.0123;0.3,0.0558;0.4,0.1693;0.5,0.4029;0.6,0.8194;0.7,1.4939;0.8,2.5141;0.9,3.9793;1,6.001" />
+      </control>
+      <control x="446" y="318" width="48" height="140" tags="filter-sustain" parameterName="Filter sustain" style="linear_vertical" controlStyle="fader" valueType="float" minValue="0" maxValue="1" value="0.5" defaultValue="0.35" textColor="FFF1ECDD" trackForegroundColor="FFF1ECDD" trackBackgroundColor="FF141210">
+        <binding type="modulator" level="instrument" modulatorIndex="0" parameter="ENV_SUSTAIN" translation="linear" translationOutputMin="0" translationOutputMax="1" />
+        <binding type="modulator" level="instrument" modulatorIndex="1" parameter="ENV_SUSTAIN" translation="linear" translationOutputMin="0" translationOutputMax="1" />
+      </control>
+      <control x="498" y="318" width="48" height="140" tags="filter-release" parameterName="Filter release" style="linear_vertical" controlStyle="fader" valueType="float" minValue="0" maxValue="1" value="0.701" defaultValue="0.45" textColor="FFF1ECDD" trackForegroundColor="FFF1ECDD" trackBackgroundColor="FF141210">
+        <binding type="modulator" level="instrument" modulatorIndex="0" parameter="ENV_RELEASE" translation="table" translationTable="0,0.001;0.1,0.0018;0.2,0.0123;0.3,0.0558;0.4,0.1693;0.5,0.4029;0.6,0.8194;0.7,1.4939;0.8,2.5141;0.9,3.9793;1,6.001" />
+        <binding type="modulator" level="instrument" modulatorIndex="1" parameter="ENV_RELEASE" translation="table" translationTable="0,0.001;0.1,0.0018;0.2,0.0123;0.3,0.0558;0.4,0.1693;0.5,0.4029;0.6,0.8194;0.7,1.4939;0.8,2.5141;0.9,3.9793;1,6.001" />
+      </control>
+      <control x="558" y="318" width="48" height="140" tags="amp-attack" parameterName="Amp attack" style="linear_vertical" controlStyle="fader" valueType="float" minValue="0" maxValue="1" value="0.523" defaultValue="0.1" textColor="FFF1ECDD" trackForegroundColor="FFF1ECDD" trackBackgroundColor="FF141210">
+        <binding type="amp" level="instrument" parameter="ENV_ATTACK" translation="table" translationTable="0,0.001;0.1,0.0018;0.2,0.0123;0.3,0.0558;0.4,0.1693;0.5,0.4029;0.6,0.8194;0.7,1.4939;0.8,2.5141;0.9,3.9793;1,6.001" />
+      </control>
+      <control x="610" y="318" width="48" height="140" tags="amp-decay" parameterName="Amp decay" style="linear_vertical" controlStyle="fader" valueType="float" minValue="0" maxValue="1" value="0.627" defaultValue="0.55" textColor="FFF1ECDD" trackForegroundColor="FFF1ECDD" trackBackgroundColor="FF141210">
+        <binding type="amp" level="instrument" parameter="ENV_DECAY" translation="table" translationTable="0,0.001;0.1,0.0018;0.2,0.0123;0.3,0.0558;0.4,0.1693;0.5,0.4029;0.6,0.8194;0.7,1.4939;0.8,2.5141;0.9,3.9793;1,6.001" />
+      </control>
+      <control x="662" y="318" width="48" height="140" tags="amp-sustain" parameterName="Amp sustain" style="linear_vertical" controlStyle="fader" valueType="float" minValue="0" maxValue="1" value="0.8" defaultValue="0.75" textColor="FFF1ECDD" trackForegroundColor="FFF1ECDD" trackBackgroundColor="FF141210">
+        <binding type="amp" level="instrument" parameter="ENV_SUSTAIN" translation="linear" translationOutputMin="0" translationOutputMax="1" />
+      </control>
+      <control x="714" y="318" width="48" height="140" tags="amp-release" parameterName="Amp release" style="linear_vertical" controlStyle="fader" valueType="float" minValue="0" maxValue="1" value="0.73" defaultValue="0.45" textColor="FFF1ECDD" trackForegroundColor="FFF1ECDD" trackBackgroundColor="FF141210">
+        <binding type="amp" level="instrument" parameter="ENV_RELEASE" translation="table" translationTable="0,0.001;0.1,0.0018;0.2,0.0123;0.3,0.0558;0.4,0.1693;0.5,0.4029;0.6,0.8194;0.7,1.4939;0.8,2.5141;0.9,3.9793;1,6.001" />
+      </control>
+    </tab>
+  </ui>
+  <groups volume="0.19" attack="0.005" decay="0.5" sustain="0.75" release="0.3" ampVelTrack="0.4" glideTime="0.05" glideMode="off" glideRetrigger="true" returnToHeldNote="true">
+    <group name="Osc 1" polyphony="8">
+      <oscillator waveform="saw" />
+      <effects>
+        <effect type="lowpass" frequency="1600" resonance="0.8" />
+        <effect type="lowpass" frequency="1600" resonance="0.54" enabled="true" />
+      </effects>
+    </group>
+    <group name="Osc 2" polyphony="8">
+      <oscillator waveform="saw" />
+      <effects>
+        <effect type="lowpass" frequency="1600" resonance="0.8" />
+        <effect type="lowpass" frequency="1600" resonance="0.54" enabled="true" />
+      </effects>
+    </group>
+    <group name="Osc 3 pulse" polyphony="8" enabled="false" wavetablePosition="0">
+      <oscillator waveform="wavetable" wavetableFrameSize="2048" wavetableFile="Wavetables/pulse.wav" />
+      <effects>
+        <effect type="lowpass" frequency="1600" resonance="0.8" />
+        <effect type="lowpass" frequency="1600" resonance="0.54" enabled="true" />
+      </effects>
+    </group>
+    <group name="Osc 3 sync" polyphony="8" enabled="true" wavetablePosition="0">
+      <oscillator waveform="wavetable" wavetableFrameSize="2048" wavetableFile="Wavetables/sync.wav" />
+      <effects>
+        <effect type="lowpass" frequency="1600" resonance="0.8" />
+        <effect type="lowpass" frequency="1600" resonance="0.54" enabled="true" />
+      </effects>
+    </group>
+    <group name="Noise" polyphony="8">
+      <oscillator waveform="noise" />
+      <effects>
+        <effect type="lowpass" frequency="1600" resonance="0.8" />
+        <effect type="lowpass" frequency="1600" resonance="0.54" enabled="true" />
+      </effects>
+    </group>
+  </groups>
+  <effects>
+    <effect type="wave_shaper" drive="1" driveBoost="0" outputLevel="1" highQuality="true" enabled="false" />
+    <effect type="chorus" mix="0" modDepth="0.25" modRate="0.4" />
+    <effect type="delay" delayTime="0.35" feedback="0.35" stereoOffset="0.02" feedbackCutoff="3500" wetLevel="0" />
+    <effect type="reverb" roomSize="0.6" damping="0.45" wetLevel="0" />
+  </effects>
+  <modulators>
+    <envelope tags="env-cutoff" attack="0.005" decay="0.5" sustain="0.35" release="0.3" modAmount="0" scope="voice">
+      <binding type="effect" level="group" groupIndex="0" effectIndex="0" parameter="FX_FILTER_FREQUENCY" translation="linear" translationOutputMin="0" translationOutputMax="9000" modBehavior="add" />
+      <binding type="effect" level="group" groupIndex="0" effectIndex="1" parameter="FX_FILTER_FREQUENCY" translation="linear" translationOutputMin="0" translationOutputMax="9000" modBehavior="add" />
+      <binding type="effect" level="group" groupIndex="1" effectIndex="0" parameter="FX_FILTER_FREQUENCY" translation="linear" translationOutputMin="0" translationOutputMax="9000" modBehavior="add" />
+      <binding type="effect" level="group" groupIndex="1" effectIndex="1" parameter="FX_FILTER_FREQUENCY" translation="linear" translationOutputMin="0" translationOutputMax="9000" modBehavior="add" />
+      <binding type="effect" level="group" groupIndex="2" effectIndex="0" parameter="FX_FILTER_FREQUENCY" translation="linear" translationOutputMin="0" translationOutputMax="9000" modBehavior="add" />
+      <binding type="effect" level="group" groupIndex="2" effectIndex="1" parameter="FX_FILTER_FREQUENCY" translation="linear" translationOutputMin="0" translationOutputMax="9000" modBehavior="add" />
+      <binding type="effect" level="group" groupIndex="3" effectIndex="0" parameter="FX_FILTER_FREQUENCY" translation="linear" translationOutputMin="0" translationOutputMax="9000" modBehavior="add" />
+      <binding type="effect" level="group" groupIndex="3" effectIndex="1" parameter="FX_FILTER_FREQUENCY" translation="linear" translationOutputMin="0" translationOutputMax="9000" modBehavior="add" />
+      <binding type="effect" level="group" groupIndex="4" effectIndex="0" parameter="FX_FILTER_FREQUENCY" translation="linear" translationOutputMin="0" translationOutputMax="9000" modBehavior="add" />
+      <binding type="effect" level="group" groupIndex="4" effectIndex="1" parameter="FX_FILTER_FREQUENCY" translation="linear" translationOutputMin="0" translationOutputMax="9000" modBehavior="add" />
+    </envelope>
+    <envelope tags="env-shape" attack="0.005" decay="0.5" sustain="0.35" release="0.3" modAmount="0" scope="voice">
+      <binding type="general" level="group" groupIndex="2" parameter="OSCILLATOR_WAVETABLE_POSITION" translation="linear" translationOutputMin="0" translationOutputMax="1" modBehavior="add" />
+      <binding type="general" level="group" groupIndex="3" parameter="OSCILLATOR_WAVETABLE_POSITION" translation="linear" translationOutputMin="0" translationOutputMax="1" modBehavior="add" />
+    </envelope>
+    <lfo tags="lfo-pitch" shape="sine" frequency="5" modAmount="0" scope="global">
+      <binding type="amp" level="group" groupIndex="0" parameter="GROUP_TUNING" translation="linear" translationOutputMin="-1" translationOutputMax="1" modBehavior="add" />
+      <binding type="amp" level="group" groupIndex="1" parameter="GROUP_TUNING" translation="linear" translationOutputMin="-1" translationOutputMax="1" modBehavior="add" />
+      <binding type="amp" level="group" groupIndex="2" parameter="GROUP_TUNING" translation="linear" translationOutputMin="-1" translationOutputMax="1" modBehavior="add" />
+      <binding type="amp" level="group" groupIndex="3" parameter="GROUP_TUNING" translation="linear" translationOutputMin="-1" translationOutputMax="1" modBehavior="add" />
+    </lfo>
+    <lfo tags="lfo-cutoff" shape="sine" frequency="5" modAmount="0" scope="global">
+      <binding type="effect" level="group" groupIndex="0" effectIndex="0" parameter="FX_FILTER_FREQUENCY" translation="linear" translationOutputMin="-3000" translationOutputMax="3000" modBehavior="modulate" />
+      <binding type="effect" level="group" groupIndex="0" effectIndex="1" parameter="FX_FILTER_FREQUENCY" translation="linear" translationOutputMin="-3000" translationOutputMax="3000" modBehavior="modulate" />
+      <binding type="effect" level="group" groupIndex="1" effectIndex="0" parameter="FX_FILTER_FREQUENCY" translation="linear" translationOutputMin="-3000" translationOutputMax="3000" modBehavior="modulate" />
+      <binding type="effect" level="group" groupIndex="1" effectIndex="1" parameter="FX_FILTER_FREQUENCY" translation="linear" translationOutputMin="-3000" translationOutputMax="3000" modBehavior="modulate" />
+      <binding type="effect" level="group" groupIndex="2" effectIndex="0" parameter="FX_FILTER_FREQUENCY" translation="linear" translationOutputMin="-3000" translationOutputMax="3000" modBehavior="modulate" />
+      <binding type="effect" level="group" groupIndex="2" effectIndex="1" parameter="FX_FILTER_FREQUENCY" translation="linear" translationOutputMin="-3000" translationOutputMax="3000" modBehavior="modulate" />
+      <binding type="effect" level="group" groupIndex="3" effectIndex="0" parameter="FX_FILTER_FREQUENCY" translation="linear" translationOutputMin="-3000" translationOutputMax="3000" modBehavior="modulate" />
+      <binding type="effect" level="group" groupIndex="3" effectIndex="1" parameter="FX_FILTER_FREQUENCY" translation="linear" translationOutputMin="-3000" translationOutputMax="3000" modBehavior="modulate" />
+      <binding type="effect" level="group" groupIndex="4" effectIndex="0" parameter="FX_FILTER_FREQUENCY" translation="linear" translationOutputMin="-3000" translationOutputMax="3000" modBehavior="modulate" />
+      <binding type="effect" level="group" groupIndex="4" effectIndex="1" parameter="FX_FILTER_FREQUENCY" translation="linear" translationOutputMin="-3000" translationOutputMax="3000" modBehavior="modulate" />
+    </lfo>
+    <lfo tags="lfo-shape" shape="sine" frequency="5" modAmount="0" scope="global">
+      <binding type="general" level="group" groupIndex="2" parameter="OSCILLATOR_WAVETABLE_POSITION" translation="linear" translationOutputMin="-0.5" translationOutputMax="0.5" modBehavior="add" />
+      <binding type="general" level="group" groupIndex="3" parameter="OSCILLATOR_WAVETABLE_POSITION" translation="linear" translationOutputMin="-0.5" translationOutputMax="0.5" modBehavior="add" />
+    </lfo>
+    <lfo tags="lfo-wheel" shape="sine" frequency="5" modAmount="0" scope="global">
+      <binding type="amp" level="group" groupIndex="0" parameter="GROUP_TUNING" translation="linear" translationOutputMin="-1" translationOutputMax="1" modBehavior="add" />
+      <binding type="amp" level="group" groupIndex="1" parameter="GROUP_TUNING" translation="linear" translationOutputMin="-1" translationOutputMax="1" modBehavior="add" />
+      <binding type="amp" level="group" groupIndex="2" parameter="GROUP_TUNING" translation="linear" translationOutputMin="-1" translationOutputMax="1" modBehavior="add" />
+      <binding type="amp" level="group" groupIndex="3" parameter="GROUP_TUNING" translation="linear" translationOutputMin="-1" translationOutputMax="1" modBehavior="add" />
+    </lfo>
+    <midiVelocity tags="velocity" modAmount="0" scope="voice">
+      <binding type="effect" level="group" groupIndex="0" effectIndex="0" parameter="FX_FILTER_FREQUENCY" translation="linear" translationOutputMin="0" translationOutputMax="2500" modBehavior="add" />
+      <binding type="effect" level="group" groupIndex="0" effectIndex="1" parameter="FX_FILTER_FREQUENCY" translation="linear" translationOutputMin="0" translationOutputMax="2500" modBehavior="add" />
+      <binding type="effect" level="group" groupIndex="1" effectIndex="0" parameter="FX_FILTER_FREQUENCY" translation="linear" translationOutputMin="0" translationOutputMax="2500" modBehavior="add" />
+      <binding type="effect" level="group" groupIndex="1" effectIndex="1" parameter="FX_FILTER_FREQUENCY" translation="linear" translationOutputMin="0" translationOutputMax="2500" modBehavior="add" />
+      <binding type="effect" level="group" groupIndex="2" effectIndex="0" parameter="FX_FILTER_FREQUENCY" translation="linear" translationOutputMin="0" translationOutputMax="2500" modBehavior="add" />
+      <binding type="effect" level="group" groupIndex="2" effectIndex="1" parameter="FX_FILTER_FREQUENCY" translation="linear" translationOutputMin="0" translationOutputMax="2500" modBehavior="add" />
+      <binding type="effect" level="group" groupIndex="3" effectIndex="0" parameter="FX_FILTER_FREQUENCY" translation="linear" translationOutputMin="0" translationOutputMax="2500" modBehavior="add" />
+      <binding type="effect" level="group" groupIndex="3" effectIndex="1" parameter="FX_FILTER_FREQUENCY" translation="linear" translationOutputMin="0" translationOutputMax="2500" modBehavior="add" />
+      <binding type="effect" level="group" groupIndex="4" effectIndex="0" parameter="FX_FILTER_FREQUENCY" translation="linear" translationOutputMin="0" translationOutputMax="2500" modBehavior="add" />
+      <binding type="effect" level="group" groupIndex="4" effectIndex="1" parameter="FX_FILTER_FREQUENCY" translation="linear" translationOutputMin="0" translationOutputMax="2500" modBehavior="add" />
+    </midiVelocity>
+  </modulators>
+  <midi>
+    <cc number="1">
+      <binding type="modulator" level="instrument" modulatorIndex="5" parameter="MOD_AMOUNT" translation="linear" translationOutputMin="0" translationOutputMax="0.5" />
+    </cc>
+    <cc number="5">
+      <binding type="control" level="ui" tags="glide" parameter="VALUE" translation="linear" translationOutputMin="0" translationOutputMax="1" />
+    </cc>
+    <cc number="70">
+      <binding type="control" level="ui" tags="osc3-shape" parameter="VALUE" translation="linear" translationOutputMin="0" translationOutputMax="1" />
+    </cc>
+    <cc number="71">
+      <binding type="control" level="ui" tags="resonance" parameter="VALUE" translation="linear" translationOutputMin="0" translationOutputMax="1" />
+    </cc>
+    <cc number="72">
+      <binding type="control" level="ui" tags="amp-release" parameter="VALUE" translation="linear" translationOutputMin="0" translationOutputMax="1" />
+    </cc>
+    <cc number="73">
+      <binding type="control" level="ui" tags="amp-attack" parameter="VALUE" translation="linear" translationOutputMin="0" translationOutputMax="1" />
+    </cc>
+    <cc number="74">
+      <binding type="control" level="ui" tags="cutoff" parameter="VALUE" translation="linear" translationOutputMin="0" translationOutputMax="1" />
+    </cc>
+    <cc number="75">
+      <binding type="control" level="ui" tags="amp-decay" parameter="VALUE" translation="linear" translationOutputMin="0" translationOutputMax="1" />
+    </cc>
+    <cc number="76">
+      <binding type="control" level="ui" tags="lfo-rate" parameter="VALUE" translation="linear" translationOutputMin="0" translationOutputMax="1" />
+    </cc>
+    <cc number="91">
+      <binding type="control" level="ui" tags="reverb-mix" parameter="VALUE" translation="linear" translationOutputMin="0" translationOutputMax="1" />
+    </cc>
+    <cc number="93">
+      <binding type="control" level="ui" tags="chorus" parameter="VALUE" translation="linear" translationOutputMin="0" translationOutputMax="1" />
+    </cc>
+  </midi>
+</DecentSampler>
