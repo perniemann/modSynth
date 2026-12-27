@@ -19,7 +19,7 @@ SWEEP = (PULSE, SYNC)
 # Modulator order. Bindings address modulators by this index.
 ENV_CUTOFF, ENV_SHAPE, LFO_PITCH, LFO_CUTOFF, LFO_SHAPE, LFO_WHEEL, VEL_CUTOFF = range(7)
 ENVELOPES = (ENV_CUTOFF, ENV_SHAPE)
-LFOS = (LFO_PITCH, LFO_CUTOFF, LFO_SHAPE, LFO_WHEEL)
+LFOS = (LFO_PITCH, LFO_CUTOFF, LFO_SHAPE)  # the wheel's vibrato keeps its own rate
 
 # Instrument effects, in signal order.
 DRIVE, CHORUS, DELAY, REVERB = range(4)
@@ -45,13 +45,13 @@ CUTOFF_CURVE = curve((i / 24, round(cutoff_hz(i / 24), 1)) for i in range(25))
 # Depth knobs start gently: half way up gives an eighth of the range.
 DEPTH_CURVE = curve((i / 8, round((i / 8) ** 3, 4)) for i in range(9))
 RATE_CURVE = curve((i / 12, round(0.05 * 400 ** (i / 12), 3)) for i in range(13))
-# Seconds. The first half of the travel covers 0 to 0.4 s.
-TIME_CURVE = curve((i / 10, round(0.001 + 6 * (i / 10) ** 3.9, 4)) for i in range(11))
+# Seconds: 5 ms after a tenth of the travel, 0.65 s half way, 6 s at the end.
+TIME_CURVE = curve((i / 10, round(0.001 + 6 * (i / 10) ** 3.2, 4)) for i in range(11))
 GLIDE_CURVE = curve((i / 8, round(0.005 + 1.495 * (i / 8) ** 2.5, 4)) for i in range(9))
 DELAY_CURVE = curve((i / 8, round(0.05 + 0.95 * (i / 8) ** 1.6, 4)) for i in range(9))
 
 
-def bind(type_, level, parameter, translation="linear", low=0, high=1, table=None, value=None, **target):
+def bind(type_, level, parameter, low=0, high=1, table=None, value=None, **target):
     attributes = {"type": type_, "level": level}
     attributes.update({key: str(index) for key, index in target.items()})
     attributes["parameter"] = parameter
@@ -60,7 +60,7 @@ def bind(type_, level, parameter, translation="linear", low=0, high=1, table=Non
     elif table:
         attributes.update(translation="table", translationTable=table)
     else:
-        attributes.update(translation=translation, translationOutputMin=f"{low:g}", translationOutputMax=f"{high:g}")
+        attributes.update(translation="linear", translationOutputMin=f"{low:g}", translationOutputMax=f"{high:g}")
     return attributes
 
 
@@ -173,10 +173,10 @@ CONTROLS = [
          tip="Osc 3 tune - semitones, from the next note on"),
     knob("osc3-fine", "Osc 3 fine", "Fine", 212, 198, 0, fine(SWEEP), **CENTS,
          tip="Osc 3 fine - up to 50 cents either way"),
-    knob("osc3-shape", "Osc 3 shape", "Shape", 300, 198, 0.2,
+    knob("osc3-shape", "Osc 3 shape", "Shape", 280, 198, 0.2,
          group("OSCILLATOR_WAVETABLE_POSITION", SWEEP, "general"),
          tip="Osc 3 shape - narrows the pulse, or raises the sync ratio"),
-    knob("env-shape", "Envelope to shape", "Envelope", 372, 198, 0,
+    knob("env-shape", "Envelope to shape", "Env to shape", 348, 198, 0,
          modulators("MOD_AMOUNT", [ENV_SHAPE]), look="depth",
          tip="Envelope to shape - the filter envelope moves osc 3's shape"),
     # Mixer
@@ -186,12 +186,12 @@ CONTROLS = [
     knob("osc3-level", "Osc 3 level", "Osc 3", 300, 126, 0, group("AMP_VOLUME", SWEEP, high=1.8)),
     knob("noise-level", "Noise level", "Noise", 372, 126, 0, group("AMP_VOLUME", [NOISE], high=0.5)),
     # Filter
-    knob("cutoff", "Filter cutoff", "Cutoff", 472, 86, 0.62,
+    knob("cutoff", "Filter cutoff", "Cutoff", 472, 96, 0.62,
          filters("FX_FILTER_FREQUENCY", (0, 1), table=CUTOFF_CURVE), size=120, look="main",
          tip="Filter cutoff - 30 Hz to 18 kHz"),
     knob("resonance", "Filter resonance", "Resonance", 624, 54, 0.12,
          filters("FX_FILTER_RESONANCE", (0,), low=0.6, high=4.5)),
-    knob("env-cutoff", "Envelope to cutoff", "Envelope", 624, 126, 0.55,
+    knob("env-cutoff", "Envelope to cutoff", "Env to cutoff", 624, 126, 0.55,
          modulators("MOD_AMOUNT", [ENV_CUTOFF], table=DEPTH_CURVE), look="depth",
          tip="Envelope to cutoff - how far the filter envelope opens the filter"),
     button("slope", "Filter slope", "Slope", 614, 204, 0,
@@ -201,8 +201,8 @@ CONTROLS = [
     # Effects
     knob("drive", "Drive", "Drive", 734, 54, 0.3,
          effect("FX_DRIVE", DRIVE, table="0,1;0.5,4;1,16")
-         + effect("FX_OUTPUT_LEVEL", DRIVE, table="0,1;0.5,0.3;1,0.15")),
-    button("drive-on", "Drive switch", "", 828, 60, 0,
+         + effect("FX_OUTPUT_LEVEL", DRIVE, table="0,1;0.125,0.6;0.25,0.42;0.5,0.3;1,0.15")),
+    button("drive-on", "Drive switch", "Drive", 828, 60, 0,
            [("Drive off", effect("ENABLED", DRIVE, value="false")),
             ("Drive on", effect("ENABLED", DRIVE, value="true"))]),
     knob("chorus", "Chorus mix", "Chorus", 942, 54, 0, effect("FX_MIX", CHORUS, high=0.6)),
@@ -224,7 +224,7 @@ CONTROLS = [
          [bind("amp", "instrument", "GLIDE_TIME", table=GLIDE_CURVE)],
          tip="Glide time - used by Mono and Legato"),
     knob("velocity", "Velocity depth", "Velocity", 76, 398, 0.4,
-         [bind("amp", "instrument", "AMP_VEL_TRACK")] + modulators("MOD_AMOUNT", [VEL_CUTOFF]), look="depth",
+         [bind("amp", "instrument", "AMP_VEL_TRACK")] + modulators("MOD_AMOUNT", [VEL_CUTOFF], table=DEPTH_CURVE), look="depth",
          tip="Velocity depth - playing harder is louder and brighter"),
     # LFO
     menu("lfo-wave", "LFO wave", "Wave", 152, 322,
@@ -233,7 +233,7 @@ CONTROLS = [
          tip="LFO rate - 0.05 to 20 Hz"),
     knob("lfo-pitch", "LFO to pitch", "To pitch", 152, 398, 0,
          modulators("MOD_AMOUNT", [LFO_PITCH], table=DEPTH_CURVE), look="depth",
-         tip="LFO to pitch - vibrato. The mod wheel adds its own on top"),
+         tip="LFO to pitch - vibrato at the LFO rate. The mod wheel has its own"),
     knob("lfo-cutoff", "LFO to cutoff", "To cutoff", 212, 398, 0,
          modulators("MOD_AMOUNT", [LFO_CUTOFF], table=DEPTH_CURVE), look="depth"),
     knob("lfo-shape", "LFO to shape", "To shape", 272, 398, 0,
@@ -254,7 +254,7 @@ CONTROLS = [
 BY_TAG = {control.tag: control for control in CONTROLS}
 
 # Screen of the live oscilloscope: x, y, width, height.
-SCOPE = (800, 287, 200, 160)
+SCOPE = (800, 322, 200, 130)
 
 TITLES = [
     ("Oscillators", 142, 14), ("Mixer", 362, 14), ("Filter", 569, 14), ("Effects", 864, 14),

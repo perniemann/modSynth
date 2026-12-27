@@ -1,7 +1,7 @@
 """Paint the panel: hammertone enamel under one lamp, engraved lettering, shadows.
 
 Everything is lit by the same lamp, up and to the left of the panel. The lamp is
-near, so shadows on the left are short and those on the right are long. The caps
+near, so shadows lengthen towards the lower right. The caps
 carry their own shading; the shadows they throw belong to the panel.
 """
 
@@ -24,7 +24,7 @@ RED = (0xA8, 0x3C, 0x28)
 GLASS = (0x10, 0x20, 0x1C)
 ENAMEL = (0x4A, 0x60, 0x5D)
 
-LAMP = np.array([250.0, -260.0, 620.0])  # panel pixels: right, down, towards you
+LAMP = np.array([-60.0, -300.0, 760.0])  # panel pixels: right, down, towards you
 KNOB_HEIGHT = 13.0
 LAMP_COLOUR = np.array([1.07, 1.0, 0.90])  # a tungsten lamp; the fill light is cooler
 FILL_COLOUR = np.array([0.92, 1.0, 1.06])
@@ -61,7 +61,7 @@ def enamel():
     rng = np.random.default_rng(1968)
     relief = hammertone(width, height, rng)
     slope_y, slope_x = np.gradient(relief)
-    strength = 0.26
+    strength = 0.16
     normal = np.dstack([-strength * slope_x, -strength * slope_y, np.ones_like(relief)])
     normal /= np.linalg.norm(normal, axis=2, keepdims=True)
 
@@ -69,7 +69,7 @@ def enamel():
     to_lamp = np.dstack([LAMP[0] - x, LAMP[1] - y, np.full_like(x, LAMP[2])])
     distance = np.linalg.norm(to_lamp, axis=2, keepdims=True)
     to_lamp /= distance
-    falloff = (730 / distance[..., 0]) ** 2
+    falloff = (900 / distance[..., 0]) ** 2
     diffuse = np.clip((normal * to_lamp).sum(2), 0, 1)
     halfway = to_lamp + [0, 0, 1]
     halfway /= np.linalg.norm(halfway, axis=2, keepdims=True)
@@ -79,16 +79,35 @@ def enamel():
     return linear(ENAMEL) * light + 0.016 * (gloss * falloff)[..., None] * LAMP_COLOUR
 
 
-def soft_mask(draw_shape, blur):
-    mask = Image.new("L", (c.WIDTH * SCALE, c.HEIGHT * SCALE), 0)
-    draw_shape(ImageDraw.Draw(mask))
+def scaled(*values, by=SCALE):
+    return [v * by for v in values]
+
+
+class Canvas:
+    """A mask in panel pixels, drawn three times too large so that curves come out smooth."""
+
+    def __init__(self):
+        self.unit = SCALE * 3
+        self.image = Image.new("L", (c.WIDTH * self.unit, c.HEIGHT * self.unit), 0)
+        self.draw = ImageDraw.Draw(self.image)
+
+    def disc(self, x, y, r):
+        self.draw.ellipse(scaled(x - r, y - r, x + r, y + r, by=self.unit), fill=255)
+
+    def box(self, x1, y1, x2, y2, radius=0):
+        self.draw.rounded_rectangle(scaled(x1, y1, x2, y2, by=self.unit), radius * self.unit, fill=255)
+
+    def line(self, x1, y1, x2, y2, width):
+        self.draw.line(scaled(x1, y1, x2, y2, by=self.unit), fill=255, width=round(width * self.unit))
+
+
+def soft_mask(draw_shape, blur=0):
+    canvas = Canvas()
+    draw_shape(canvas)
+    mask = canvas.image.reduce(3)
     if blur:
         mask = mask.filter(ImageFilter.GaussianBlur(blur * SCALE))
     return np.asarray(mask, float)[..., None] / 255
-
-
-def scaled(*values):
-    return [v * SCALE for v in values]
 
 
 def shadow_offset(x, y, height=KNOB_HEIGHT):
@@ -109,16 +128,15 @@ def cast_shadows(image):
         tall = KNOB_HEIGHT * {"main": 1.9}.get(control.look, 1.0) * (0.45 if control.kind == "button" else 1)
         dx, dy = shadow_offset(x, y, tall)
 
-        def shape(draw):
+        def shape(canvas):
             # A smear from the foot of the cap to the shadow of its top edge.
             for step in np.linspace(0, 1, 9):
                 sx, sy = x + dx * step, y + dy * step
                 if control.kind == "knob":
-                    r = cap_radius(control)
-                    draw.ellipse(scaled(sx - r, sy - r, sx + r, sy + r), fill=255)
+                    canvas.disc(sx, sy, cap_radius(control))
                 else:
                     hw, hh = control.w / 2, control.h / 2
-                    draw.rounded_rectangle(scaled(sx - hw, sy - hh, sx + hw, sy + hh), 6 * SCALE, fill=255)
+                    canvas.box(sx - hw, sy - hh, sx + hw, sy + hh, 6)
 
         image *= 1 - 0.62 * soft_mask(shape, 1.6 + tall * 0.10)
     return image
@@ -126,10 +144,9 @@ def cast_shadows(image):
 
 def groove(image, x1, y1, x2, y2):
     """An engraved line: a dark cut with a lit far edge."""
-    dark = soft_mask(lambda d: d.line(scaled(x1, y1, x2, y2), fill=255, width=SCALE), 0.25)
     across = (0, 1) if y1 == y2 else (1, 0)
-    lit = soft_mask(lambda d: d.line(
-        scaled(x1 + across[0], y1 + across[1], x2 + across[0], y2 + across[1]), fill=255, width=SCALE), 0.25)
+    dark = soft_mask(lambda canvas: canvas.line(x1, y1, x2, y2, 1), 0.25)
+    lit = soft_mask(lambda canvas: canvas.line(x1 + across[0], y1 + across[1], x2 + across[0], y2 + across[1], 1), 0.25)
     image *= 1 - 0.68 * dark
     image += 0.10 * lit * linear(IVORY)
     return image
@@ -137,54 +154,82 @@ def groove(image, x1, y1, x2, y2):
 
 def well(image, x, y, w, h, radius=5):
     """A recess with a thin ivory frame, for menus and the screen."""
-    def frame(draw):
-        draw.rounded_rectangle(scaled(x - 2.5, y - 2.5, x + w + 2.5, y + h + 2.5), (radius + 2) * SCALE, fill=255)
-
-    def inside(draw):
-        draw.rounded_rectangle(scaled(x - 1.5, y - 1.5, x + w + 1.5, y + h + 1.5), (radius + 1) * SCALE, fill=255)
-
-    outer, inner = soft_mask(frame, 0.2), soft_mask(inside, 0.2)
+    outer = soft_mask(lambda canvas: canvas.box(x - 2.5, y - 2.5, x + w + 2.5, y + h + 2.5, radius + 2))
+    inner = soft_mask(lambda canvas: canvas.box(x - 1.5, y - 1.5, x + w + 1.5, y + h + 1.5, radius + 1))
     image = image * (1 - outer) + linear(IVORY) * 0.72 * outer
     return image * (1 - inner) + linear(WELL) * inner
 
 
-def write(draw, x, y, text, size, face="routed-gothic", anchor="mm"):
-    draw.text((x * SCALE, y * SCALE), text, font=font(size, face), fill=255, anchor=anchor)
+def letter(draw, x, y, text, size, face="routed-gothic", fill=255):
+    """Set text centred on x, y in output pixels, and give every 1 a flag.
+
+    Routed Gothic draws the digit 1 as a bare stroke, which reads as an l.
+    """
+    text = text.replace(" 1", "  1")  # room for the flag
+    type_ = font(size, face)
+    draw.text((x, y), text, font=type_, fill=fill, anchor="mm")
+    start = x - type_.getlength(text) / 2
+    unit = size * SCALE / 13
+    for index, character in enumerate(text):
+        if character == "1":
+            left, top, right, _ = type_.getbbox("1", anchor="lm")
+            stem = start + type_.getlength(text[:index]) + (left + right) / 2
+            crown = y + top + 0.55 * unit
+            draw.line([stem, crown, stem - 2.7 * unit, crown + 2.1 * unit], fill=fill, width=max(2, round(1.1 * unit)))
 
 
-LABEL, TITLE = 13, 14.5
+def write(draw, x, y, text, size, face="routed-gothic"):
+    letter(draw, x * SCALE, y * SCALE, text, size, face)
+
+
+LABEL, TITLE, MAIN, NUMBER = 13, 16, 16.5, 12.5
+WORDMARK = ("modSynth", 900, 293, 25)
+CUTOFF_SCALE = ((30, ""), (100, "100"), (300, ""), (1000, "1k"), (3000, ""), (10000, "10k"), (18000, ""))
 
 
 def label_place(control):
     """Centre of a control's label, or None if it has none of its own."""
     x, _ = control.centre
     if control.look == "main":
-        return x, control.y - 34
+        return x, control.y - 38
     if control.kind in ("menu", "button"):
         return x, control.y - 16
     return x, control.y - 10
 
 
+def cutoff_scale():
+    """The cutoff knob's scale in hertz: text, and the direction from the knob's centre."""
+    for hz, text in CUTOFF_SCALE:
+        angle = np.radians(-135 + 270 * c.cutoff_position(hz))
+        yield text, np.sin(angle), -np.cos(angle)
+
+
 def cutoff_marks():
     """The numbers round the cutoff knob: text, x, y."""
-    control = c.BY_TAG["cutoff"]
-    x, y = control.centre
-    marks = []
-    for text, hz in (("100", 100), ("1k", 1000), ("10k", 10000)):
-        angle = np.radians(-135 + 270 * c.cutoff_position(hz))
-        reach = control.w * 0.5 + 11
-        marks.append((text, x + np.sin(angle) * reach, y - np.cos(angle) * reach))
-    return marks
+    x, y = c.BY_TAG["cutoff"].centre
+    return [(text, x + 74 * across, y + 69 * down) for text, across, down in cutoff_scale() if text]
 
 
-def lettering(draw):
+def cutoff_ticks(canvas):
+    x, y = c.BY_TAG["cutoff"].centre
+    for text, across, down in cutoff_scale():
+        reach, width = (59, 1.5) if text else (56, 1)
+        canvas.line(x + 51 * across, y + 51 * down, x + reach * across, y + reach * down, width)
+
+
+def lettering():
+    image = Image.new("L", (c.WIDTH * SCALE, c.HEIGHT * SCALE), 0)
+    draw = ImageDraw.Draw(image)
     for text, x, y in c.TITLES:
         write(draw, x, y, text, TITLE, "routed-gothic-wide")
     for control in c.CONTROLS:
-        write(draw, *label_place(control), control.label, LABEL)
+        if control.label:
+            write(draw, *label_place(control), control.label, MAIN if control.look == "main" else LABEL)
     for text, x, y in cutoff_marks():
-        write(draw, x, y, text, 12.5)
-    write(draw, 20, 492, "modSynth", 30, "routed-gothic-wide", "lm")
+        write(draw, x, y, text, NUMBER)
+    text, x, y, size = WORDMARK
+    write(draw, x, y, text, size, "routed-gothic-wide")
+    return np.maximum(np.asarray(image, float)[..., None] / 255, 0.9 * soft_mask(cutoff_ticks))
 
 
 def ground():
@@ -196,12 +241,12 @@ def ground():
         if control.kind == "menu":
             image = well(image, control.x, control.y, control.w, control.h)
     x, y, w, h = c.SCOPE
-    return well(image, x - 14, y - 7, w + 28, h + 14, 12)
+    return well(image, x - 14, y - 6, w + 28, h + 12, 12)
 
 
 def panel():
     image = ground()
-    cut = soft_mask(lettering, 0)
+    cut = lettering()
     # Lettering is cut into the paint: a hairline of shade on the side nearest the lamp.
     shade = np.roll(cut, (-1, -1), (0, 1))
     image *= 1 - 0.45 * shade
@@ -242,8 +287,8 @@ def cap(size, inlay=None, flutes=36):
     return Image.fromarray(rgba, "RGBA").resize((size, size), Image.LANCZOS)
 
 
-def key(text, lit):
-    """A push button, 72 by 40, with its state cut into the face."""
+def key(text, lamp_on=None):
+    """A push button, 72 by 40, with its state cut into the face and, for a switch, a lamp."""
     w, h = 72 * SCALE, 40 * SCALE
     over = 3
     mask = Image.new("L", (w * over, h * over), 0)
@@ -258,8 +303,17 @@ def key(text, lit):
     colour = linear(INK) * (0.5 + 1.1 * diffuse)[..., None] + 0.035 * (diffuse**3)[..., None]
     image = Image.fromarray(np.dstack([encode(colour), np.asarray(mask)]), "RGBA").resize((w, h), Image.LANCZOS)
     draw = ImageDraw.Draw(image)
-    draw.text((w / 2, h / 2), text, font=font(14), fill=IVORY if lit else (0x9A, 0x95, 0x88), anchor="mm")
-    return image
+    if lamp_on is None:
+        letter(draw, w / 2, h / 2, text, 14, fill=IVORY)
+        return image
+    letter(draw, w / 2 + 7 * SCALE, h / 2, text, 14, fill=IVORY if lamp_on else (0xA8, 0xA2, 0x94))
+    glow = Image.new("RGBA", (w * over, h * over), (*IVORY, 0))
+    x, y, r = 19 * SCALE * over, h * over / 2, 3.4 * SCALE * over
+    if lamp_on:
+        ImageDraw.Draw(glow).ellipse([x - 2 * r, y - 2 * r, x + 2 * r, y + 2 * r], fill=(*IVORY, 110))
+        glow = glow.filter(ImageFilter.GaussianBlur(r))
+    ImageDraw.Draw(glow).ellipse([x - r, y - r, x + r, y + r], fill=(*IVORY, 255) if lamp_on else (0x40, 0x3C, 0x37, 255))
+    return Image.alpha_composite(image, glow.resize((w, h), Image.LANCZOS))
 
 
 def graticule():
@@ -286,8 +340,8 @@ def build(library):
     images = {
         "panel": Image.fromarray(encode(panel())),
         "cap": cap(160), "cap-red": cap(160, RED), "cap-main": cap(320, flutes=60),
-        "slope-24": key("24 dB", True), "slope-12": key("12 dB", True),
-        "drive-off": key("Drive off", False), "drive-on": key("Drive on", True),
+        "slope-24": key("24 dB"), "slope-12": key("12 dB"),
+        "drive-off": key("Off", False), "drive-on": key("On", True),
         "graticule": graticule(),
     }
     for name, image in images.items():

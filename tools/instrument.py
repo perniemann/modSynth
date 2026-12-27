@@ -4,7 +4,7 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 
 import controls as c
-from patches import PATCHES
+from patches import PATCHES, WAVES
 
 VERSION = "2.0.0"
 LIBRARY = "modSynth 2"
@@ -30,7 +30,8 @@ def add_styles(ui):
     styles = add(ui, "controlStyles")
     for look, cap in (("plain", "cap"), ("centre", "cap"), ("depth", "cap-red"), ("main", "cap-main")):
         style = add(styles, "knobStyle", id=f"knob-{look}")
-        add(style, "ticks", count=11, r1=43, r2=48, width=1.6 if look != "main" else 0.9, color=IVORY, opacity=0.75)
+        if look != "main":  # the cutoff knob has a scale in hertz, painted on the panel
+            add(style, "ticks", count=11, r1=43, r2=48, width=1.6, color=IVORY, opacity=0.75)
         if look == "centre":
             add(style, "ticks", count=3, r1=40.5, r2=50, width=2.4, color=IVORY)
         # The disc is what remains if the cap image cannot be read.
@@ -89,18 +90,20 @@ def add_ui(root, values):
         lineThickness=2, showCenterLine="false")
     add(tab, "image", x=x, y=y, width=w, height=h, path="Images/graticule.png", aspectRatioMode="stretch")
     for control in c.CONTROLS:
-        add_control(tab, control, values.get(control.tag, control.default))
+        add_control(tab, control, values[control.tag])
 
 
 def add_groups(root, volume, values):
     # No envelope attributes on a single group: one there would cut it off from the amp faders.
     groups = add(root, "groups", volume=number(volume), attack=0.005, decay=0.5, sustain=0.75, release=0.3,
                  ampVelTrack=0.4, glideTime=0.05, glideMode="off", glideRetrigger="true", returnToHeldNote="true")
-    pulse_chosen = values.get("osc3-table", 1) == 1
+    pulse_chosen = values["osc3-table"] == 1
     table = dict(waveform="wavetable", wavetableFrameSize=2048)
     layout = (
-        ("Osc 1", dict(), dict(waveform="saw")),
-        ("Osc 2", dict(), dict(waveform="saw")),
+        # The menus write the wave to the group. The guide lets the innermost setting win,
+        # so a wave on the <oscillator> itself would silently switch the menus off.
+        ("Osc 1", dict(waveform=WAVES[values["osc1-wave"] - 1].lower()), dict()),
+        ("Osc 2", dict(waveform=WAVES[values["osc2-wave"] - 1].lower()), dict()),
         ("Osc 3 pulse", dict(enabled=str(pulse_chosen).lower(), wavetablePosition=0),
          dict(table, wavetableFile="Wavetables/pulse.wav")),
         ("Osc 3 sync", dict(enabled=str(not pulse_chosen).lower(), wavetablePosition=0),
@@ -143,7 +146,7 @@ def add_modulators(root):
     lfo("lfo-pitch", vibrato)
     lfo("lfo-cutoff", moved(c.filters("FX_FILTER_FREQUENCY", (0, 1), low=-3000, high=3000), "modulate"))
     lfo("lfo-shape", moved(c.group("OSCILLATOR_WAVETABLE_POSITION", c.SWEEP, "general", low=-0.5, high=0.5), "add"))
-    # The wheel has its own copy, so it never fights the To pitch knob over one value.
+    # The wheel has its own LFO: 5 Hz whatever the panel says, and no fight with To pitch.
     lfo("lfo-wheel", vibrato)
     velocity = add(node, "midiVelocity", tags="velocity", modAmount=0, scope="voice")
     add_bindings(velocity, moved(c.filters("FX_FILTER_FREQUENCY", (0, 1), low=0, high=2500), "add"))
@@ -162,8 +165,8 @@ def add_midi(root):
 
 def preset(patch):
     root = ET.Element("DecentSampler", minVersion=MIN_PLAYER)
-    add_ui(root, patch["values"] if patch["folder"] else {})
-    add_groups(root, patch["volume"], patch["values"] if patch["folder"] else {})
+    add_ui(root, patch["values"])
+    add_groups(root, patch["volume"], patch["values"])
     add_effects(root)
     add_modulators(root)
     add_midi(root)

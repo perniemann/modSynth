@@ -25,7 +25,7 @@ import validate  # noqa: E402
 import wavetables  # noqa: E402
 
 LIBRARY = ROOT / "modSynth"
-SHOWN = 520  # panel rows left visible above the player's keyboard at full size
+SHOWN = 476  # everything below is bare enamel, under the player's keyboard
 
 
 def build(library, picture):

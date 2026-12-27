@@ -45,7 +45,7 @@ def patch(
 
 PATCHES = [
     patch("modSynth 2", None, "Starting point: two saws, one filter, no effects", 0.19),
-    patch("Cellar", "Bass", "Saw and square an octave down, filter nearly shut", 0.44,
+    patch("Cellar", "Bass", "Saw and square an octave down, filter kept low", 0.44,
           osc1=("Saw", -12, 0.75), osc2=("Square", -12, -7, 0.45), osc3=("Pulse", 0.2, 0, 0, 0.15),
           cutoff=180, resonance=0.15, env=0.52, filter_env=(0.003, 0.35, 0.25, 0.2), amp_env=(0.003, 0.4, 0.8, 0.15),
           mode="Mono", glide=0.03, velocity=0.3, drive=0.2),
@@ -67,10 +67,10 @@ PATCHES = [
           osc1=("Square", 0, 0.4), osc2=("Saw", 0, 5, 0.3), osc3=("Pulse", 0.35, 0, -5, 0.5),
           cutoff=1400, resonance=0.08, slope=12, env=0.55, filter_env=(0.002, 0.7, 0.2, 0.35),
           amp_env=(0.002, 1.2, 0.45, 0.35), lfo=(0.6, 0, 0, 0.25), velocity=0.6, chorus=0.5, reverb=(0.45, 0.15)),
-    patch("Pluck", "Keys", "Filter snaps shut in a fifth of a second", 0.42,
+    patch("Pluck", "Keys", "Filter falls in a fifth of a second", 0.42,
           osc1=("Saw", 0, 0.6), osc2=("Square", 12, 3, 0.25), osc3=("Pulse", 0.6, 0, 0, 0.2), noise=0.1,
           cutoff=350, resonance=0.3, env=0.72, filter_env=(0.001, 0.22, 0, 0.2), amp_env=(0.001, 0.45, 0, 0.3),
-          velocity=0.7, delay=(0.28, 0.4, 0.25), reverb=(0.5, 0.2)),
+          velocity=0.55, delay=(0.28, 0.4, 0.25), reverb=(0.5, 0.2)),
     patch("Slow Lamp", "Pad", "Two seconds to open, two and a half to close", 0.22,
           osc1=("Saw", 0, 0.45), osc2=("Saw", 0, 10, 0.45), osc3=("Pulse", 0.3, -12, -4, 0.3),
           cutoff=700, resonance=0.08, env=0.5, filter_env=(1.8, 2.5, 0.6, 2.5), amp_env=(1.2, 1.5, 0.85, 2.5),

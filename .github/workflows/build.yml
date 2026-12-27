@@ -51,5 +51,6 @@ jobs:
         run: |
           test -f "dist/modSynth-${TAG#v}.dslibrary" || { echo "The tag does not match VERSION in tools/instrument.py"; exit 1; }
           awk -v start="## [$TAG]" 'index($0, start) == 1 {on = 1; next} /^## \[/ {on = 0} on' CHANGELOG.md > notes.md
+          grep -F "## [$TAG]" CHANGELOG.md | grep -q unreleased && { echo "Date the CHANGELOG entry first"; exit 1; }
           test -s notes.md || { echo "CHANGELOG.md has no entry for $TAG"; exit 1; }
           gh release create "$TAG" dist/*.dslibrary --draft --title "modSynth ${TAG#v}" --notes-file notes.md

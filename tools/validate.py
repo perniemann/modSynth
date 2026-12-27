@@ -45,8 +45,8 @@ ELEMENTS = {
     "state": ({"name", "mainImage", "hoverImage", "clickImage"}, {"name"}, {"button"}),
     "oscilloscope": (PLACE | {"backgroundColor", "waveColor", "lineThickness", "showCenterLine"}, PLACE, {"tab"}),
     "groups": (AMP, set(), {"DecentSampler"}),
-    "group": (AMP | {"name", "enabled", "tags", "wavetablePosition", "groupTuning", "transpose"}, set(), {"groups"}),
-    "oscillator": ({"waveform", "wavetableFile", "wavetableFrameSize", "wavetablePosition"}, {"waveform"}, {"group"}),
+    "group": (AMP | {"name", "enabled", "tags", "waveform", "wavetablePosition", "groupTuning", "transpose"}, set(), {"groups"}),
+    "oscillator": ({"waveform", "wavetableFile", "wavetableFrameSize", "wavetablePosition"}, set(), {"group"}),
     "effects": (set(), set(), {"DecentSampler", "group"}),
     "modulators": (set(), set(), {"DecentSampler"}),
     "envelope": ({"tags", "attack", "decay", "sustain", "release", "modAmount", "scope"}, set(), {"modulators"}),
@@ -76,7 +76,7 @@ EFFECT_BINDINGS = {
     "FX_DRIVE": ({"wave_shaper"}, (0, 1000)),
     "FX_OUTPUT_LEVEL": ({"wave_shaper"}, (0, 8)),
     "FX_MIX": ({"chorus"}, (0, 1)),
-    "FX_DELAY_TIME": ({"delay"}, (0, 20)),
+    "FX_DELAY_TIME": ({"delay"}, (0, 1)),
     "FX_FEEDBACK": ({"delay"}, (0, 1)),
     "FX_WET_LEVEL": ({"delay"}, (0, 1)),
     "FX_REVERB_ROOM_SIZE": ({"reverb"}, (0, 1)),
@@ -307,7 +307,20 @@ class Checker:
                 if styles.get(control.get("controlStyle")) != "buttonStyle":
                     self.say(f"{name}: no button style {control.get('controlStyle')!r}")
 
-    def envelopes(self):
+    def shadows(self):
+        """The innermost setting wins, so a value set further in cuts the panel off."""
+        moved = {(b.get("groupIndex"), b.get("parameter")) for b in self.root.find("ui").iter("binding")}
+        for number, group in enumerate(self.root.findall("groups/group")):
+            oscillator = group.find("oscillator")
+            if oscillator is None:
+                self.say(f"group {group.get('name')!r} has no oscillator")
+                continue
+            if (group.get("waveform") or oscillator.get("waveform")) not in WAVEFORMS:
+                self.say(f"group {group.get('name')!r} has no known waveform")
+            for name in ("waveform", "wavetablePosition", "polyphony"):
+                if (str(number), "OSCILLATOR_" + {"wavetablePosition": "WAVETABLE_POSITION"}.get(name, name.upper())) in moved:
+                    if oscillator.get(name) is not None:
+                        self.say(f"group {group.get('name')!r}: {name} on the oscillator overrides the panel")
         for group in self.root.findall("groups/group"):
             for name in ("attack", "decay", "sustain", "release", "ampVelTrack"):
                 if group.get(name) is not None:
@@ -325,7 +338,7 @@ class Checker:
             return self.problems
         self.elements(self.root)
         if not self.problems:  # the rest assumes the structure is sound
-            for check in (self.bindings, self.values, self.envelopes, self.versions):
+            for check in (self.bindings, self.values, self.shadows, self.versions):
                 check()
         return self.problems
 

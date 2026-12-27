@@ -22,7 +22,6 @@
         <pointer shape="rounded" r1="12" r2="33" width="5" color="FFF1ECDD" />
       </knobStyle>
       <knobStyle id="knob-main">
-        <ticks count="11" r1="43" r2="48" width="0.9" color="FFF1ECDD" opacity="0.75" />
         <circle r="35" fill="FF141210" />
         <image path="Images/cap-main.png" x="12" y="12" w="76" h="76" />
         <pointer shape="rounded" r1="20" r2="34.5" width="2.6" color="FFF1ECDD" />
@@ -48,8 +47,8 @@
     </controlStyles>
     <tab name="main">
       <image x="0" y="0" width="1040" height="680" path="Images/panel.png" aspectRatioMode="stretch" />
-      <oscilloscope x="800" y="287" width="200" height="160" backgroundColor="FF10201C" waveColor="FFA6F2B8" lineThickness="2" showCenterLine="false" />
-      <image x="800" y="287" width="200" height="160" path="Images/graticule.png" aspectRatioMode="stretch" />
+      <oscilloscope x="800" y="322" width="200" height="130" backgroundColor="FF10201C" waveColor="FFA6F2B8" lineThickness="2" showCenterLine="false" />
+      <image x="800" y="322" width="200" height="130" path="Images/graticule.png" aspectRatioMode="stretch" />
       <menu x="20" y="60" width="108" height="40" tags="osc1-wave" value="1" textColor="FFF1ECDD" backgroundColor="FF0D1211" highlightedTextColor="FF141210" highlightedBackgroundColor="FFF1ECDD" textSize="15" hAlign="left">
         <option name="Saw">
           <binding type="general" level="group" groupIndex="0" parameter="OSCILLATOR_WAVEFORM" translation="fixed_value" translationValue="saw" />
@@ -105,11 +104,11 @@
         <binding type="amp" level="group" groupIndex="2" parameter="GROUP_TUNING" translation="linear" translationOutputMin="-0.5" translationOutputMax="0.5" />
         <binding type="amp" level="group" groupIndex="3" parameter="GROUP_TUNING" translation="linear" translationOutputMin="-0.5" translationOutputMax="0.5" />
       </control>
-      <control x="300" y="198" width="52" height="52" tags="osc3-shape" tooltip="Osc 3 shape - narrows the pulse, or raises the sync ratio" parameterName="Osc 3 shape" style="rotary_vertical_drag" controlStyle="knob-plain" valueType="float" minValue="0" maxValue="1" value="0.3" defaultValue="0.2" textColor="FFF1ECDD" trackForegroundColor="FFF1ECDD" trackBackgroundColor="FF141210">
+      <control x="280" y="198" width="52" height="52" tags="osc3-shape" tooltip="Osc 3 shape - narrows the pulse, or raises the sync ratio" parameterName="Osc 3 shape" style="rotary_vertical_drag" controlStyle="knob-plain" valueType="float" minValue="0" maxValue="1" value="0.3" defaultValue="0.2" textColor="FFF1ECDD" trackForegroundColor="FFF1ECDD" trackBackgroundColor="FF141210">
         <binding type="general" level="group" groupIndex="2" parameter="OSCILLATOR_WAVETABLE_POSITION" translation="linear" translationOutputMin="0" translationOutputMax="1" />
         <binding type="general" level="group" groupIndex="3" parameter="OSCILLATOR_WAVETABLE_POSITION" translation="linear" translationOutputMin="0" translationOutputMax="1" />
       </control>
-      <control x="372" y="198" width="52" height="52" tags="env-shape" tooltip="Envelope to shape - the filter envelope moves osc 3's shape" parameterName="Envelope to shape" style="rotary_vertical_drag" controlStyle="knob-depth" valueType="float" minValue="0" maxValue="1" value="0.5" defaultValue="0" textColor="FFF1ECDD" trackForegroundColor="FFB5452F" trackBackgroundColor="FF141210">
+      <control x="348" y="198" width="52" height="52" tags="env-shape" tooltip="Envelope to shape - the filter envelope moves osc 3's shape" parameterName="Envelope to shape" style="rotary_vertical_drag" controlStyle="knob-depth" valueType="float" minValue="0" maxValue="1" value="0.5" defaultValue="0" textColor="FFF1ECDD" trackForegroundColor="FFB5452F" trackBackgroundColor="FF141210">
         <binding type="modulator" level="instrument" modulatorIndex="1" parameter="MOD_AMOUNT" translation="linear" translationOutputMin="0" translationOutputMax="1" />
       </control>
       <control x="300" y="54" width="52" height="52" tags="osc1-level" parameterName="Osc 1 level" style="rotary_vertical_drag" controlStyle="knob-plain" valueType="float" minValue="0" maxValue="1" value="0.35" defaultValue="0.6" textColor="FFF1ECDD" trackForegroundColor="FFF1ECDD" trackBackgroundColor="FF141210">
@@ -125,7 +124,7 @@
       <control x="372" y="126" width="52" height="52" tags="noise-level" parameterName="Noise level" style="rotary_vertical_drag" controlStyle="knob-plain" valueType="float" minValue="0" maxValue="1" value="0" defaultValue="0" textColor="FFF1ECDD" trackForegroundColor="FFF1ECDD" trackBackgroundColor="FF141210">
         <binding type="amp" level="group" groupIndex="4" parameter="AMP_VOLUME" translation="linear" translationOutputMin="0" translationOutputMax="0.5" />
       </control>
-      <control x="472" y="86" width="120" height="120" tags="cutoff" tooltip="Filter cutoff - 30 Hz to 18 kHz" parameterName="Filter cutoff" style="rotary_vertical_drag" controlStyle="knob-main" valueType="float" minValue="0" maxValue="1" value="0.828" defaultValue="0.62" textColor="FFF1ECDD" trackForegroundColor="FFF1ECDD" trackBackgroundColor="FF141210">
+      <control x="472" y="96" width="120" height="120" tags="cutoff" tooltip="Filter cutoff - 30 Hz to 18 kHz" parameterName="Filter cutoff" style="rotary_vertical_drag" controlStyle="knob-main" valueType="float" minValue="0" maxValue="1" value="0.828" defaultValue="0.62" textColor="FFF1ECDD" trackForegroundColor="FFF1ECDD" trackBackgroundColor="FF141210">
         <binding type="effect" level="group" groupIndex="0" effectIndex="0" parameter="FX_FILTER_FREQUENCY" translation="table" translationTable="0,30;0.0416667,39.2;0.0833333,51.1;0.125,66.7;0.166667,87.1;0.208333,113.7;0.25,148.5;0.291667,193.8;0.333333,253;0.375,330.3;0.416667,431.2;0.458333,562.9;0.5,734.8;0.541667,959.3;0.583333,1252.3;0.625,1634.8;0.666667,2134.1;0.708333,2786;0.75,3636.9;0.791667,4747.8;0.833333,6197.9;0.875,8091;0.916667,10562.3;0.958333,13788.5;1,18000" />
         <binding type="effect" level="group" groupIndex="0" effectIndex="1" parameter="FX_FILTER_FREQUENCY" translation="table" translationTable="0,30;0.0416667,39.2;0.0833333,51.1;0.125,66.7;0.166667,87.1;0.208333,113.7;0.25,148.5;0.291667,193.8;0.333333,253;0.375,330.3;0.416667,431.2;0.458333,562.9;0.5,734.8;0.541667,959.3;0.583333,1252.3;0.625,1634.8;0.666667,2134.1;0.708333,2786;0.75,3636.9;0.791667,4747.8;0.833333,6197.9;0.875,8091;0.916667,10562.3;0.958333,13788.5;1,18000" />
         <binding type="effect" level="group" groupIndex="1" effectIndex="0" parameter="FX_FILTER_FREQUENCY" translation="table" translationTable="0,30;0.0416667,39.2;0.0833333,51.1;0.125,66.7;0.166667,87.1;0.208333,113.7;0.25,148.5;0.291667,193.8;0.333333,253;0.375,330.3;0.416667,431.2;0.458333,562.9;0.5,734.8;0.541667,959.3;0.583333,1252.3;0.625,1634.8;0.666667,2134.1;0.708333,2786;0.75,3636.9;0.791667,4747.8;0.833333,6197.9;0.875,8091;0.916667,10562.3;0.958333,13788.5;1,18000" />
@@ -165,7 +164,7 @@
       </button>
       <control x="734" y="54" width="52" height="52" tags="drive" parameterName="Drive" style="rotary_vertical_drag" controlStyle="knob-plain" valueType="float" minValue="0" maxValue="1" value="0.3" defaultValue="0.3" textColor="FFF1ECDD" trackForegroundColor="FFF1ECDD" trackBackgroundColor="FF141210">
         <binding type="effect" level="instrument" effectIndex="0" parameter="FX_DRIVE" translation="table" translationTable="0,1;0.5,4;1,16" />
-        <binding type="effect" level="instrument" effectIndex="0" parameter="FX_OUTPUT_LEVEL" translation="table" translationTable="0,1;0.5,0.3;1,0.15" />
+        <binding type="effect" level="instrument" effectIndex="0" parameter="FX_OUTPUT_LEVEL" translation="table" translationTable="0,1;0.125,0.6;0.25,0.42;0.5,0.3;1,0.15" />
       </control>
       <button x="828" y="60" width="72" height="40" tags="drive-on" style="text" value="1" controlStyle="button-drive-on">
         <state name="Drive off">
@@ -230,41 +229,36 @@
       </control>
       <control x="76" y="398" width="52" height="52" tags="velocity" tooltip="Velocity depth - playing harder is louder and brighter" parameterName="Velocity depth" style="rotary_vertical_drag" controlStyle="knob-depth" valueType="float" minValue="0" maxValue="1" value="0.3" defaultValue="0.4" textColor="FFF1ECDD" trackForegroundColor="FFB5452F" trackBackgroundColor="FF141210">
         <binding type="amp" level="instrument" parameter="AMP_VEL_TRACK" translation="linear" translationOutputMin="0" translationOutputMax="1" />
-        <binding type="modulator" level="instrument" modulatorIndex="6" parameter="MOD_AMOUNT" translation="linear" translationOutputMin="0" translationOutputMax="1" />
+        <binding type="modulator" level="instrument" modulatorIndex="6" parameter="MOD_AMOUNT" translation="table" translationTable="0,0;0.125,0.002;0.25,0.0156;0.375,0.0527;0.5,0.125;0.625,0.2441;0.75,0.4219;0.875,0.6699;1,1" />
       </control>
       <menu x="152" y="322" width="108" height="40" tags="lfo-wave" value="1" textColor="FFF1ECDD" backgroundColor="FF0D1211" highlightedTextColor="FF141210" highlightedBackgroundColor="FFF1ECDD" textSize="15" hAlign="left">
         <option name="Sine">
           <binding type="modulator" level="instrument" modulatorIndex="2" parameter="SHAPE" translation="fixed_value" translationValue="sine" />
           <binding type="modulator" level="instrument" modulatorIndex="3" parameter="SHAPE" translation="fixed_value" translationValue="sine" />
           <binding type="modulator" level="instrument" modulatorIndex="4" parameter="SHAPE" translation="fixed_value" translationValue="sine" />
-          <binding type="modulator" level="instrument" modulatorIndex="5" parameter="SHAPE" translation="fixed_value" translationValue="sine" />
         </option>
         <option name="Triangle">
           <binding type="modulator" level="instrument" modulatorIndex="2" parameter="SHAPE" translation="fixed_value" translationValue="triangle" />
           <binding type="modulator" level="instrument" modulatorIndex="3" parameter="SHAPE" translation="fixed_value" translationValue="triangle" />
           <binding type="modulator" level="instrument" modulatorIndex="4" parameter="SHAPE" translation="fixed_value" translationValue="triangle" />
-          <binding type="modulator" level="instrument" modulatorIndex="5" parameter="SHAPE" translation="fixed_value" translationValue="triangle" />
         </option>
         <option name="Saw">
           <binding type="modulator" level="instrument" modulatorIndex="2" parameter="SHAPE" translation="fixed_value" translationValue="saw" />
           <binding type="modulator" level="instrument" modulatorIndex="3" parameter="SHAPE" translation="fixed_value" translationValue="saw" />
           <binding type="modulator" level="instrument" modulatorIndex="4" parameter="SHAPE" translation="fixed_value" translationValue="saw" />
-          <binding type="modulator" level="instrument" modulatorIndex="5" parameter="SHAPE" translation="fixed_value" translationValue="saw" />
         </option>
         <option name="Square">
           <binding type="modulator" level="instrument" modulatorIndex="2" parameter="SHAPE" translation="fixed_value" translationValue="square" />
           <binding type="modulator" level="instrument" modulatorIndex="3" parameter="SHAPE" translation="fixed_value" translationValue="square" />
           <binding type="modulator" level="instrument" modulatorIndex="4" parameter="SHAPE" translation="fixed_value" translationValue="square" />
-          <binding type="modulator" level="instrument" modulatorIndex="5" parameter="SHAPE" translation="fixed_value" translationValue="square" />
         </option>
       </menu>
       <control x="272" y="316" width="52" height="52" tags="lfo-rate" tooltip="LFO rate - 0.05 to 20 Hz" parameterName="LFO rate" style="rotary_vertical_drag" controlStyle="knob-plain" valueType="float" minValue="0" maxValue="1" value="0.78" defaultValue="0.77" textColor="FFF1ECDD" trackForegroundColor="FFF1ECDD" trackBackgroundColor="FF141210">
         <binding type="modulator" level="instrument" modulatorIndex="2" parameter="FREQUENCY" translation="table" translationTable="0,0.05;0.0833333,0.082;0.166667,0.136;0.25,0.224;0.333333,0.368;0.416667,0.607;0.5,1;0.583333,1.648;0.666667,2.714;0.75,4.472;0.833333,7.368;0.916667,12.139;1,20" />
         <binding type="modulator" level="instrument" modulatorIndex="3" parameter="FREQUENCY" translation="table" translationTable="0,0.05;0.0833333,0.082;0.166667,0.136;0.25,0.224;0.333333,0.368;0.416667,0.607;0.5,1;0.583333,1.648;0.666667,2.714;0.75,4.472;0.833333,7.368;0.916667,12.139;1,20" />
         <binding type="modulator" level="instrument" modulatorIndex="4" parameter="FREQUENCY" translation="table" translationTable="0,0.05;0.0833333,0.082;0.166667,0.136;0.25,0.224;0.333333,0.368;0.416667,0.607;0.5,1;0.583333,1.648;0.666667,2.714;0.75,4.472;0.833333,7.368;0.916667,12.139;1,20" />
-        <binding type="modulator" level="instrument" modulatorIndex="5" parameter="FREQUENCY" translation="table" translationTable="0,0.05;0.0833333,0.082;0.166667,0.136;0.25,0.224;0.333333,0.368;0.416667,0.607;0.5,1;0.583333,1.648;0.666667,2.714;0.75,4.472;0.833333,7.368;0.916667,12.139;1,20" />
       </control>
-      <control x="152" y="398" width="52" height="52" tags="lfo-pitch" tooltip="LFO to pitch - vibrato. The mod wheel adds its own on top" parameterName="LFO to pitch" style="rotary_vertical_drag" controlStyle="knob-depth" valueType="float" minValue="0" maxValue="1" value="0" defaultValue="0" textColor="FFF1ECDD" trackForegroundColor="FFB5452F" trackBackgroundColor="FF141210">
+      <control x="152" y="398" width="52" height="52" tags="lfo-pitch" tooltip="LFO to pitch - vibrato at the LFO rate. The mod wheel has its own" parameterName="LFO to pitch" style="rotary_vertical_drag" controlStyle="knob-depth" valueType="float" minValue="0" maxValue="1" value="0" defaultValue="0" textColor="FFF1ECDD" trackForegroundColor="FFB5452F" trackBackgroundColor="FF141210">
         <binding type="modulator" level="instrument" modulatorIndex="2" parameter="MOD_AMOUNT" translation="table" translationTable="0,0;0.125,0.002;0.25,0.0156;0.375,0.0527;0.5,0.125;0.625,0.2441;0.75,0.4219;0.875,0.6699;1,1" />
       </control>
       <control x="212" y="398" width="52" height="52" tags="lfo-cutoff" parameterName="LFO to cutoff" style="rotary_vertical_drag" controlStyle="knob-depth" valueType="float" minValue="0" maxValue="1" value="0" defaultValue="0" textColor="FFF1ECDD" trackForegroundColor="FFB5452F" trackBackgroundColor="FF141210">
@@ -273,46 +267,46 @@
       <control x="272" y="398" width="52" height="52" tags="lfo-shape" tooltip="LFO to shape - moves osc 3's shape" parameterName="LFO to shape" style="rotary_vertical_drag" controlStyle="knob-depth" valueType="float" minValue="0" maxValue="1" value="0" defaultValue="0" textColor="FFF1ECDD" trackForegroundColor="FFB5452F" trackBackgroundColor="FF141210">
         <binding type="modulator" level="instrument" modulatorIndex="4" parameter="MOD_AMOUNT" translation="linear" translationOutputMin="0" translationOutputMax="1" />
       </control>
-      <control x="342" y="318" width="48" height="140" tags="filter-attack" parameterName="Filter attack" style="linear_vertical" controlStyle="fader" valueType="float" minValue="0" maxValue="1" value="0.13" defaultValue="0.1" textColor="FFF1ECDD" trackForegroundColor="FFF1ECDD" trackBackgroundColor="FF141210">
-        <binding type="modulator" level="instrument" modulatorIndex="0" parameter="ENV_ATTACK" translation="table" translationTable="0,0.001;0.1,0.0018;0.2,0.0123;0.3,0.0558;0.4,0.1693;0.5,0.4029;0.6,0.8194;0.7,1.4939;0.8,2.5141;0.9,3.9793;1,6.001" />
-        <binding type="modulator" level="instrument" modulatorIndex="1" parameter="ENV_ATTACK" translation="table" translationTable="0,0.001;0.1,0.0018;0.2,0.0123;0.3,0.0558;0.4,0.1693;0.5,0.4029;0.6,0.8194;0.7,1.4939;0.8,2.5141;0.9,3.9793;1,6.001" />
+      <control x="342" y="318" width="48" height="140" tags="filter-attack" parameterName="Filter attack" style="linear_vertical" controlStyle="fader" valueType="float" minValue="0" maxValue="1" value="0.101" defaultValue="0.1" textColor="FFF1ECDD" trackForegroundColor="FFF1ECDD" trackBackgroundColor="FF141210">
+        <binding type="modulator" level="instrument" modulatorIndex="0" parameter="ENV_ATTACK" translation="table" translationTable="0,0.001;0.1,0.0048;0.2,0.0358;0.3,0.1283;0.4,0.3207;0.5,0.6539;0.6,1.1711;0.7,1.9173;0.8,2.9389;0.9,4.2838;1,6.001" />
+        <binding type="modulator" level="instrument" modulatorIndex="1" parameter="ENV_ATTACK" translation="table" translationTable="0,0.001;0.1,0.0048;0.2,0.0358;0.3,0.1283;0.4,0.3207;0.5,0.6539;0.6,1.1711;0.7,1.9173;0.8,2.9389;0.9,4.2838;1,6.001" />
       </control>
-      <control x="394" y="318" width="48" height="140" tags="filter-decay" parameterName="Filter decay" style="linear_vertical" controlStyle="fader" valueType="float" minValue="0" maxValue="1" value="0.547" defaultValue="0.55" textColor="FFF1ECDD" trackForegroundColor="FFF1ECDD" trackBackgroundColor="FF141210">
-        <binding type="modulator" level="instrument" modulatorIndex="0" parameter="ENV_DECAY" translation="table" translationTable="0,0.001;0.1,0.0018;0.2,0.0123;0.3,0.0558;0.4,0.1693;0.5,0.4029;0.6,0.8194;0.7,1.4939;0.8,2.5141;0.9,3.9793;1,6.001" />
-        <binding type="modulator" level="instrument" modulatorIndex="1" parameter="ENV_DECAY" translation="table" translationTable="0,0.001;0.1,0.0018;0.2,0.0123;0.3,0.0558;0.4,0.1693;0.5,0.4029;0.6,0.8194;0.7,1.4939;0.8,2.5141;0.9,3.9793;1,6.001" />
+      <control x="394" y="318" width="48" height="140" tags="filter-decay" parameterName="Filter decay" style="linear_vertical" controlStyle="fader" valueType="float" minValue="0" maxValue="1" value="0.484" defaultValue="0.55" textColor="FFF1ECDD" trackForegroundColor="FFF1ECDD" trackBackgroundColor="FF141210">
+        <binding type="modulator" level="instrument" modulatorIndex="0" parameter="ENV_DECAY" translation="table" translationTable="0,0.001;0.1,0.0048;0.2,0.0358;0.3,0.1283;0.4,0.3207;0.5,0.6539;0.6,1.1711;0.7,1.9173;0.8,2.9389;0.9,4.2838;1,6.001" />
+        <binding type="modulator" level="instrument" modulatorIndex="1" parameter="ENV_DECAY" translation="table" translationTable="0,0.001;0.1,0.0048;0.2,0.0358;0.3,0.1283;0.4,0.3207;0.5,0.6539;0.6,1.1711;0.7,1.9173;0.8,2.9389;0.9,4.2838;1,6.001" />
       </control>
       <control x="446" y="318" width="48" height="140" tags="filter-sustain" parameterName="Filter sustain" style="linear_vertical" controlStyle="fader" valueType="float" minValue="0" maxValue="1" value="0.3" defaultValue="0.35" textColor="FFF1ECDD" trackForegroundColor="FFF1ECDD" trackBackgroundColor="FF141210">
         <binding type="modulator" level="instrument" modulatorIndex="0" parameter="ENV_SUSTAIN" translation="linear" translationOutputMin="0" translationOutputMax="1" />
         <binding type="modulator" level="instrument" modulatorIndex="1" parameter="ENV_SUSTAIN" translation="linear" translationOutputMin="0" translationOutputMax="1" />
       </control>
-      <control x="498" y="318" width="48" height="140" tags="filter-release" parameterName="Filter release" style="linear_vertical" controlStyle="fader" valueType="float" minValue="0" maxValue="1" value="0.456" defaultValue="0.45" textColor="FFF1ECDD" trackForegroundColor="FFF1ECDD" trackBackgroundColor="FF141210">
-        <binding type="modulator" level="instrument" modulatorIndex="0" parameter="ENV_RELEASE" translation="table" translationTable="0,0.001;0.1,0.0018;0.2,0.0123;0.3,0.0558;0.4,0.1693;0.5,0.4029;0.6,0.8194;0.7,1.4939;0.8,2.5141;0.9,3.9793;1,6.001" />
-        <binding type="modulator" level="instrument" modulatorIndex="1" parameter="ENV_RELEASE" translation="table" translationTable="0,0.001;0.1,0.0018;0.2,0.0123;0.3,0.0558;0.4,0.1693;0.5,0.4029;0.6,0.8194;0.7,1.4939;0.8,2.5141;0.9,3.9793;1,6.001" />
+      <control x="498" y="318" width="48" height="140" tags="filter-release" parameterName="Filter release" style="linear_vertical" controlStyle="fader" valueType="float" minValue="0" maxValue="1" value="0.389" defaultValue="0.45" textColor="FFF1ECDD" trackForegroundColor="FFF1ECDD" trackBackgroundColor="FF141210">
+        <binding type="modulator" level="instrument" modulatorIndex="0" parameter="ENV_RELEASE" translation="table" translationTable="0,0.001;0.1,0.0048;0.2,0.0358;0.3,0.1283;0.4,0.3207;0.5,0.6539;0.6,1.1711;0.7,1.9173;0.8,2.9389;0.9,4.2838;1,6.001" />
+        <binding type="modulator" level="instrument" modulatorIndex="1" parameter="ENV_RELEASE" translation="table" translationTable="0,0.001;0.1,0.0048;0.2,0.0358;0.3,0.1283;0.4,0.3207;0.5,0.6539;0.6,1.1711;0.7,1.9173;0.8,2.9389;0.9,4.2838;1,6.001" />
       </control>
-      <control x="558" y="318" width="48" height="140" tags="amp-attack" parameterName="Amp attack" style="linear_vertical" controlStyle="fader" valueType="float" minValue="0" maxValue="1" value="0.111" defaultValue="0.1" textColor="FFF1ECDD" trackForegroundColor="FFF1ECDD" trackBackgroundColor="FF141210">
-        <binding type="amp" level="instrument" parameter="ENV_ATTACK" translation="table" translationTable="0,0.001;0.1,0.0018;0.2,0.0123;0.3,0.0558;0.4,0.1693;0.5,0.4029;0.6,0.8194;0.7,1.4939;0.8,2.5141;0.9,3.9793;1,6.001" />
+      <control x="558" y="318" width="48" height="140" tags="amp-attack" parameterName="Amp attack" style="linear_vertical" controlStyle="fader" valueType="float" minValue="0" maxValue="1" value="0.053" defaultValue="0.1" textColor="FFF1ECDD" trackForegroundColor="FFF1ECDD" trackBackgroundColor="FF141210">
+        <binding type="amp" level="instrument" parameter="ENV_ATTACK" translation="table" translationTable="0,0.001;0.1,0.0048;0.2,0.0358;0.3,0.1283;0.4,0.3207;0.5,0.6539;0.6,1.1711;0.7,1.9173;0.8,2.9389;0.9,4.2838;1,6.001" />
       </control>
-      <control x="610" y="318" width="48" height="140" tags="amp-decay" parameterName="Amp decay" style="linear_vertical" controlStyle="fader" valueType="float" minValue="0" maxValue="1" value="0.456" defaultValue="0.55" textColor="FFF1ECDD" trackForegroundColor="FFF1ECDD" trackBackgroundColor="FF141210">
-        <binding type="amp" level="instrument" parameter="ENV_DECAY" translation="table" translationTable="0,0.001;0.1,0.0018;0.2,0.0123;0.3,0.0558;0.4,0.1693;0.5,0.4029;0.6,0.8194;0.7,1.4939;0.8,2.5141;0.9,3.9793;1,6.001" />
+      <control x="610" y="318" width="48" height="140" tags="amp-decay" parameterName="Amp decay" style="linear_vertical" controlStyle="fader" valueType="float" minValue="0" maxValue="1" value="0.389" defaultValue="0.55" textColor="FFF1ECDD" trackForegroundColor="FFF1ECDD" trackBackgroundColor="FF141210">
+        <binding type="amp" level="instrument" parameter="ENV_DECAY" translation="table" translationTable="0,0.001;0.1,0.0048;0.2,0.0358;0.3,0.1283;0.4,0.3207;0.5,0.6539;0.6,1.1711;0.7,1.9173;0.8,2.9389;0.9,4.2838;1,6.001" />
       </control>
       <control x="662" y="318" width="48" height="140" tags="amp-sustain" parameterName="Amp sustain" style="linear_vertical" controlStyle="fader" valueType="float" minValue="0" maxValue="1" value="0.85" defaultValue="0.75" textColor="FFF1ECDD" trackForegroundColor="FFF1ECDD" trackBackgroundColor="FF141210">
         <binding type="amp" level="instrument" parameter="ENV_SUSTAIN" translation="linear" translationOutputMin="0" translationOutputMax="1" />
       </control>
-      <control x="714" y="318" width="48" height="140" tags="amp-release" parameterName="Amp release" style="linear_vertical" controlStyle="fader" valueType="float" minValue="0" maxValue="1" value="0.383" defaultValue="0.45" textColor="FFF1ECDD" trackForegroundColor="FFF1ECDD" trackBackgroundColor="FF141210">
-        <binding type="amp" level="instrument" parameter="ENV_RELEASE" translation="table" translationTable="0,0.001;0.1,0.0018;0.2,0.0123;0.3,0.0558;0.4,0.1693;0.5,0.4029;0.6,0.8194;0.7,1.4939;0.8,2.5141;0.9,3.9793;1,6.001" />
+      <control x="714" y="318" width="48" height="140" tags="amp-release" parameterName="Amp release" style="linear_vertical" controlStyle="fader" valueType="float" minValue="0" maxValue="1" value="0.311" defaultValue="0.45" textColor="FFF1ECDD" trackForegroundColor="FFF1ECDD" trackBackgroundColor="FF141210">
+        <binding type="amp" level="instrument" parameter="ENV_RELEASE" translation="table" translationTable="0,0.001;0.1,0.0048;0.2,0.0358;0.3,0.1283;0.4,0.3207;0.5,0.6539;0.6,1.1711;0.7,1.9173;0.8,2.9389;0.9,4.2838;1,6.001" />
       </control>
     </tab>
   </ui>
   <groups volume="0.23" attack="0.005" decay="0.5" sustain="0.75" release="0.3" ampVelTrack="0.4" glideTime="0.05" glideMode="off" glideRetrigger="true" returnToHeldNote="true">
-    <group name="Osc 1" polyphony="8">
-      <oscillator waveform="saw" />
+    <group name="Osc 1" polyphony="8" waveform="saw">
+      <oscillator />
       <effects>
         <effect type="lowpass" frequency="1600" resonance="0.8" />
         <effect type="lowpass" frequency="1600" resonance="0.54" enabled="true" />
       </effects>
     </group>
-    <group name="Osc 2" polyphony="8">
-      <oscillator waveform="saw" />
+    <group name="Osc 2" polyphony="8" waveform="saw">
+      <oscillator />
       <effects>
         <effect type="lowpass" frequency="1600" resonance="0.8" />
         <effect type="lowpass" frequency="1600" resonance="0.54" enabled="true" />

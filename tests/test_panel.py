@@ -13,11 +13,13 @@ def label_boxes():
     for control in c.CONTROLS:
         if control.label:
             x, y = panel.label_place(control)
-            boxes[f"label of {control.name}"] = text_box(control.label, panel.LABEL, x, y)
+            boxes[f"label of {control.name}"] = text_box(control.label, panel.MAIN if control.look == "main" else panel.LABEL, x, y)
     for text, x, y in c.TITLES:
         boxes[f"title {text}"] = text_box(text, panel.TITLE, x, y, "routed-gothic-wide")
     for text, x, y in panel.cutoff_marks():
-        boxes[f"mark {text}"] = text_box(text, 12.5, x, y)
+        boxes[f"mark {text}"] = text_box(text, panel.NUMBER, x, y)
+    text, x, y, size = panel.WORDMARK
+    boxes["wordmark"] = text_box(text, size, x, y, "routed-gothic-wide")
     return boxes
 
 
@@ -53,7 +55,7 @@ def test_cutoff_numbers_clear_the_knob():
     knob = c.BY_TAG["cutoff"]
     x, y = knob.centre
     for text, mx, my in panel.cutoff_marks():
-        x1, y1, x2, y2 = text_box(text, 12.5, mx, my)
+        x1, y1, x2, y2 = text_box(text, panel.NUMBER, mx, my)
         nearest = np.hypot(min(max(x, x1), x2) - x, min(max(y, y1), y2) - y)
         assert nearest > knob.w / 2, text
 

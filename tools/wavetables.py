@@ -5,8 +5,9 @@ sync.wav   a hard-synced sawtooth, slave pitch from 1x to 4x the master, 256 fra
 
 Every frame is one cycle of 2048 samples, 16-bit mono. Frames are built from
 sine partials, so no edge is drawn naively. The guide does not say whether the
-player filters a table for high notes, so assume it does not: partials are full
-up to 32 and fade to nothing at 96.
+player filters a table for high notes, so assume it does not. Partials are full
+up to 12 and fade to nothing at 48. Read without a filter, that keeps folded
+partials 50 dB down up to C5, at the price of a darker bottom octave.
 """
 
 import struct
@@ -15,8 +16,8 @@ from pathlib import Path
 import numpy as np
 
 FRAME = 2048
-PARTIALS = 96
-FULL = 32
+PARTIALS = 48
+FULL = 12
 SAMPLE_RATE = 44100
 LEVEL = 0.30  # RMS of every frame, so scanning a table does not change the loudness
 

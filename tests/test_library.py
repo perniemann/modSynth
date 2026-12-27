@@ -38,8 +38,9 @@ def test_patches_name_real_controls():
     ('groupIndex="4" parameter="AMP_VOLUME"', 'groupIndex="0" parameter="AMP_VOLUME"', "fight over"),  # v1's Detune
     ('groupIndex="4" parameter="AMP_VOLUME"', 'groupIndex="9" parameter="AMP_VOLUME"', "points at nothing"),
     ('translationValue="triangle"', 'translationValue="tri"', "is not one of"),
-    ('<group name="Osc 1" polyphony="8">', '<group name="Osc 1" polyphony="8" attack="1">', "cuts it off"),
+    ('<group name="Osc 1"', '<group name="Osc 1" attack="1"', "cuts it off"),
     ('minVersion="1.43.0"', 'minVersion="1.20.0"', "needs player"),
+    ("<oscillator />", '<oscillator waveform="saw" />', "overrides the panel"),
     ("</DecentSampler>", "", "not valid XML"),
 ])
 def test_validator_catches(tmp_path, old, new, complaint):
