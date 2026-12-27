@@ -1,19 +1,18 @@
 """Draw a preset's interface from its XML, as the guide describes it.
 
-This is a check and a README picture, not a screenshot. The player draws menus
-and text with its own font, and it covers the bottom of the panel with a
-keyboard; both are only sketched here.
+This is a check and a README picture, not a screenshot. The player sets menus in
+its own font, traces the real sound, and covers the bottom with a keyboard.
 """
 
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
 import numpy as np
-from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont
+from PIL import Image, ImageDraw, ImageFilter
 
-import controls as c
+import panel
 
-SCALE = 2
+SCALE = panel.SCALE
 OVER = 3  # vector layers are drawn this much larger, then reduced
 
 
@@ -99,22 +98,13 @@ def draw_fader(style, width, height, position):
     return out.resize((width, height), Image.LANCZOS)
 
 
-def player_font(size):
-    for name in ("DejaVuSans.ttf", "Arial.ttf", "Helvetica.ttc"):
-        try:
-            return ImageFont.truetype(name, size)
-        except OSError:
-            continue
-    return ImageFont.load_default(size)
-
-
 def draw_menu(node):
     w, h = int(node.get("width")) * SCALE, int(node.get("height")) * SCALE
     image, draw = layer((w, h))
     draw.rectangle([0, 0, w, h], fill=argb(node.get("backgroundColor")))
     colour = argb(node.get("textColor"))
     text = node.findall("option")[int(node.get("value")) - 1].get("name")
-    draw.text((9 * SCALE, h / 2), text, font=player_font(int(node.get("textSize")) * SCALE), fill=colour, anchor="lm")
+    draw.text((9 * SCALE, h / 2), text, font=panel.font(int(node.get("textSize"))), fill=colour, anchor="lm")
     x, y, r = w - 15 * SCALE, h / 2, 4 * SCALE
     draw.line([x - r, y - r / 2, x, y + r / 2, x + r, y - r / 2], fill=colour, width=SCALE + 1, joint="curve")
     return image

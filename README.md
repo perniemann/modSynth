@@ -1,185 +1,77 @@
-# modSynth v1.0 - Vintage Analog Synthesizer for DecentSampler
+# modSynth
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![Python 3.8+](https://img.shields.io/badge/python-3.8+-blue.svg)](https://www.python.org/downloads/)
-[![DecentSampler](https://img.shields.io/badge/DecentSampler-Compatible-green.svg)](https://www.decentsamples.com/)
-[![Version](https://img.shields.io/badge/Version-1.0-blue.svg)](../../releases)
+A subtractive synth for [Decent Sampler](https://www.decentsamples.com/product/decent-sampler-plugin/), the free sample player. Version 2 contains no recordings: three oscillators, a filter on every note, two envelopes, an LFO and four effects, on a panel painted by a script.
 
-A warm, vintage-inspired modular synthesizer plugin for DecentSampler, recreating the classic sound and workflow of 1970s analog synthesizers with 2 example presets.
+![The modSynth panel: oscillators, mixer, filter and effects on top; voice, LFO, two envelopes and a scope below](docs/panel.png)
 
-![modSynth Interface](modSynth_v1.jpg)
+*Drawn from the preset file by the build script. This is not a screenshot; the player sets the menus in its own font.*
 
-## Features
+> **State of testing.** Every element, parameter and range is checked against the Decent Sampler 1.49.0 guide. It has not been played in Decent Sampler yet. What to listen for is in [docs/listening.md](docs/listening.md).
 
-### Sound Sources
-- **3 Oscillators (VCOs)** with saw, square, and triangle waves
-- **Frequency Modulation (FM)** and **Hard Sync** capabilities
-- **LFO** with multiple waveforms including sample & hold
-- **Noise Generator** (white and pink noise)
+## Install
 
-### Sound Shaping
-- **Vintage-style Filter** with cutoff and resonance
-- **907 Filter Bank** for classic Moog character
-- **Dual Envelopes** (Filter and Amplitude)
-- **Real-time Modulation** with LFO
+You need Decent Sampler 1.43.0 or newer.
 
-### Effects
-- Analog-style **Drive** for warmth
-- **Reverb** and **Delay** for space
-- **Chorus** for width and thickness
-- **Compressor** for punch
-- **Ring Modulation** for metallic tones
+1. Get the library. Packaged versions are under [Releases](../../releases). If 2.0.0 is not there yet, download this repository as a ZIP; the `modSynth` folder inside is the complete library.
+2. Open `modSynth-2.0.0.dslibrary`, or `modSynth 2.dspreset` from the folder, in Decent Sampler.
 
-### Factory Presets
-- **2 Factory Presets** showcasing different sonic capabilities
-- **Various sound types** from classic leads to experimental textures
-- **Preset settings** demonstrating different synthesis techniques
+Version 2 installs beside version 1 and does not replace it. Projects made with version 1 need version 1.
 
-## Quick Start
+## How the sound travels
 
-### For Users (Just Want to Play)
+Oscillators, mixer, filter, amp envelope, drive, chorus, delay, reverb. The top row of the panel is that path; the bottom row is everything that moves it. A red cap sets how far one thing moves another.
 
-1. **Download DecentSampler** (free): https://www.decentsamples.com/downloads/
-2. **Download the Library**: Get `modSynth.dslibrary` from the [Releases](../../releases) page
-3. **Install**: Copy the library file to your DecentSampler libraries folder
-4. **Play**: Load modSynth in DecentSampler and start playing!
+| Section | What it does |
+|---|---|
+| **Osc 1, Osc 2** | Saw, square, triangle or sine. Tune covers two octaves either way in semitones; Fine, on Osc 2 and 3, half a semitone. |
+| **Osc 3** | Scans a wavetable. *Pulse* narrows from 50 % to 10 %. *Sync* is a hard-synced saw whose slave climbs from the root to two octaves above it. Shape picks the spot; the filter envelope and the LFO can move it. |
+| **Filter** | Two-pole low-pass, or four poles with Slope at 24 dB. Each note has its own. |
+| **Voice** | Poly has eight voices. Mono restarts the envelopes on every note. Legato slides without restarting and returns to a held key. |
+| **LFO** | One wave and rate, three depths: pitch, cutoff and shape. The mod wheel adds vibrato of its own. |
+| **Effects** | A mix knob at zero is off. Drive has a switch, because the guide does not promise that its lowest setting is clean. |
 
-### For Developers (Want to Modify)
+Tune takes effect on the next note, not on one already sounding.
 
-1. **Clone the repository**:
-   ```bash
-   git clone https://github.com/perniemann/modSynth.git
-   cd modSynth
-   ```
+MIDI controllers: 1 vibrato, 5 glide, 70 shape, 71 resonance, 72 amp release, 73 amp attack, 74 cutoff, 75 amp decay, 76 LFO rate, 91 reverb, 93 chorus.
 
-2. **Set up Python environment**:
-   ```bash
-   python -m venv .venv
-   source .venv/bin/activate  # On Windows: .venv\Scripts\activate
-   pip install -r requirements.txt
-   ```
+## Sounds
 
-3. **Generate samples and UI**:
-   ```bash
-   python generate_samples.py    # Generate audio samples
-   python generate_panel.py      # Generate UI graphics
-   ```
+| | |
+|---|---|
+| **Bass** | *Cellar*: saw and square an octave down, filter nearly shut. *Rubber*: triangle with a short resonant snap. |
+| **Lead** | *Sync Lead*: the envelope drags the sync ratio down on every note. *Glass Whistle*: a sine with breath and slow slides. |
+| **Keys** | *Pulse Keys*: slow pulse drift under a square. *Pluck*: the filter shuts in a fifth of a second. |
+| **Pad** | *Slow Lamp*: more than a second to open. *Tape Room*: drifting pitch and dark repeats. |
 
-4. **Test in DecentSampler**: Load the generated library from `modSynth/`
+`modSynth 2` is the plain starting point.
 
-## Project Structure
+## Limits
 
-```
-modSynth/
-├── modSynth/                        # Complete DecentSampler library
-│   ├── modSynth.dspreset            # Main instrument definition
-│   ├── modSynth_p1.dspreset         # Factory preset 1
-│   ├── modSynth_p2.dspreset         # Factory preset 2
-│   ├── Samples/                     # Generated audio samples
-│   ├── Resources/                   # Generated UI graphics
-│   └── DSLibraryInfo.xml            # Library metadata
-├── generate_samples.py              # Audio sample generator
-├── generate_panel.py                # UI graphics generator
-├── requirements.txt                 # Python dependencies
-├── modSynth_v1.jpg                  # Interface screenshot
-└── README.md                        # This file
+- Sync is a computed wavetable of the effect, not two oscillators resetting each other. The wavetables stop at 96 partials, so low notes on Osc 3 are darker than on the other two, and very high ones can alias.
+- The guide lists wavetable position as fixed in one place and shows an LFO moving it in another. If the player follows the first, Shape still works by hand, and the envelope and LFO do nothing to it.
+- The filter does not follow the keyboard and does not self-oscillate. Decent Sampler documents neither.
+
+## Build it
+
+```bash
+pip install -r requirements.txt -r requirements-dev.txt
+python build.py            # writes modSynth/ and docs/panel.png, then checks them
+python -m pytest
+python build.py --package  # dist/modSynth-2.0.0.dslibrary
 ```
 
-## Development
+| File | Holds |
+|---|---|
+| `tools/controls.py` | Every control: position, label, range and what it moves. Start here. |
+| `tools/patches.py` | The nine sounds, mostly in hertz, seconds and semitones |
+| `tools/instrument.py` | Writes the presets |
+| `tools/wavetables.py` | Computes the two wavetables |
+| `tools/panel.py` | Paints the panel and knobs, all lit by one lamp |
+| `tools/preview.py` | Draws a preset's interface from its XML |
+| `tools/validate.py` | Compares the result with the guide |
 
-### Audio Sample Generation
+Decent Sampler skips names it does not know without a word. Version 1 shipped three effect knobs that did nothing, so here an unknown name fails the build. So do two controls writing to one parameter, a label too faint to read, and a committed library that differs from its source.
 
-The `generate_samples.py` script creates band-limited waveforms:
+## Licence
 
-- **Band-limited synthesis** prevents aliasing
-- **Multiple waveform types**: saw, square, triangle, sine, noise
-- **Modulation variants**: FM synthesis and hard sync
-- **Audio format**: 44.1kHz, 16-bit WAV files
-
-### UI Graphics Generation
-
-The `generate_panel.py` script creates 1970s-style metal panels:
-
-- **Materials**: Brushed aluminum, anodized finishes, satin steel
-- **Textures**: Grain patterns, aging effects, subtle beveling
-- **LEDs**: Bezels and phosphor colors
-- **CRT displays**: Vintage oscilloscope-style envelope visualization
-
-### Customization
-
-Want to modify the synthesizer? Here's how:
-
-1. **Change waveforms**: Edit `generate_samples.py` to add new wave types
-2. **Modify UI**: Edit `generate_panel.py` to change the visual style
-3. **Add parameters**: Edit `modSynth.dspreset` to add new controls
-4. **Regenerate**: Run the generation scripts to update the library
-
-
-## Usage Guide
-
-### Basic Sound Design
-
-**Bass Sounds:**
-- Use VCO1 with sawtooth wave
-- Lower filter cutoff (30%)
-- Add filter resonance (40-60%)
-- Short filter envelope attack
-
-**Lead Sounds:**
-- Mix VCO1 + VCO2
-- Higher filter cutoff (60-80%)
-- Add LFO modulation to filter
-- Use filter envelope for expression
-
-**Pad Sounds:**
-- Use all three VCOs with different settings
-- Long attack and release times
-- Add chorus and reverb
-
-### MIDI Control
-
-modSynth works with most MIDI controllers out of the box. The 8 most important controls are automatically mapped:
-
-1. VCO1 Frequency
-2. VCO1 Wave Mix
-3. VCO2 Frequency
-4. **Filter Cutoff** (most important!)
-5. Filter Resonance
-6. LFO Rate
-7. Reverb Amount
-8. Filter Envelope Amount
-
-## Technical Specifications
-
-- **Version**: 1.0.0 (June 2025)
-- **Sample Rate**: 44.1 kHz
-- **Bit Depth**: 16-bit
-- **Format**: DecentSampler (.dspreset)
-- **Presets**: 2 factory presets
-- **Requirements**: DecentSampler 1.6.0+ (free plugin)
-- **Platform**: Windows, macOS, Linux
-- **Host**: VST, AU, AAX, Standalone
-
-## Contributing
-
-1. Fork the repository
-2. Create a feature branch (`git checkout -b feature/amazing-feature`)
-3. Make your changes
-4. Test with DecentSampler
-5. Commit your changes (`git commit -m 'Add amazing feature'`)
-6. Push to the branch (`git push origin feature/amazing-feature`)
-7. Open a Pull Request
-
-## License
-
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
-## Acknowledgments
-
-- Inspired by classic Moog modular synthesizers
-- Built for the [DecentSampler](https://www.decentsamples.com/) community
-
-## Support
-
-- **Issues**: Use the [GitHub Issues](../../issues) page
-- **Discussions**: Join the [Discussions](../../discussions) section
+[MIT](LICENSE). The panel lettering is [Routed Gothic](https://github.com/dse/routed-gothic) by Darren Embry, under the [SIL Open Font License](tools/fonts/OFL.md).

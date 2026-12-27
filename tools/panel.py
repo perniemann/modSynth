@@ -75,7 +75,7 @@ def enamel():
     halfway /= np.linalg.norm(halfway, axis=2, keepdims=True)
     gloss = np.clip((normal * halfway).sum(2), 0, 1) ** 90
 
-    light = 0.26 * FILL_COLOUR + 0.90 * (diffuse * falloff)[..., None] * LAMP_COLOUR
+    light = 0.26 * FILL_COLOUR + 0.85 * (diffuse * falloff)[..., None] * LAMP_COLOUR
     return linear(ENAMEL) * light + 0.016 * (gloss * falloff)[..., None] * LAMP_COLOUR
 
 
