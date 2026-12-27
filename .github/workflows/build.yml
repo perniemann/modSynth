@@ -32,7 +32,7 @@ jobs:
           if-no-files-found: error
 
   release:
-    # A version tag prepares a draft. Publishing it stays a manual step.
+    # A version tag publishes the release. See docs/building.md.
     if: startsWith(github.ref, 'refs/tags/v')
     needs: library
     runs-on: ubuntu-24.04
@@ -44,7 +44,7 @@ jobs:
         with:
           name: dslibrary
           path: dist
-      - name: Draft the release
+      - name: Publish the release
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ github.ref_name }}
@@ -53,4 +53,4 @@ jobs:
           awk -v start="## [$TAG]" 'index($0, start) == 1 {on = 1; next} /^## \[/ {on = 0} on' CHANGELOG.md > notes.md
           grep -F "## [$TAG]" CHANGELOG.md | grep -q unreleased && { echo "Date the CHANGELOG entry first"; exit 1; }
           test -s notes.md || { echo "CHANGELOG.md has no entry for $TAG"; exit 1; }
-          gh release create "$TAG" dist/*.dslibrary --draft --title "modSynth ${TAG#v}" --notes-file notes.md
+          gh release create "$TAG" dist/*.dslibrary --title "modSynth ${TAG#v}" --notes-file notes.md
