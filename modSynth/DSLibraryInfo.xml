@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<DecentSamplerLibraryInfo name="modSynth 2" version="2.0.0" coverArt="Images/cover.png">
+<DecentSamplerLibraryInfo name="modSynth 2" version="2.2.0" coverArt="Images/cover.png">
   <presetMenu>
     <menu name="Bass">
       <preset file="Cellar.dspreset" />

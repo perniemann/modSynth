@@ -182,14 +182,33 @@ def write(draw, x, y, text, size, face="routed-gothic"):
     letter(draw, x * SCALE, y * SCALE, text, size, face)
 
 
-LABEL, TITLE, MAIN, NUMBER = 13, 16, 16.5, 12.5
-WORDMARK = ("modSynth", 900, 293, 25)
+LABEL, TITLE, MAIN, NUMBER, RING_NUMBER, CELL_LABEL = 13, 16, 16.5, 12.5, 11.5, 12
+WORDMARK = ("modSynth", 868, 292, 25)
+VERSION_PLACE = (978, 296)
+RING = 8  # radius of the ring round the number of a knob
 CUTOFF_SCALE = ((30, ""), (100, "100"), (300, ""), (1000, "1k"), (3000, ""), (10000, "10k"), (18000, ""))
 
 
-def label_place(control):
-    """Centre of a control's label, or None if it has none of its own."""
+def label_width(control):
+    return font(MAIN if control.look == "main" else LABEL).getlength(control.label) / SCALE
+
+
+def ring_place(control):
+    """Centre of the ring with the number of the knob on an MPK mini, or None."""
+    if c.knob_number(control.tag) is None:
+        return None
     x, _ = control.centre
+    if control.kind == "fader":  # the faders stand too close for a ring beside the label
+        return x, control.y - 27
+    _, y = label_place(control)
+    return x - (label_width(control) + 4) / 2, y
+
+
+def label_place(control):
+    """Centre of a control's label."""
+    x, _ = control.centre
+    if c.knob_number(control.tag) and control.kind != "fader":
+        x += RING + 2  # room for the ring; the two are centred together
     if control.look == "main":
         return x, control.y - 38
     if control.kind in ("menu", "button"):
@@ -217,6 +236,20 @@ def cutoff_ticks(canvas):
         canvas.line(x + 51 * across, y + 51 * down, x + reach * across, y + reach * down, width)
 
 
+def rings(canvas):
+    for control in c.CONTROLS:
+        place = ring_place(control)
+        if place:
+            canvas.disc(*place, RING)
+
+
+def ring_holes(canvas):
+    for control in c.CONTROLS:
+        place = ring_place(control)
+        if place:
+            canvas.disc(*place, RING - 1.1)
+
+
 def lettering():
     image = Image.new("L", (c.WIDTH * SCALE, c.HEIGHT * SCALE), 0)
     draw = ImageDraw.Draw(image)
@@ -225,11 +258,19 @@ def lettering():
     for control in c.CONTROLS:
         if control.label:
             write(draw, *label_place(control), control.label, MAIN if control.look == "main" else LABEL)
+        place = ring_place(control)
+        if place:
+            write(draw, *place, str(c.knob_number(control.tag)), RING_NUMBER)
     for text, x, y in cutoff_marks():
         write(draw, x, y, text, NUMBER)
+    for number, x, y in c.cells():
+        write(draw, x + c.CELL_W / 2, y + 11, c.PADS[number].name, CELL_LABEL)
+    write(draw, *VERSION_PLACE, c.VERSION, NUMBER)
     text, x, y, size = WORDMARK
     write(draw, x, y, text, size, "routed-gothic-wide")
-    return np.maximum(np.asarray(image, float)[..., None] / 255, 0.9 * soft_mask(cutoff_ticks))
+    ring = soft_mask(rings) - soft_mask(ring_holes)
+    marks = np.maximum(0.9 * soft_mask(cutoff_ticks), ring)
+    return np.maximum(np.asarray(image, float)[..., None] / 255, marks)
 
 
 def ground():
@@ -240,6 +281,8 @@ def ground():
     for control in c.CONTROLS:
         if control.kind == "menu":
             image = well(image, control.x, control.y, control.w, control.h)
+    for _, x, y in c.cells():
+        image = well(image, x, y, c.CELL_W, c.CELL_H, 3)
     x, y, w, h = c.SCOPE
     return well(image, x - 14, y - 6, w + 28, h + 12, 12)
 
@@ -287,8 +330,8 @@ def cap(size, inlay=None, flutes=36):
     return Image.fromarray(rgba, "RGBA").resize((size, size), Image.LANCZOS)
 
 
-def key(text, lamp_on=None):
-    """A push button, 72 by 40, with its state cut into the face and, for a switch, a lamp."""
+def key(text):
+    """A push button, 72 by 40, with its state cut into the face."""
     w, h = 72 * SCALE, 40 * SCALE
     over = 3
     mask = Image.new("L", (w * over, h * over), 0)
@@ -303,17 +346,8 @@ def key(text, lamp_on=None):
     colour = linear(INK) * (0.5 + 1.1 * diffuse)[..., None] + 0.035 * (diffuse**3)[..., None]
     image = Image.fromarray(np.dstack([encode(colour), np.asarray(mask)]), "RGBA").resize((w, h), Image.LANCZOS)
     draw = ImageDraw.Draw(image)
-    if lamp_on is None:
-        letter(draw, w / 2, h / 2, text, 14, fill=IVORY)
-        return image
-    letter(draw, w / 2 + 7 * SCALE, h / 2, text, 14, fill=IVORY if lamp_on else (0xA8, 0xA2, 0x94))
-    glow = Image.new("RGBA", (w * over, h * over), (*IVORY, 0))
-    x, y, r = 19 * SCALE * over, h * over / 2, 3.4 * SCALE * over
-    if lamp_on:
-        ImageDraw.Draw(glow).ellipse([x - 2 * r, y - 2 * r, x + 2 * r, y + 2 * r], fill=(*IVORY, 110))
-        glow = glow.filter(ImageFilter.GaussianBlur(r))
-    ImageDraw.Draw(glow).ellipse([x - r, y - r, x + r, y + r], fill=(*IVORY, 255) if lamp_on else (0x40, 0x3C, 0x37, 255))
-    return Image.alpha_composite(image, glow.resize((w, h), Image.LANCZOS))
+    letter(draw, w / 2, h / 2, text, 14, fill=IVORY)
+    return image
 
 
 def graticule():
@@ -341,7 +375,6 @@ def build(library):
         "panel": Image.fromarray(encode(panel())),
         "cap": cap(160), "cap-red": cap(160, RED), "cap-main": cap(320, flutes=60),
         "slope-24": key("24 dB"), "slope-12": key("12 dB"),
-        "drive-off": key("Off", False), "drive-on": key("On", True),
         "graticule": graticule(),
     }
     for name, image in images.items():

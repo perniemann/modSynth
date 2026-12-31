@@ -6,7 +6,7 @@ from pathlib import Path
 import controls as c
 from patches import PATCHES, WAVES
 
-VERSION = "2.0.0"
+VERSION = c.VERSION
 LIBRARY = "modSynth 2"
 MIN_PLAYER = "1.43.0"
 
@@ -48,16 +48,19 @@ def add_styles(ui):
     thumb = add(style, "thumb", length=36, thickness=66, radius=16, fill=INK, outlineColor="FF3A3632", outlineWidth=2)
     add(thumb, "shadow", dx=0, dy=0, blur=5, color="AA000000")
     add(style, "thumb", length=5, thickness=58, radius=20, fill=IVORY)
-    for name, pictures in (("slope", ("slope-24", "slope-12")), ("drive-on", ("drive-off", "drive-on"))):
+    for name, pictures in (("slope", ("slope-24", "slope-12")),):
         style = add(styles, "buttonStyle", id=f"button-{name}")
         for state, picture in enumerate(pictures):
             add(style, "image", path=f"Images/{picture}.png", x=0, y=0, w=100, h=100, state=state)
 
 
-def add_control(tab, control, value):
+def add_control(tab, control, value, patch):
     shared = dict(x=control.x, y=control.y, width=control.w, height=control.h, tags=control.tag)
+    hint = c.hint(control.tag)
     if control.tip:
-        shared["tooltip"] = control.tip
+        # The first hint follows " - ", so that the player still reads the name before it.
+        joint = ". " if " - " in control.tip else " - "
+        shared["tooltip"] = control.tip + (joint + hint if hint else "")
     if control.kind == "menu":
         node = add(tab, "menu", **shared, value=int(value), textColor=IVORY, backgroundColor=WELL,
                    highlightedTextColor=INK, highlightedBackgroundColor=IVORY, textSize=15, hAlign="left")
@@ -77,10 +80,30 @@ def add_control(tab, control, value):
             defaultValue=number(control.default), textColor=IVORY,
             trackForegroundColor=RED if control.look == "depth" else IVORY, trackBackgroundColor=INK,
         )
-        add_bindings(node, control.bindings)
+        bindings = control.bindings
+        if control.tag == "resonance":
+            bindings = [dict(b, translationOutputMax=number(patch["peak"])) for b in bindings]
+        if control.tag in patch["curves"]:
+            bindings = [c.reshape(b, patch["curves"][control.tag]) for b in bindings]
+        add_bindings(node, bindings)
 
 
-def add_ui(root, values):
+def add_cells(tab, without):
+    """A bar in each pad's cell. It is as long as the pad was hit hard, and empty when it is let go."""
+    for number, x, y in c.cells():
+        if number in without:  # nothing to push in this sound: the cell is blank
+            add(tab, "rectangle", x=x, y=y, width=c.CELL_W, height=c.CELL_H, fillColor=WELL)
+            continue
+        left, top, _, height = c.cell_bar(x, y)
+        add(tab, "rectangle", x=left, y=top, width=0, height=height, fillColor=IVORY, tags=bar_tag(number))
+
+
+def bar_tag(number):
+    return f"pad-{c.PADS[number].tag}"
+
+
+def add_ui(root, patch):
+    values = patch["values"]
     ui = add(root, "ui", width=c.WIDTH, height=c.HEIGHT, bgColor="FF2B3A38")
     add_styles(ui)
     tab = add(ui, "tab", name="main")
@@ -89,8 +112,9 @@ def add_ui(root, values):
     add(tab, "oscilloscope", x=x, y=y, width=w, height=h, backgroundColor=GLASS, waveColor=PHOSPHOR,
         lineThickness=2, showCenterLine="false")
     add(tab, "image", x=x, y=y, width=w, height=h, path="Images/graticule.png", aspectRatioMode="stretch")
+    add_cells(tab, patch["without"])
     for control in c.CONTROLS:
-        add_control(tab, control, values[control.tag])
+        add_control(tab, control, values[control.tag], patch)
 
 
 def add_groups(root, volume, values):
@@ -121,26 +145,27 @@ def add_groups(root, volume, values):
 
 def add_effects(root):
     effects = add(root, "effects")
-    add(effects, "effect", type="wave_shaper", drive=1, driveBoost=0, outputLevel=1, highQuality="true", enabled="false")
+    add(effects, "effect", type="wave_shaper", drive=1, driveBoost=0, outputLevel=1, highQuality="true")
     add(effects, "effect", type="chorus", mix=0, modDepth=0.25, modRate=0.4)
     add(effects, "effect", type="delay", delayTime=0.35, feedback=0.35, stereoOffset=0.02, feedbackCutoff=3500, wetLevel=0)
     add(effects, "effect", type="reverb", roomSize=0.6, damping=0.45, wetLevel=0)
 
 
-def add_modulators(root):
+def add_modulators(root, push, reach, breath, trough):
     node = add(root, "modulators")
 
     def envelope(name, bindings):
         env = add(node, "envelope", tags=name, attack=0.005, decay=0.5, sustain=0.35, release=0.3, modAmount=0, scope="voice")
         add_bindings(env, bindings)
 
-    def lfo(name, bindings):
-        add_bindings(add(node, "lfo", tags=name, shape="sine", frequency=5, modAmount=0, scope="global"), bindings)
+    def lfo(name, bindings, frequency=5, scope="global"):
+        add_bindings(add(node, "lfo", tags=name, shape="sine", frequency=frequency, modAmount=0, scope=scope), bindings)
 
     def moved(bindings, how):
         return [dict(b, modBehavior=how) for b in bindings]
 
-    envelope("env-cutoff", moved(c.filters("FX_FILTER_FREQUENCY", (0, 1), low=0, high=9000), "add"))
+    envelope("env-cutoff", moved(c.filters("FX_FILTER_FREQUENCY", (0, 1), low=0, high=reach), "add")
+             + (moved(c.group("AMP_VOLUME", [c.NOISE], low=0, high=breath), "add") if breath else []))
     envelope("env-shape", moved(c.group("OSCILLATOR_WAVETABLE_POSITION", c.SWEEP, "general", low=0, high=1), "add"))
     vibrato = moved(c.group("GROUP_TUNING", c.PITCHED, low=-1, high=1), "add")
     lfo("lfo-pitch", vibrato)
@@ -151,8 +176,29 @@ def add_modulators(root):
     velocity = add(node, "midiVelocity", tags="velocity", modAmount=0, scope="voice")
     add_bindings(velocity, moved(c.filters("FX_FILTER_FREQUENCY", (0, 1), low=0, high=2500), "add"))
 
+    # A steady push: an envelope that stands at 1 for as long as its note sounds. The pad moves its depth.
+    # (<midiCC> would do it in one step, but only on the MIDI channel it is told, and the pads of an
+    # MPK mini send on another one than its keys.)
+    def steady(name, bindings):
+        env = add(node, "envelope", tags=name, attack=0, decay=0, sustain=1, release=25, modAmount=0, scope="voice")
+        add_bindings(env, moved(bindings, "add"))
 
-def add_midi(root):
+    steady("pad-pitch", c.group("GROUP_TUNING", (c.OSC2, *c.SWEEP), low=0, high=12))
+    steady("pad-osc3", c.group("AMP_VOLUME", c.SWEEP, low=0, high=push["osc3"]))
+    steady("pad-cutoff", c.filters("FX_FILTER_FREQUENCY", (0, 1), low=0, high=push["cutoff"]))
+    steady("pad-reso", c.filters("FX_FILTER_RESONANCE", (0,), low=0, high=push["reso"]))
+    steady("pad-noise", c.group("AMP_VOLUME", [c.NOISE], low=0, high=push["noise"]))
+
+    # Wobble and Growl multiply the cutoff, so they swing as wide in a dark sound as in a bright one.
+    # The range lies evenly round 1: at depth 0 an LFO rests in the middle of its range. They stand
+    # last and belong to the note, so that they also swing what the envelope and the pads have added.
+    swing = moved(c.filters("FX_FILTER_FREQUENCY", (0, 1), low=trough, high=2 - trough), "multiply")
+    lfo("wobble", swing, scope="voice")
+    lfo("pad-wobble", swing, scope="voice")
+    lfo("pad-growl", swing, 25, scope="voice")
+
+
+def add_midi(root, without):
     midi = add(root, "midi")
     wheel = add(midi, "cc", number=1)
     add_bindings(wheel, c.modulators("MOD_AMOUNT", [c.LFO_WHEEL], high=0.5))
@@ -161,15 +207,22 @@ def add_midi(root):
         add_bindings(add(midi, "cc", number=controller), [
             c.bind("control", "ui", "VALUE", low=control.low, high=control.high, tags=tag)
         ])
+    full = c.cell_bar(0, 0)[2]
+    for controller, pad in c.PADS.items():
+        if controller in without:
+            continue
+        moves = pad.direct or c.modulators("MOD_AMOUNT", [pad.modulator], table=pad.table)
+        bar = c.bind("control", "ui", "WIDTH", table=c.curve([(0, 0), (0.008, 3), (1, full)]), tags=bar_tag(controller))
+        add_bindings(add(midi, "cc", number=controller), moves + [bar])
 
 
 def preset(patch):
     root = ET.Element("DecentSampler", minVersion=MIN_PLAYER)
-    add_ui(root, patch["values"])
+    add_ui(root, patch)
     add_groups(root, patch["volume"], patch["values"])
     add_effects(root)
-    add_modulators(root)
-    add_midi(root)
+    add_modulators(root, patch["push"], patch["reach"], patch["breath"], patch["trough"])
+    add_midi(root, patch["without"])
     return root
 
 

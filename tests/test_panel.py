@@ -18,6 +18,11 @@ def label_boxes():
         boxes[f"title {text}"] = text_box(text, panel.TITLE, x, y, "routed-gothic-wide")
     for text, x, y in panel.cutoff_marks():
         boxes[f"mark {text}"] = text_box(text, panel.NUMBER, x, y)
+    for control in c.CONTROLS:
+        place = panel.ring_place(control)
+        if place:
+            boxes[f"ring of {control.name}"] = [place[0] - panel.RING, place[1] - panel.RING, place[0] + panel.RING, place[1] + panel.RING]
+    boxes["version"] = text_box(c.VERSION, panel.NUMBER, *panel.VERSION_PLACE)
     text, x, y, size = panel.WORDMARK
     boxes["wordmark"] = text_box(text, size, x, y, "routed-gothic-wide")
     return boxes
@@ -31,7 +36,7 @@ def text_box(text, size, x, y, face="routed-gothic"):
 def control_boxes():
     return {k.name: [k.x, k.y, k.x + k.w, k.y + k.h] for k in c.CONTROLS} | {
         "scope": [c.SCOPE[0], c.SCOPE[1], c.SCOPE[0] + c.SCOPE[2], c.SCOPE[1] + c.SCOPE[3]]
-    }
+    } | {f"cell {c.PADS[n].name}": [x, y, x + c.CELL_W, y + c.CELL_H] for n, x, y in c.cells()}
 
 
 def overlap(a, b, gap=0):
@@ -47,8 +52,22 @@ def test_nothing_overlaps():
 
 
 def test_labels_do_not_run_together():
-    clashes = [(m, n) for (m, a), (n, b) in combinations(label_boxes().items(), 2) if overlap(a, b, gap=4)]
+    boxes = {name: box for name, box in label_boxes().items() if not name.startswith("ring")}
+    clashes = [(m, n) for (m, a), (n, b) in combinations(boxes.items(), 2) if overlap(a, b, gap=4)]
     assert clashes == []
+
+
+def test_every_knob_of_the_device_has_its_ring():
+    numbers = sorted(c.knob_number(k.tag) for k in c.CONTROLS if panel.ring_place(k))
+    assert numbers == list(range(1, 9))
+
+
+def test_a_name_and_its_bar_fit_into_the_cell():
+    for number, x, y in c.cells():
+        name = text_box(c.PADS[number].name, panel.CELL_LABEL, x + c.CELL_W / 2, y + 11)
+        left, top, width, height = c.cell_bar(x, y)
+        assert x < name[0] and name[2] < x + c.CELL_W and y < name[1] and name[3] < top
+        assert x < left and left + width < x + c.CELL_W and top + height < y + c.CELL_H
 
 
 def test_cutoff_numbers_clear_the_knob():
@@ -82,7 +101,7 @@ def test_lettering_contrast_is_at_least_aa():
 
 def test_red_marks_modulation_depth_and_nothing_else():
     red = {control.name for control in c.CONTROLS if control.look == "depth"}
-    assert red == {"Envelope to cutoff", "Envelope to shape", "Velocity depth", "LFO to pitch", "LFO to cutoff", "LFO to shape"}
+    assert red == {"Envelope to cutoff", "Envelope to shape", "Velocity depth", "LFO to pitch", "LFO to cutoff", "LFO to shape", "Wobble"}
 
 
 @pytest.mark.parametrize("name", ["Osc 1 tune", "Reverb mix", "Glide time"])

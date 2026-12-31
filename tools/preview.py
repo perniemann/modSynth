@@ -10,6 +10,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 
+import controls as c
 import panel
 
 SCALE = panel.SCALE
@@ -129,8 +130,8 @@ def trace():
     return wave / np.abs(wave).max()
 
 
-def render(preset, positions=None):
-    """Draw `preset`. `positions` overrides knob and fader travel, 0 to 1, by tag."""
+def render(preset, positions=None, bars=None):
+    """Draw `preset`. `positions` overrides knob and fader travel, 0 to 1, by tag; `bars` fills pad cells."""
     preset = Path(preset)
     ui = ET.parse(preset).getroot().find("ui")
     styles = {node.get("id"): node for node in ui.find("controlStyles")}
@@ -140,6 +141,11 @@ def render(preset, positions=None):
         size = w * SCALE, h * SCALE
         if node.tag == "image":
             picture = Image.open(preset.parent / node.get("path")).convert("RGBA").resize(size, Image.LANCZOS)
+        elif node.tag == "rectangle":
+            length = round((bars or {}).get(node.get("tags"), 0) * c.cell_bar(0, 0)[2]) or w
+            if length:
+                canvas.alpha_composite(Image.new("RGBA", (length * SCALE, h * SCALE), argb(node.get("fillColor"))), (x * SCALE, y * SCALE))
+            continue
         elif node.tag == "oscilloscope":
             picture = draw_scope(node, trace())
         elif node.tag == "menu":

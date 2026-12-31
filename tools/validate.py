@@ -44,6 +44,7 @@ ELEMENTS = {
     "button": (PLACE | {"value", "style", "controlStyle", "tags", "tooltip"}, PLACE, {"tab"}),
     "state": ({"name", "mainImage", "hoverImage", "clickImage"}, {"name"}, {"button"}),
     "oscilloscope": (PLACE | {"backgroundColor", "waveColor", "lineThickness", "showCenterLine"}, PLACE, {"tab"}),
+    "rectangle": (PLACE | {"fillColor", "borderColor", "borderThickness", "visible", "tags"}, PLACE, {"tab"}),
     "groups": (AMP, set(), {"DecentSampler"}),
     "group": (AMP | {"name", "enabled", "tags", "waveform", "wavetablePosition", "groupTuning", "transpose"}, set(), {"groups"}),
     "oscillator": ({"waveform", "wavetableFile", "wavetableFrameSize", "wavetablePosition"}, set(), {"group"}),
@@ -110,16 +111,17 @@ BINDINGS = {
     ("modulator", "instrument", "FREQUENCY"): (0, 22000),
     ("modulator", "instrument", "SHAPE"): SHAPES,
     ("modulator", "instrument", "ENV_ATTACK"): TIME,
-    ("modulator", "instrument", "ENV_DECAY"): TIME,
+    ("modulator", "instrument", "ENV_DECAY"): (0, 25),
     ("modulator", "instrument", "ENV_SUSTAIN"): (0, 1),
-    ("modulator", "instrument", "ENV_RELEASE"): TIME,
+    ("modulator", "instrument", "ENV_RELEASE"): (0, 25),
     ("control", "ui", "VALUE"): (-1e9, 1e9),
+    ("control", "ui", "WIDTH"): (0, 1040),
 }
 BINDING_ATTRIBUTES = {"type", "level", "parameter", "groupIndex", "effectIndex", "modulatorIndex", "tags", "translation",
                       "translationOutputMin", "translationOutputMax", "translationTable", "translationValue", "modBehavior"}
 # Appendix B lists wavetable position as not modulatable, yet says an LFO or envelope can
 # drive it, and the groups chapter shows one doing so. Kept, and named in the README.
-MODULATED = {"GROUP_TUNING", "FX_FILTER_FREQUENCY", "OSCILLATOR_WAVETABLE_POSITION"}
+MODULATED = {"AMP_VOLUME", "GROUP_TUNING", "FX_FILTER_FREQUENCY", "FX_FILTER_RESONANCE", "OSCILLATOR_WAVETABLE_POSITION"}
 
 NEEDS = {  # what this library uses -> first player version that has it
     "controlStyles": "1.43.0", "GROUP_TRANSPOSE": "1.41.0", "GLIDE_RETRIGGER": "1.41.0",
@@ -145,6 +147,10 @@ def target(binding):
     """What a binding writes to, as a tuple that is equal for equal targets."""
     keys = ("type", "level", "parameter", "groupIndex", "effectIndex", "modulatorIndex", "tags")
     return tuple(binding.get(key) for key in keys)
+
+
+def key_of(binding):
+    return binding.get("type"), binding.get("level"), binding.get("parameter")
 
 
 class Checker:
@@ -216,7 +222,7 @@ class Checker:
             self.elements(child, tag)
 
     def binding(self, node, where, modulator=False):
-        key = node.get("type"), node.get("level"), node.get("parameter")
+        key = key_of(node)
         groups, effects = self.root.findall("groups/group"), self.root.findall("effects/effect")
         if key[0] == "effect":
             if key[2] not in EFFECT_BINDINGS:
@@ -243,7 +249,14 @@ class Checker:
                 found = [c for c in self.root.find("ui/tab") if c.get("tags") == node.get("tags")]
                 if len(found) != 1:
                     return self.say(f"{where}: {len(found)} controls are tagged {node.get('tags')!r}")
-                allowed = float(found[0].get("minValue")), float(found[0].get("maxValue"))
+                if (key[2] == "WIDTH") != (found[0].tag == "rectangle"):
+                    return self.say(f"{where}: {key[2]} does nothing on a {found[0].tag}")
+                if key[2] == "WIDTH":
+                    allowed = 0, float(self.root.find("ui").get("width")) - float(found[0].get("x"))
+                else:
+                    allowed = self.travel(found[0])
+                if found[0].tag in ("menu", "button") and any(float(value) % 1 for value in outputs(node)):
+                    self.say(f"{where}: a {found[0].tag} counts in whole numbers")
         if node.get("translation") == "table":
             inputs = [float(pair.split(",")[0]) for pair in node.get("translationTable").split(";")]
             if inputs != sorted(set(inputs)) or (inputs[0], inputs[-1]) != (0, 1):
@@ -256,6 +269,15 @@ class Checker:
         else:
             for value in outputs(node):
                 self.in_range(value, allowed, f"{where} -> {key[2]}")
+
+    @staticmethod
+    def travel(control):
+        """The values a control can take. A menu counts its lines from 1, a button its states from 0."""
+        if control.tag == "menu":
+            return 1, len(control)
+        if control.tag == "button":
+            return 0, len(control) - 1
+        return float(control.get("minValue")), float(control.get("maxValue"))
 
     def index(self, node, name, items, where):
         value = node.get(name)
@@ -280,10 +302,16 @@ class Checker:
         for number, modulator in enumerate(self.root.find("modulators")):
             for node in modulator.iter("binding"):
                 self.binding(node, f"modulator {number}", modulator=True)
+        numbers = [controller.get("number") for controller in self.root.find("midi")]
+        for number in sorted({n for n in numbers if numbers.count(n) > 1}):
+            self.say(f"CC {number} has two meanings")
         for controller in self.root.find("midi"):
             for node in controller:
-                self.binding(node, f"CC {controller.get('number')}")
-                owners.setdefault(target(node), set()).add(f"CC {controller.get('number')}")
+                name, what = f"CC {controller.get('number')}", target(node)
+                self.binding(node, name)
+                # Two numbers may turn the same panel control: it shows whichever moved last.
+                if key_of(node) != ("control", "ui", "VALUE"):
+                    owners.setdefault(what, set()).add(name)
         for what, names in owners.items():
             if len(names) > 1:
                 self.say(f"{' and '.join(sorted(names))} fight over {what[2]}")

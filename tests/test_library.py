@@ -29,6 +29,12 @@ def test_patches_name_real_controls():
         assert set(patch["values"]) == known, patch["name"]
 
 
+def test_no_group_stores_a_volume_of_its_own():
+    # The player multiplies what a level knob sends by it: at 0 the oscillator would be silent for good.
+    for patch in PATCHES:
+        assert all(group.get("volume") is None for group in instrument.preset(patch).findall("groups/group"))
+
+
 @pytest.mark.parametrize("old, new, complaint", [
     ('type="wave_shaper"', 'type="waveshaper"', "unknown effect type"),  # v1's dead Drive knob
     ('type="lowpass"', 'type="lowpass" loopCrossfadeLength="4"', "has no attribute"),
@@ -42,6 +48,12 @@ def test_patches_name_real_controls():
     ('minVersion="1.43.0"', 'minVersion="1.20.0"', "needs player"),
     ("<oscillator />", '<oscillator waveform="saw" />', "overrides the panel"),
     ("</DecentSampler>", "", "not valid XML"),
+    ('<cc number="77">', '<cc number="76">', "two meanings"),
+    ('parameter="WIDTH" translation="table" translationTable="0,0;0.008,3;1,45"',
+     'parameter="WIDTH" translation="table" translationTable="0,0;0.008,3;1,4500"', "is outside 0 to"),
+    ('tags="pad-osc1" parameter="WIDTH"', 'tags="cutoff" parameter="WIDTH"', "does nothing on a control"),
+    ('tags="pad-osc1" parameter="WIDTH"', 'tags="pad-osc" parameter="WIDTH"', "0 controls are tagged"),
+    ('tags="pad-osc1" parameter="WIDTH"', 'tags="pad-wobble" parameter="WIDTH"', "fight over"),
 ])
 def test_validator_catches(tmp_path, old, new, complaint):
     folder = tmp_path / "library"

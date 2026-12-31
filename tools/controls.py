@@ -6,6 +6,8 @@ table, so a control cannot be drawn in one place and wired in another.
 
 from dataclasses import dataclass, field
 
+VERSION = "2.2.0"
+
 WIDTH, HEIGHT = 1040, 680
 # The player lays its keyboard over the bottom of the panel. 464 stays clear of it.
 FLOOR = 464
@@ -17,9 +19,10 @@ PITCHED = (OSC1, OSC2, PULSE, SYNC)
 SWEEP = (PULSE, SYNC)
 
 # Modulator order. Bindings address modulators by this index.
-ENV_CUTOFF, ENV_SHAPE, LFO_PITCH, LFO_CUTOFF, LFO_SHAPE, LFO_WHEEL, VEL_CUTOFF = range(7)
+(ENV_CUTOFF, ENV_SHAPE, LFO_PITCH, LFO_CUTOFF, LFO_SHAPE, LFO_WHEEL, VEL_CUTOFF,
+ PAD_PITCH, PAD_OSC3, PAD_CUTOFF, PAD_RESO, PAD_NOISE, WOBBLE, PAD_WOBBLE, PAD_GROWL) = range(15)
 ENVELOPES = (ENV_CUTOFF, ENV_SHAPE)
-LFOS = (LFO_PITCH, LFO_CUTOFF, LFO_SHAPE)  # the wheel's vibrato keeps its own rate
+LFOS = (LFO_PITCH, LFO_CUTOFF, LFO_SHAPE)  # the wheel, Wobble and Growl keep rates of their own
 
 # Instrument effects, in signal order.
 DRIVE, CHORUS, DELAY, REVERB = range(4)
@@ -44,11 +47,17 @@ def curve(points):
 CUTOFF_CURVE = curve((i / 24, round(cutoff_hz(i / 24), 1)) for i in range(25))
 # Depth knobs start gently: half way up gives an eighth of the range.
 DEPTH_CURVE = curve((i / 8, round((i / 8) ** 3, 4)) for i in range(9))
+# How far the filter envelope reaches: straight enough to be heard from the first quarter on.
+REACH_CURVE = curve((i / 16, round((i / 16) ** 2, 5)) for i in range(17))
 RATE_CURVE = curve((i / 12, round(0.05 * 400 ** (i / 12), 3)) for i in range(13))
 # Seconds: 5 ms after a tenth of the travel, 0.65 s half way, 6 s at the end.
 TIME_CURVE = curve((i / 10, round(0.001 + 6 * (i / 10) ** 3.2, 4)) for i in range(11))
 GLIDE_CURVE = curve((i / 8, round(0.005 + 1.495 * (i / 8) ** 2.5, 4)) for i in range(9))
 DELAY_CURVE = curve((i / 8, round(0.05 + 0.95 * (i / 8) ** 1.6, 4)) for i in range(9))
+
+
+# Rises early, so that the first half of the knob is heard as well as the second.
+ROOM_CURVE = "0,0;0.25,0.23;0.5,0.43;0.75,0.58;1,0.7"
 
 
 def bind(type_, level, parameter, low=0, high=1, table=None, value=None, **target):
@@ -62,6 +71,12 @@ def bind(type_, level, parameter, low=0, high=1, table=None, value=None, **targe
     else:
         attributes.update(translation="linear", translationOutputMin=f"{low:g}", translationOutputMax=f"{high:g}")
     return attributes
+
+
+def reshape(binding, table):
+    """The same binding along another curve."""
+    kept = {key: value for key, value in binding.items() if not key.startswith("translation")}
+    return dict(kept, translation="table", translationTable=table)
 
 
 def group(parameter, groups, kind="amp", **how):
@@ -183,28 +198,34 @@ CONTROLS = [
     knob("osc1-level", "Osc 1 level", "Osc 1", 300, 54, 0.6, group("AMP_VOLUME", [OSC1])),
     knob("osc2-level", "Osc 2 level", "Osc 2", 372, 54, 0.45, group("AMP_VOLUME", [OSC2])),
     # The tables sit at a lower RMS than a full-scale saw, so this knob reaches further.
-    knob("osc3-level", "Osc 3 level", "Osc 3", 300, 126, 0, group("AMP_VOLUME", SWEEP, high=1.8)),
-    knob("noise-level", "Noise level", "Noise", 372, 126, 0, group("AMP_VOLUME", [NOISE], high=0.5)),
+    knob("osc3-level", "Osc 3 level", "Osc 3", 300, 126, 0, group("AMP_VOLUME", SWEEP, high=1.8),
+         tip="Osc 3 level - at zero, Shape is silent"),
+    knob("noise-level", "Noise level", "Noise", 372, 126, 0, group("AMP_VOLUME", [NOISE], high=0.5),
+         tip="Noise level"),
     # Filter
     knob("cutoff", "Filter cutoff", "Cutoff", 472, 96, 0.62,
          filters("FX_FILTER_FREQUENCY", (0, 1), table=CUTOFF_CURVE), size=120, look="main",
          tip="Filter cutoff - 30 Hz to 18 kHz"),
     knob("resonance", "Filter resonance", "Resonance", 624, 54, 0.12,
-         filters("FX_FILTER_RESONANCE", (0,), low=0.6, high=4.5)),
+         filters("FX_FILTER_RESONANCE", (0,), low=0.6, high=3.0),  # the Reso pad adds up to 2; the filter takes 5
+         tip="Filter resonance"),
     knob("env-cutoff", "Envelope to cutoff", "Env to cutoff", 624, 126, 0.55,
-         modulators("MOD_AMOUNT", [ENV_CUTOFF], table=DEPTH_CURVE), look="depth",
+         modulators("MOD_AMOUNT", [ENV_CUTOFF], table=REACH_CURVE), look="depth",
          tip="Envelope to cutoff - how far the filter envelope opens the filter"),
     button("slope", "Filter slope", "Slope", 614, 204, 0,
            [("24 dB", filters("ENABLED", (1,), value="true")),
             ("12 dB", filters("ENABLED", (1,), value="false"))],
            tip="Filter slope - 24 dB cuts harder above the cutoff"),
     # Effects
-    knob("drive", "Drive", "Drive", 734, 54, 0.3,
-         effect("FX_DRIVE", DRIVE, table="0,1;0.5,4;1,16")
-         + effect("FX_OUTPUT_LEVEL", DRIVE, table="0,1;0.125,0.6;0.25,0.42;0.5,0.3;1,0.15")),
-    button("drive-on", "Drive switch", "Drive", 828, 60, 0,
-           [("Drive off", effect("ENABLED", DRIVE, value="false")),
-            ("Drive on", effect("ENABLED", DRIVE, value="true"))]),
+    # At 0 the shaper runs so low that it stays straight, and the level is made up behind it.
+    knob("drive", "Drive", "Drive", 734, 54, 0,
+         effect("FX_DRIVE", DRIVE, table="0,0.25;0.05,0.431;0.1,0.742;0.15,1.277;0.2,2.2;0.5,4;1,16")
+         + effect("FX_OUTPUT_LEVEL", DRIVE,
+                  table="0,4;0.05,2.37;0.1,1.404;0.15,0.831;0.2,0.492;0.25,0.42;0.5,0.3;1,0.15"),
+         tip="Drive - clean at the left end"),
+    knob("wobble", "Wobble", "Wobble", 838, 54, 0,
+         modulators("MOD_AMOUNT", [WOBBLE]), look="depth",
+         tip="Wobble - how far the filter swings, five times a second"),
     knob("chorus", "Chorus mix", "Chorus", 942, 54, 0, effect("FX_MIX", CHORUS, high=0.6)),
     knob("delay-time", "Delay time", "Delay time", 734, 126, 0.45,
          effect("FX_DELAY_TIME", DELAY, table=DELAY_CURVE), tip="Delay time - 0.05 to 1 second"),
@@ -213,7 +234,8 @@ CONTROLS = [
     knob("reverb-size", "Reverb size", "Reverb size", 734, 198, 0.6, effect("FX_REVERB_ROOM_SIZE", REVERB)),
     knob("reverb-damping", "Reverb damping", "Damping", 838, 198, 0.45, effect("FX_REVERB_DAMPING", REVERB),
          tip="Reverb damping - darkens the tail"),
-    knob("reverb-mix", "Reverb mix", "Reverb mix", 942, 198, 0, effect("FX_REVERB_WET_LEVEL", REVERB, high=0.7)),
+    knob("reverb-mix", "Reverb mix", "Reverb mix", 942, 198, 0, effect("FX_REVERB_WET_LEVEL", REVERB, table=ROOM_CURVE),
+         tip="Reverb mix - how much room there is"),
     # Voice
     menu("mode", "Voice mode", "Mode", 20, 322,
          [("Poly", voice(8, "off", "true")),
@@ -230,12 +252,13 @@ CONTROLS = [
     menu("lfo-wave", "LFO wave", "Wave", 152, 322,
          [(n, modulators("SHAPE", LFOS, value=n.lower())) for n in ("Sine", "Triangle", "Saw", "Square")]),
     knob("lfo-rate", "LFO rate", "Rate", 272, 316, 0.77, modulators("FREQUENCY", LFOS, table=RATE_CURVE),
-         tip="LFO rate - 0.05 to 20 Hz"),
+         tip="LFO rate - 0.05 to 20 Hz. Silent until a red LFO knob is up"),
     knob("lfo-pitch", "LFO to pitch", "To pitch", 152, 398, 0,
          modulators("MOD_AMOUNT", [LFO_PITCH], table=DEPTH_CURVE), look="depth",
          tip="LFO to pitch - vibrato at the LFO rate. The mod wheel has its own"),
     knob("lfo-cutoff", "LFO to cutoff", "To cutoff", 212, 398, 0,
-         modulators("MOD_AMOUNT", [LFO_CUTOFF], table=DEPTH_CURVE), look="depth"),
+         modulators("MOD_AMOUNT", [LFO_CUTOFF], table=DEPTH_CURVE), look="depth",
+         tip="LFO to cutoff - how far the LFO sweeps the filter"),
     knob("lfo-shape", "LFO to shape", "To shape", 272, 398, 0,
          modulators("MOD_AMOUNT", [LFO_SHAPE]), look="depth",
          tip="LFO to shape - moves osc 3's shape"),
@@ -245,16 +268,16 @@ CONTROLS = [
     fader("filter-sustain", "Filter sustain", "Sustain", 446, 0.35, stage("ENV_SUSTAIN", ENVELOPES)),
     fader("filter-release", "Filter release", "Release", 498, 0.45, stage("ENV_RELEASE", ENVELOPES, table=TIME_CURVE)),
     # Amp envelope
-    fader("amp-attack", "Amp attack", "Attack", 558, 0.1, stage("ENV_ATTACK", "amp", table=TIME_CURVE)),
-    fader("amp-decay", "Amp decay", "Decay", 610, 0.55, stage("ENV_DECAY", "amp", table=TIME_CURVE)),
+    fader("amp-attack", "Amp attack", "Attack", 558, 0.1, stage("ENV_ATTACK", "amp", table=TIME_CURVE), tip="Amp attack"),
+    fader("amp-decay", "Amp decay", "Decay", 610, 0.55, stage("ENV_DECAY", "amp", table=TIME_CURVE), tip="Amp decay"),
     fader("amp-sustain", "Amp sustain", "Sustain", 662, 0.75, stage("ENV_SUSTAIN", "amp")),
-    fader("amp-release", "Amp release", "Release", 714, 0.45, stage("ENV_RELEASE", "amp", table=TIME_CURVE)),
+    fader("amp-release", "Amp release", "Release", 714, 0.45, stage("ENV_RELEASE", "amp", table=TIME_CURVE), tip="Amp release"),
 ]
 
 BY_TAG = {control.tag: control for control in CONTROLS}
 
 # Screen of the live oscilloscope: x, y, width, height.
-SCOPE = (800, 322, 200, 130)
+SCOPE = (800, 316, 200, 60)
 
 TITLES = [
     ("Oscillators", 142, 14), ("Mixer", 362, 14), ("Filter", 569, 14), ("Effects", 864, 14),
@@ -270,10 +293,72 @@ RULES = [
 ]
 
 # MIDI controllers that move a panel control. The mod wheel (1) is wired in instrument.py.
+# 70 to 77 are the eight knobs of an Akai MPK mini mk3 as it leaves the factory.
 MIDI = {
-    5: "glide", 70: "osc3-shape", 71: "resonance", 72: "amp-release", 73: "amp-attack",
-    74: "cutoff", 75: "amp-decay", 76: "lfo-rate", 91: "reverb-mix", 93: "chorus",
+    5: "glide", 70: "cutoff", 71: "resonance", 72: "env-cutoff", 73: "wobble",
+    74: "amp-attack", 75: "amp-release", 76: "drive", 77: "reverb-mix", 91: "reverb-mix", 93: "chorus",
 }
+KNOBS = range(70, 78)
+
+
+def knob_number(tag):
+    """The number of the device's knob that turns this control, or None."""
+    return next((number - 69 for number in KNOBS if MIDI[number] == tag), None)
+
+
+# Its pads, bank A, while its CC button is lit. A pad sends how hard it is hit and 0 when it is
+# let go, so it never writes to a panel control: letting go would drag that control to its lowest.
+# Each pad moves something of its own that rests where it changes nothing.
+
+
+@dataclass
+class Pad:
+    """A push on the sound for as long as a finger is on the pad."""
+
+    tag: str
+    name: str  # as written in its cell on the panel
+    does: str
+    modulator: int | None  # None: the pad writes straight to `direct`
+    soft: float = 0  # depth for the lightest touch
+    direct: list = field(default_factory=list)
+
+    @property
+    def table(self):
+        return curve([(0, 0), (0.008, self.soft), (1, 1)])
+
+
+PADS = {
+    16: Pad("osc1", "Osc 1 up", "Bends oscillator 1 up, to an octave", None,
+            direct=group("GROUP_TUNING", [OSC1], low=0, high=12)),
+    17: Pad("wobble", "Wobble", "Swings the filter, five times a second", PAD_WOBBLE, 0.25),
+    18: Pad("osc23", "Osc 2+3", "Bends oscillators 2 and 3 up, to an octave", PAD_PITCH, 0.08),
+    19: Pad("osc3", "Osc 3 in", "Brings in oscillator 3", PAD_OSC3, 0.25),
+    20: Pad("cutoff", "Cutoff", "Opens the filter", PAD_CUTOFF, 0.08),
+    21: Pad("reso", "Reso", "Gives the filter an edge", PAD_RESO, 0.2),
+    22: Pad("growl", "Growl", "Shakes the filter, 25 times a second", PAD_GROWL, 0.25),
+    23: Pad("noise", "Noise", "Adds noise", PAD_NOISE, 0.2),
+}
+# Rows of cells from top to bottom, as the pads lie on the device: CC 16 to 19 is the lower row.
+PAD_ROWS = ((20, 21, 22, 23), (16, 17, 18, 19))
+CELL_W, CELL_H = 53, 33
+
+
+def cells():
+    """Each pad's cell on the panel: controller, x, y."""
+    for row, numbers in enumerate(PAD_ROWS):
+        for column, number in enumerate(numbers):
+            yield number, 784 + 60 * column, 390 + 39 * row
+
+
+def cell_bar(x, y):
+    """Where a cell's bar runs when the pad is hit as hard as it goes: x, y, width, height."""
+    return x + 4, y + CELL_H - 11, CELL_W - 8, 7
+
+
+def hint(tag):
+    """The knob of an MPK mini that moves this control, for its tooltip."""
+    number = knob_number(tag)
+    return f"MPK mini: knob {number}" if number else ""
 
 
 def inverse(table, target):
